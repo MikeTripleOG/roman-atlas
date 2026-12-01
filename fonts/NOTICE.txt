@@ -1,0 +1,16 @@
+Open Font License (OFL) notice — Roma: The Roman Atlas
+
+The following fonts are included under the SIL Open Font License 1.1
+(https://scripts.sil.org/OFL). They are not released under the atlas's own license;
+the OFL terms apply to the Font Software.
+
+  Cinzel and Cinzel Decorative — The Cinzel Project Authors (Nat8 / NDISCOVER)
+  Cardo — David Perry
+  EB Garamond (fallback if Cardo fails to load) — The EB Garamond Project Authors
+  GFS Didot — Greek Font Society
+  GFS Neohellenic — Greek Font Society
+  Uncial Antiqua — The Uncial Antiqua Project Authors
+
+Full OFL text and each project's copyright notice are in the OFL-*.txt files in this folder.
+You may use, study, modify, and redistribute these fonts under the OFL; you may not sell
+the fonts by themselves.

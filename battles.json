@@ -1,0 +1,1339 @@
+{
+  "title": "Rome: military atlas — battle gazetteer",
+  "notes": "Facts compiled for Michael's interactive atlas, Chapter 1 (Rome) plus the Eastern sequels that carry the narrated beats to 1453. year is negative for BC (216 BC = -216), not astronomical year numbering. lat/lon are WGS84, approximate; uncertain sites are flagged in uncertainty_note and location. type is 'battle' even for sieges and sacks. text is a 2-3 sentence pop-up. Legendary regal and founding episodes are marked legendary: true and follow Livy, Plutarch, and Dionysius; they are tradition, not recorded history. narrated_beat marks the nine voiceover set pieces. phases on those entries use the event ids in voice-scripts.json. Casualty figures always distinguish ancient claims from modern caution. Do not treat this file as a substitute for the sources listed on each entry.",
+  "projection": {
+    "type": "equirectangular",
+    "lon": [
+      -12,
+      50
+    ],
+    "lat": [
+      20,
+      58
+    ]
+  },
+  "eras": [
+    {
+      "id": "founding-legend",
+      "label": "Founding legend",
+      "approx": "753 BC, Romulus's reign"
+    },
+    {
+      "id": "kingdom",
+      "label": "The Kingdom",
+      "approx": "Later regal period to 509 BC"
+    },
+    {
+      "id": "early-republic",
+      "label": "Early Republic",
+      "approx": "509-c. 270 BC"
+    },
+    {
+      "id": "mediterranean-expansion",
+      "label": "Conquest of the Mediterranean",
+      "approx": "264-146 BC"
+    },
+    {
+      "id": "late-republic",
+      "label": "Late Republic",
+      "approx": "133-27 BC"
+    },
+    {
+      "id": "principate",
+      "label": "The Principate",
+      "approx": "27 BC-AD 235"
+    },
+    {
+      "id": "crisis",
+      "label": "Crisis of the Third Century",
+      "approx": "AD 235-284"
+    },
+    {
+      "id": "tetrarchy-constantine",
+      "label": "Diocletian and Constantine",
+      "approx": "AD 284-337"
+    },
+    {
+      "id": "western-fall",
+      "label": "Fall of the West",
+      "approx": "AD 395-476"
+    },
+    {
+      "id": "justinian",
+      "label": "The East endures",
+      "approx": "AD 527-565"
+    },
+    {
+      "id": "middle-byzantine",
+      "label": "Middle Byzantine Empire",
+      "approx": "AD 610-1204"
+    },
+    {
+      "id": "late-byzantine",
+      "label": "The Last Romans",
+      "approx": "AD 1261-1453"
+    }
+  ],
+  "battles": [
+    {
+      "id": "caenina",
+      "name": "War with Caenina",
+      "year": -752,
+      "date_text": "c. 753-750 BC (traditional, early in the reign of Romulus)",
+      "lat": 41.96,
+      "lon": 12.62,
+      "type": "battle",
+      "era": "founding-legend",
+      "legendary": true,
+      "narrated_beat": false,
+      "location": "Caenina, a small settlement in Latium whose exact site is not securely identified (traditionally northeast of Rome)",
+      "belligerents": "Rome (under Romulus) vs Caenina",
+      "commanders": {
+        "roman": "Romulus",
+        "opponent": "Acron, king of Caenina"
+      },
+      "forces": "Unknown. The tradition describes a small, early raid rather than a field army.",
+      "losses": "Unknown.",
+      "uncertainty_note": "This campaign belongs to the founding legend in Livy and Plutarch, not to recorded history. The site of Caenina is uncertain.",
+      "outcome": "Traditional Roman victory. Romulus is said to have killed Acron in single combat and dedicated the first spolia opima to Jupiter Feretrius.",
+      "roman_result": "victory",
+      "why_it_mattered": "In Roman memory this was the city's first war and the origin of the rare honor of the spolia opima, later claimed by only a handful of commanders.",
+      "story": "Livy and Plutarch tell that Romulus stripped the armor from Acron with his own hands and carried it to the Capitol, founding the temple of Jupiter Feretrius — the first temple, the story says, in Rome.",
+      "text": "In the founding legend, Romulus's first war is a raid on the nearby town of Caenina. He is said to have killed its king, Acron, in single combat and dedicated the stripped armor — the first spolia opima — to Jupiter Feretrius. The tale is tradition, not recorded history, but later Romans treated that trophy as the highest honor a commander could win with his own hands.",
+      "sources": [
+        "Livy 1.10",
+        "Plutarch, Romulus 16"
+      ]
+    },
+    {
+      "id": "sabine-war",
+      "name": "Sabine War",
+      "year": -750,
+      "date_text": "c. 750 BC (traditional, early in the reign of Romulus)",
+      "lat": 41.893,
+      "lon": 12.485,
+      "type": "battle",
+      "era": "founding-legend",
+      "legendary": true,
+      "narrated_beat": false,
+      "location": "The low ground between the Palatine and Capitoline hills — later the Roman Forum",
+      "belligerents": "Rome under Romulus vs the Sabines under Titus Tatius",
+      "commanders": {
+        "roman": "Romulus",
+        "opponent": "Titus Tatius"
+      },
+      "forces": "Unknown.",
+      "losses": "Unknown.",
+      "uncertainty_note": "Legendary tradition (Livy, Plutarch, Dionysius). The abduction of the Sabine women and the battle in the Forum are literary tradition, not datable history.",
+      "outcome": "The fighting ends, in the story, when the Sabine women throw themselves between the armies. Romulus and Titus Tatius then rule jointly.",
+      "roman_result": "victory",
+      "why_it_mattered": "Romans later used this tale to explain the Sabine strain in their people, the joint kingship, and even the civic space of the Forum — the city's heart, born from a battlefield.",
+      "story": "Tarpeia, a Roman maiden, is said to have opened the Capitol to the Sabines after being promised what they wore on their left arms — and to have been crushed under their shields. The pass on the hill kept her name.",
+      "text": "After the legendary abduction of Sabine women, Titus Tatius leads a Sabine army into the very valley that will become the Forum. The battle, the story goes, stops only when the women rush between the lines and force their fathers and husbands to make peace. Romulus and Tatius then share the kingship — a founding myth of how enemies became one people.",
+      "sources": [
+        "Livy 1.9-13",
+        "Plutarch, Romulus 14-19",
+        "Dionysius of Halicarnassus 2.30-46"
+      ]
+    },
+    {
+      "id": "horatii-curiatii",
+      "name": "Horatii and Curiatii",
+      "year": -670,
+      "date_text": "c. 670 BC (traditional, during the reign of Tullus Hostilius)",
+      "lat": 41.78,
+      "lon": 12.62,
+      "type": "battle",
+      "era": "kingdom",
+      "legendary": true,
+      "narrated_beat": false,
+      "location": "Traditionally on the road between Rome and Alba Longa, in the Alban Hills south of the city",
+      "belligerents": "Rome vs Alba Longa",
+      "commanders": {
+        "roman": "Tullus Hostilius; the three Horatii brothers",
+        "opponent": "Mettius Fufetius; the three Curiatii brothers"
+      },
+      "forces": "The tradition replaces a full battle with a duel of three champions on each side.",
+      "losses": "Unknown, apart from the story that five of the six champions were killed.",
+      "uncertainty_note": "A regal-period legend preserved by Livy and others. Tullus Hostilius's dates (traditionally 672-640 BC) and the combat itself cannot be verified.",
+      "outcome": "Traditional Roman victory. Publius Horatius, the last Roman standing, kills the three wounded Albans; Alba is later razed and its people moved to Rome.",
+      "roman_result": "victory",
+      "why_it_mattered": "The tale explained how Rome absorbed its mother-city, Alba Longa, and it gave later Romans a stock image of virtus — and of the hard justice of the early city, when Horatius also killed his sister for mourning a Curiatius.",
+      "story": "Livy has the last Horatius feign flight so that the three wounded Curiatii become separated, then turn and kill them one by one. When his sister weeps for her betrothed among the dead, he kills her too, and is tried — then spared by the people.",
+      "text": "Under King Tullus Hostilius, legend says Rome and Alba Longa agreed to settle a war by a combat of triplets: the Horatii against the Curiatii. Only one Roman walks away, having lured the three wounded Albans apart and finished them singly. Alba is later destroyed and its people brought to Rome — a story the later city told about how it outgrew its own mother.",
+      "sources": [
+        "Livy 1.24-29",
+        "Dionysius of Halicarnassus 3.12-31"
+      ]
+    },
+    {
+      "id": "allia",
+      "name": "Allia and the Gallic sack",
+      "year": -387,
+      "date_text": "18 July, c. 387 BC (390 BC in the traditional Varronian chronology)",
+      "lat": 42.018,
+      "lon": 12.52,
+      "type": "battle",
+      "era": "early-republic",
+      "narrated_beat": false,
+      "location": "Confluence of the Allia and the Tiber, about 16 km north of Rome, almost certainly on the left (east) bank",
+      "belligerents": "Roman Republic vs Senone Gauls (and possibly other Gallic groups)",
+      "commanders": {
+        "roman": "Military tribunes with consular power; Quintus Sulpicius Longus is the tribune named in the tradition",
+        "opponent": "Brennus"
+      },
+      "forces": "Ancient figures are thin. Modern estimates often run to perhaps 15,000 Romans and a somewhat larger Gallic host (sometimes c. 20,000), but these are educated guesses.",
+      "losses": "The army was routed; many drowned in the Tiber. No trustworthy casualty total survives. Rome itself was then sacked, except, in the tradition, the Capitol.",
+      "uncertainty_note": "The Varronian year 390 BC is traditional; Polybius's Greek chronology, which most modern scholars prefer, points to c. 387 BC. Force numbers are speculative. 'Vae victis' is a saying Livy puts in Brennus's mouth, not an independently attested utterance.",
+      "outcome": "Gallic victory, followed by the sack of Rome. The Capitol is said to have held out; the Gauls later withdrew, with or without a ransom depending on the source.",
+      "roman_result": "defeat",
+      "why_it_mattered": "It was the great shame of the early Republic. 18 July, the dies Alliensis, stayed an unlucky day in the Roman calendar, and the memory of the sack drove later Romans to rebuild, refortify, and treat Gallic threats with lasting seriousness.",
+      "story": "Livy has the Gauls, weighing out the gold of the ransom, throw their swords onto the scales when the Romans complain. 'Vae victis,' Brennus says — woe to the conquered. Whether any of that dialogue happened, the phrase stuck.",
+      "text": "On 18 July, around 387 BC (390 in the old Roman count), a Gallic army under Brennus smashed a hastily drawn-up Roman force at the Allia, a stream just north of the city. The survivors fled; the Gauls went on to sack Rome, a humiliation the Republic never forgot. Livy later has Brennus throw his sword on the ransom scales and say, 'Vae victis' — woe to the conquered.",
+      "sources": [
+        "Livy 5.37-49",
+        "Diodorus Siculus 14.113-116",
+        "Plutarch, Camillus 18-29",
+        "Polybius 1.6, 2.18 (chronology)",
+        "Tacitus, Histories 2.91 (date)"
+      ],
+      "quote": {
+        "text": "Vae victis.",
+        "cite": "Livy 5.48, placed in the mouth of Brennus"
+      }
+    },
+    {
+      "id": "sentinum",
+      "name": "Sentinum",
+      "year": -295,
+      "date_text": "295 BC",
+      "lat": 43.416,
+      "lon": 12.854,
+      "type": "battle",
+      "era": "early-republic",
+      "narrated_beat": false,
+      "location": "Territory of Sentinum, about 1 km east of modern Sassoferrato, Marche, Italy",
+      "belligerents": "Roman Republic vs Samnites and Senone Gauls (Etruscans and Umbrians were drawn off before the main clash)",
+      "commanders": {
+        "roman": "Consuls Quintus Fabius Maximus Rullianus and Publius Decius Mus (killed)",
+        "opponent": "Gellius Egnatius (Samnite; killed), leading a coalition army"
+      },
+      "forces": "Rome fielded four legions plus allies, in the region of 40,000 men. The coalition may have been as large or larger; Livy's implication that the Etruscans and Umbrians would have tipped a close fight is a warning not to trust a precise enemy total.",
+      "losses": "Livy claims 8,700 Roman dead and 25,000 enemy dead plus 8,000 captured. These are ancient claims, almost certainly rounded or inflated.",
+      "uncertainty_note": "The narrative depends chiefly on Livy (writing centuries later). His casualty figures should be treated as claims, not censuses. The battlefield is firmly in the Sassoferrato area.",
+      "outcome": "Decisive Roman victory. The coalition broke; the path to Roman dominance in Italy was open.",
+      "roman_result": "victory",
+      "why_it_mattered": "Sentinum was the crisis of the Third Samnite War. Once the Samnite-Gallic alliance was broken, no Italian coalition of the same weight ever again came as close to stopping Rome.",
+      "story": "When Decius's left buckled under Gallic chariots, he performed the devotio: dedicating himself and the enemy to the gods of the underworld, he rode into the Gallic line and was killed. Livy says the act steadied the Roman left long enough for Fabius to finish the victory.",
+      "text": "In 295 BC, near Sentinum in the Apennines, Rome met a coalition of Samnites and Senone Gauls in the decisive battle of the Third Samnite War. When the Roman left gave way, consul Publius Decius Mus dedicated himself to the gods of the dead and charged to his death — the ritual called devotio — and the line held. Fabius finished the win, and Italy began to look like a Roman peninsula.",
+      "sources": [
+        "Livy 10.27-29",
+        "Polybius 2.19",
+        "Princeton Encyclopedia of Classical Sites, s.v. Sentinum"
+      ]
+    },
+    {
+      "id": "heraclea",
+      "name": "Heraclea",
+      "year": -280,
+      "date_text": "280 BC",
+      "lat": 40.22,
+      "lon": 16.67,
+      "type": "battle",
+      "era": "early-republic",
+      "narrated_beat": false,
+      "location": "Near Heraclea in Lucania, on the River Siris; modern Policoro, Basilicata",
+      "belligerents": "Roman Republic vs Pyrrhus of Epirus and Tarentum",
+      "commanders": {
+        "roman": "Consul Publius Valerius Laevinus",
+        "opponent": "Pyrrhus of Epirus"
+      },
+      "forces": "Roughly 30,000 on each side is a common modern range, with Pyrrhus also bringing some 20 war elephants — the first Romans had faced in Italy. Ancient totals vary.",
+      "losses": "Ancient authorities already disagreed. One tradition (Hieronymus, via Plutarch) gives about 7,000 Roman dead and 4,000 of Pyrrhus's; Dionysius of Halicarnassus gives much higher figures (around 15,000 and 13,000). Neither set can be confirmed.",
+      "uncertainty_note": "Two casualty traditions already conflicted in antiquity. Plutarch reports both and does not settle them.",
+      "outcome": "Victory for Pyrrhus, bought at a heavy price. Several southern Italian communities then went over to him.",
+      "roman_result": "defeat",
+      "why_it_mattered": "It was Rome's first clash with a Hellenistic army and with war elephants, and it opened the Pyrrhic War — the moment Rome stepped onto a wider Mediterranean stage.",
+      "story": "The elephants broke the Roman cavalry. Plutarch says the animals were a terror the legions had never seen, and that wounded beasts, running amok, did almost as much harm to their own side as to the enemy.",
+      "text": "In 280 BC, at Heraclea in southern Italy, King Pyrrhus of Epirus met a Roman consular army for the first time and won — with war elephants the Romans had never faced. The victory was costly, and already the pattern of the war was visible: Pyrrhus could beat a Roman army in the field and still not break Rome. The famous remark about another such victory comes after the next battle, at Asculum.",
+      "sources": [
+        "Plutarch, Pyrrhus 16-17",
+        "Dionysius of Halicarnassus 19.11-12",
+        "Livy, Periocha 13"
+      ]
+    },
+    {
+      "id": "asculum",
+      "name": "Asculum",
+      "year": -279,
+      "date_text": "279 BC",
+      "lat": 41.205,
+      "lon": 15.56,
+      "type": "battle",
+      "era": "early-republic",
+      "narrated_beat": false,
+      "location": "Near Asculum in Apulia — modern Ascoli Satriano, not Ascoli Piceno",
+      "belligerents": "Roman Republic vs Pyrrhus of Epirus and his Italian allies",
+      "commanders": {
+        "roman": "Consuls Publius Sulpicius Saverrio and Publius Decius Mus",
+        "opponent": "Pyrrhus of Epirus"
+      },
+      "forces": "Uncertain. Both sides probably fielded armies on the order of 30,000-40,000, but the ancient totals do not agree.",
+      "losses": "Again the sources split. Hieronymus (in Plutarch) gives about 6,000 Roman dead and 3,505 of Pyrrhus's, including many officers; Dionysius gives about 15,000 and 13,000. The lower figures are usually preferred, but all are open to doubt.",
+      "uncertainty_note": "Same source conflict as at Heraclea. The battlefield is Ascoli Satriano in Apulia, a point often confused with Ascoli Piceno in the Marche.",
+      "outcome": "Tactical victory for Pyrrhus, so expensive that it became the type of a Pyrrhic victory. He could not convert it into a political end to the war.",
+      "roman_result": "defeat",
+      "why_it_mattered": "It named a kind of victory. Pyrrhus remained unbeaten in a set-piece fight in Italy, yet he was being worn down by a state that could replace its losses and he could not.",
+      "story": "Plutarch reports that when Pyrrhus was congratulated, he said that one more victory over the Romans would undo him. The line may be sharpened in the telling, but it is the genuine ancient formulation of a Pyrrhic victory.",
+      "text": "A year after Heraclea, Pyrrhus fought the Romans again at Asculum in Apulia and won another bruising victory. Plutarch has him say, after the congratulations, that one more such win against the Romans would undo him. Whether or not those were his exact words, the campaign that followed proved the point: Rome could absorb the losses, and he could not.",
+      "sources": [
+        "Plutarch, Pyrrhus 21",
+        "Dionysius of Halicarnassus 20.1-3"
+      ],
+      "quote": {
+        "text": "If we are victorious in one more battle with the Romans, we shall be utterly ruined.",
+        "cite": "Plutarch, Life of Pyrrhus 21.9"
+      }
+    },
+    {
+      "id": "mylae",
+      "name": "Mylae",
+      "year": -260,
+      "date_text": "260 BC",
+      "lat": 38.219,
+      "lon": 15.241,
+      "type": "battle",
+      "era": "mediterranean-expansion",
+      "narrated_beat": false,
+      "location": "Off Mylae, on the north coast of Sicily; modern Milazzo",
+      "belligerents": "Roman Republic vs Carthage",
+      "commanders": {
+        "roman": "Consul Gaius Duilius",
+        "opponent": "The Carthaginian admiral Hannibal Gisco (not Hannibal Barca)"
+      },
+      "forces": "Rome had built a new fleet for the First Punic War, on the order of about 100-120 quinqueremes plus smaller ships; Carthage deployed a comparable or somewhat larger squadron. Exact lists vary in the sources.",
+      "losses": "Polybius says the Carthaginians lost 50 ships: some sunk, 30 captured, including the flagship, of a force he puts at 130. Roman losses are not given in any trustworthy detail.",
+      "uncertainty_note": "Polybius is the main narrative and is generally preferred to later epitomes, but even his ship counts should be read as approximate.",
+      "outcome": "First major Roman naval victory. Duilius was granted a triumph and a columna rostrata in the Forum.",
+      "roman_result": "victory",
+      "why_it_mattered": "A land power had just beaten the great navy of the western Mediterranean, using a boarding bridge — the corvus — to turn a sea fight into a land fight. The First Punic War would still last another nineteen years, ending at the Aegates Islands in 241 BC, but Mylae showed it could be won at sea.",
+      "story": "The corvus, a spiked gangplank, crashed down onto Carthaginian decks and locked the ships together so Roman legionaries could board. It was clumsy in a swell, and later fleets seem to have dropped it — but at Mylae it did the job.",
+      "text": "In 260 BC, off Mylae on Sicily's north coast, a brand-new Roman fleet under Gaius Duilius defeated Carthage in Rome's first great sea battle. Boarding bridges called corvi let legionaries storm Carthaginian decks; Polybius says 50 Punic ships were sunk or taken. A land republic had just announced it would also fight for the sea.",
+      "sources": [
+        "Polybius 1.22-23",
+        "Livy, Periocha 17",
+        "Pliny, Natural History 34.20 (column)"
+      ]
+    },
+    {
+      "id": "trebia",
+      "name": "Trebia",
+      "year": -218,
+      "date_text": "December 218 BC",
+      "lat": 45.05,
+      "lon": 9.55,
+      "type": "battle",
+      "era": "mediterranean-expansion",
+      "narrated_beat": false,
+      "location": "On the Trebia, a tributary of the Po, west of Placentia (modern Piacenza). The exact crossing is debated.",
+      "belligerents": "Roman Republic vs Carthage and Gallic allies",
+      "commanders": {
+        "roman": "Consul Tiberius Sempronius Longus (the wounded consul Publius Cornelius Scipio was present but not in command)",
+        "opponent": "Hannibal; his brother Mago led the ambush force"
+      },
+      "forces": "A common reading of Polybius puts each army in the region of 40,000, with Hannibal stronger in cavalry. All such figures are approximate.",
+      "losses": "Polybius says only the 10,000 Roman infantry who broke through the Carthaginian center got away in good order; most of the rest of the Roman army were killed, captured, or scattered. No precise modern total is safe.",
+      "uncertainty_note": "Polybius is the best source, but he does not give a clean casualty table. Livy's numbers should be used with care. The precise site on the Trebia is still argued.",
+      "outcome": "Heavy Carthaginian victory. Hannibal was established in the Po valley and would winter in Cisalpine Gaul.",
+      "roman_result": "defeat",
+      "why_it_mattered": "Trebia was the first of the three great disasters — Trebia, Trasimene, Cannae — that opened the Second Punic War in Italy. It taught Rome, the hard way, what Hannibal could do with cavalry and a hidden reserve.",
+      "story": "Hannibal had Mago hide a picked force in a watercourse. At dawn Sempronius sent his cold, hungry infantry wading across the icy Trebia to attack. When the hidden troops hit the Roman rear, the line came apart — except for those who cut straight through the center and marched off toward Placentia.",
+      "text": "In December 218 BC, consul Sempronius Longus marched a cold Roman army through the icy Trebia to attack Hannibal, who was waiting with cavalry, elephants, and a hidden force under his brother Mago. The ambush shattered the Roman rear; only the troops who punched through the center walked out in good order. It was Hannibal's first great victory in Italy, and not his last.",
+      "sources": [
+        "Polybius 3.70-74",
+        "Livy 21.52-56"
+      ]
+    },
+    {
+      "id": "trasimene",
+      "name": "Lake Trasimene",
+      "year": -217,
+      "date_text": "21 June 217 BC (the date in Livy, on the Roman calendar of the day)",
+      "lat": 43.197,
+      "lon": 12.075,
+      "type": "battle",
+      "era": "mediterranean-expansion",
+      "narrated_beat": false,
+      "location": "Northern shore of Lake Trasimene in Umbria, in the defile near modern Tuoro sul Trasimeno",
+      "belligerents": "Roman Republic vs Carthage and allies",
+      "commanders": {
+        "roman": "Consul Gaius Flaminius (killed)",
+        "opponent": "Hannibal"
+      },
+      "forces": "A consular army, on the order of 25,000-30,000, against Hannibal's army of similar or slightly larger size, still strong in cavalry. Exact returns do not survive.",
+      "losses": "Polybius: about 15,000 Romans killed, and 6,000 more who had broken through were later captured. Livy: 15,000 killed and 10,000 scattered, with about 2,500 Carthaginian dead. The totals are rounded, but the destruction of the army is not in doubt.",
+      "uncertainty_note": "21 June is Livy's date and may not match a modern Julian day exactly, because the Roman calendar was then liable to drift. The site along the northern shore is well established in outline.",
+      "outcome": "Carthaginian victory. Flaminius was killed; a consular army was effectively destroyed in a few hours.",
+      "roman_result": "defeat",
+      "why_it_mattered": "Trasimene was one of the largest ambushes in ancient warfare, and it pushed Rome into the cautious Fabian strategy under Quintus Fabius Maximus — until the Republic gambled on a decisive battle at Cannae the next year.",
+      "story": "Hannibal hid his army in the hills above a narrow path along the misty lake. Flaminius marched in without reconnoitering. Polybius says many Romans died without ever seeing who was killing them; the consul was cut down in the fighting.",
+      "text": "On a misty morning in 217 BC, consul Gaius Flaminius marched along the north shore of Lake Trasimene straight into an ambush Hannibal had laid in the hills above the path. The Roman army was destroyed in hours; Flaminius was killed. It was one of the greatest ambushes in the ancient world, and it left Rome looking for a new way to fight Hannibal — until Cannae.",
+      "sources": [
+        "Polybius 3.80-85",
+        "Livy 22.4-7"
+      ]
+    },
+    {
+      "id": "cannae",
+      "name": "Cannae",
+      "year": -216,
+      "date_text": "2 August 216 BC (traditional date on the Roman calendar)",
+      "lat": 41.296,
+      "lon": 16.151,
+      "type": "battle",
+      "era": "mediterranean-expansion",
+      "narrated_beat": true,
+      "location": "The plain near Cannae in Apulia, on the River Aufidus (Ofanto). The exact deployment north or south of the river is still debated.",
+      "belligerents": "Roman Republic vs Carthage and allies",
+      "commanders": {
+        "roman": "Consuls Lucius Aemilius Paullus (killed) and Gaius Terentius Varro",
+        "opponent": "Hannibal Barca"
+      },
+      "forces": "Polybius: about 80,000 Roman and allied infantry and 6,000 cavalry, against Hannibal's roughly 40,000 infantry and 10,000 cavalry. Some modern historians adjust the cavalry numbers, but the Romans clearly held a large infantry advantage.",
+      "losses": "Livy: about 48,200 Romans and allies killed and nearly 19,000 captured, with perhaps 14,500 escaping. Polybius: about 70,000 killed, 10,000 captured, and very few escapees. Modern estimates often sit nearer Livy, around 45,000-55,000 dead, though the debate continues. Carthaginian dead: 5,700 (Polybius) or about 8,000 (Livy).",
+      "uncertainty_note": "Polybius's killed and his army total do not sit easily together, which is why many modern historians lean toward Livy's order of magnitude without treating either author as a staff return. The 2 August date is traditional.",
+      "outcome": "Crushing Carthaginian victory by double envelopment. Rome did not sue for peace.",
+      "roman_result": "defeat",
+      "why_it_mattered": "Cannae is still the model of a battle of encirclement. It was also a political test: after the worst day in its history, the Republic raised new armies and kept fighting, and that refusal decided the war more than the battle itself.",
+      "story": "Hannibal thinned his center and let it sag back, drawing the huge Roman infantry in. Then the African infantry on both wings turned inward and the cavalry, having beaten the Roman horse, closed the rear. Livy and Polybius both describe men so tightly packed they could not swing their swords.",
+      "text": "In August 216 BC, on the plain of Cannae, the largest army Rome had yet fielded drove into Hannibal's sagging center — and the center gave way on purpose. African infantry turned inward from both flanks and Carthaginian cavalry slammed the rear shut. Livy puts Roman and allied dead at about 48,000, Polybius at about 70,000; either way it was a catastrophe. Rome did not ask for peace.",
+      "sources": [
+        "Polybius 3.107-117",
+        "Livy 22.44-52",
+        "Plutarch, Fabius Maximus 15-16"
+      ],
+      "phases": [
+        {
+          "id": "phase_center_retreat",
+          "label": "Hannibal's center gives way on purpose"
+        },
+        {
+          "id": "phase_encirclement",
+          "label": "African infantry turn inward from both sides"
+        },
+        {
+          "id": "phase_cavalry_rear",
+          "label": "Cavalry closes the rear"
+        }
+      ]
+    },
+    {
+      "id": "metaurus",
+      "name": "Metaurus",
+      "year": -207,
+      "date_text": "207 BC",
+      "lat": 43.689,
+      "lon": 12.906,
+      "type": "battle",
+      "era": "mediterranean-expansion",
+      "narrated_beat": false,
+      "location": "Along the Metaurus river in the Marche. The precise field is disputed; a common placement is inland near Fossombrone, in the hinterland of Fanum Fortunae (Fano).",
+      "belligerents": "Roman Republic vs Carthage",
+      "commanders": {
+        "roman": "Consuls Gaius Claudius Nero and Marcus Livius Salinator",
+        "opponent": "Hasdrubal Barca (killed)"
+      },
+      "forces": "Uncertain. Rome probably held the edge, perhaps on the order of 40,000 against a smaller Carthaginian army that had just crossed the Alps. Ancient totals are not reliable enough to quote as fact.",
+      "losses": "Hasdrubal was killed and his army destroyed. Livy's very high Carthaginian casualty claims are not taken at face value; the scale of the defeat, however, is not in doubt.",
+      "uncertainty_note": "The exact battlefield has never been fixed with certainty. Casualty figures in Livy are inflated.",
+      "outcome": "Decisive Roman victory. Hasdrubal never joined Hannibal.",
+      "roman_result": "victory",
+      "why_it_mattered": "Had Hasdrubal linked up with his brother, Rome might have faced two Carthaginian armies in Italy. Nero's forced march north, the victory, and the death of Hasdrubal ended that danger and turned the war.",
+      "story": "After the battle, the Romans threw Hasdrubal's head into Hannibal's camp in the south. Livy says it was the first news Hannibal had that his brother was even in Italy — and that his cause was lost.",
+      "text": "In 207 BC, consul Nero slipped away from Hannibal in the south, marched north by night, and joined Livius Salinator on the Metaurus. Together they destroyed the army of Hasdrubal Barca, who was coming to join his brother, and Hasdrubal himself was killed. The Romans sent his head to Hannibal's camp. The last real chance of a two-front war in Italy died with him.",
+      "sources": [
+        "Polybius 11.1-3",
+        "Livy 27.43-51"
+      ]
+    },
+    {
+      "id": "zama",
+      "name": "Zama",
+      "year": -202,
+      "date_text": "202 BC",
+      "lat": 36.299,
+      "lon": 9.449,
+      "type": "battle",
+      "era": "mediterranean-expansion",
+      "narrated_beat": true,
+      "location": "In the Tunisian interior, traditionally near Zama. The precise battlefield is not known; a conventional pin is near Siliana.",
+      "belligerents": "Rome and Prince Masinissa of Numidia vs Carthage",
+      "commanders": {
+        "roman": "Publius Cornelius Scipio (later Africanus); Gaius Laelius (cavalry); Masinissa",
+        "opponent": "Hannibal"
+      },
+      "forces": "Rome and its allies: about 30,000 infantry and over 6,000 cavalry in most modern readings of Polybius. Carthage: ancient figures of about 40,000-50,000 infantry, 4,000 cavalry, and 80 war elephants. All are approximate.",
+      "losses": "Polybius: 20,000 Carthaginians killed and 20,000 captured; 1,500 Roman dead, plus many wounded. The Carthaginian totals, which neatly consume the whole army, may be rounded.",
+      "uncertainty_note": "The exact site has not been identified. Polybius, a friend of the Scipionic family, is still the best source, but his Roman losses look low and his Carthaginian losses very tidy.",
+      "outcome": "Roman victory. Carthage sued for peace; the Second Punic War ended.",
+      "roman_result": "victory",
+      "why_it_mattered": "Zama ended the seventeen-year struggle with Hannibal and left Rome the dominant power in the western Mediterranean. A generation later it would also destroy Carthage itself.",
+      "story": "Hannibal opened with his elephants. Scipio had drilled lanes in the infantry line; the beasts poured through, were channeled, and were largely wasted. Late in the day Masinissa's Numidians and Laelius's Roman cavalry, having driven off the Punic horse, returned and hit Hannibal's veterans from behind.",
+      "text": "In 202 BC, in the African interior near Zama, Scipio and Hannibal finally met. Hannibal opened with eighty elephants; Scipio's men opened lanes and let them thunder through. When Masinissa's Numidians and Laelius's cavalry rode back and struck the Carthaginian veterans from behind, the fight — and the Second Punic War — was over.",
+      "sources": [
+        "Polybius 15.5-16",
+        "Livy 30.29-35"
+      ],
+      "phases": [
+        {
+          "id": "phase_elephant_charge",
+          "label": "Hannibal opens with about eighty elephants"
+        },
+        {
+          "id": "phase_cavalry_return",
+          "label": "Masinissa and Laelius return to strike the rear"
+        }
+      ]
+    },
+    {
+      "id": "cynoscephalae",
+      "name": "Cynoscephalae",
+      "year": -197,
+      "date_text": "197 BC",
+      "lat": 39.42,
+      "lon": 22.55,
+      "type": "battle",
+      "era": "mediterranean-expansion",
+      "narrated_beat": false,
+      "location": "The Dogs' Heads ridges in Thessaly, near Scotussa, in the hill country of modern Farsala",
+      "belligerents": "Roman Republic and allies vs Macedon under Philip V",
+      "commanders": {
+        "roman": "Titus Quinctius Flamininus",
+        "opponent": "Philip V of Macedon"
+      },
+      "forces": "On the order of 25,000 on each side, including allies (Aetolians on the Roman side). Ancient figures are rounded.",
+      "losses": "Livy, following Polybius, gives about 8,000 Macedonians killed and 5,000 captured, against about 700 Roman dead. The Roman figure is likely too neat and too low; the Macedonian disaster is not in doubt.",
+      "uncertainty_note": "Casualty asymmetry in the annalistic tradition is a familiar problem. The site in the Cynoscephalae hills is well established in general, not trench by trench.",
+      "outcome": "Roman victory. The Second Macedonian War ended; Philip kept his throne but lost his Greek hegemony.",
+      "roman_result": "victory",
+      "why_it_mattered": "A Roman legionary army had beaten a Macedonian phalanx in a set battle, on broken ground that punished the pike formation. In 196 BC Flamininus proclaimed the freedom of the Greeks at the Isthmian Games — a slogan that announced Rome as the new arbiter of the Greek world.",
+      "story": "One Macedonian wing had not even formed when the fight began in the misty hills. A Roman tribune, seeing the exposed rear of the successful phalanx, led about twenty maniples into its back and broke it. The legion had found the phalanx's blind spot.",
+      "text": "In 197 BC, on the broken Dogs' Heads ridges of Thessaly, Titus Flamininus defeated Philip V of Macedon. The phalanx was deadly where it stayed tight, and helpless once the ground and a Roman flank attack pulled it apart. A year later Flamininus told the Greeks they were free. The eastern Mediterranean had a new referee.",
+      "sources": [
+        "Polybius 18.19-27",
+        "Livy 33.7-10",
+        "Plutarch, Flamininus 7-9"
+      ]
+    },
+    {
+      "id": "pydna",
+      "name": "Pydna",
+      "year": -168,
+      "date_text": "22 June 168 BC (the day after a lunar eclipse recorded on 21 June)",
+      "lat": 40.394,
+      "lon": 22.616,
+      "type": "battle",
+      "era": "mediterranean-expansion",
+      "narrated_beat": false,
+      "location": "Near Pydna in Pieria, Macedonia, on the coastal plain south of modern Katerini",
+      "belligerents": "Roman Republic vs Macedon under King Perseus",
+      "commanders": {
+        "roman": "Lucius Aemilius Paullus",
+        "opponent": "Perseus of Macedon"
+      },
+      "forces": "Each side probably fielded on the order of 30,000-40,000. Livy's more precise-looking figures should be treated as approximate.",
+      "losses": "Livy and Plutarch claim some 20,000 Macedonians killed and 11,000 captured, against only about 100 Roman dead. The Roman figure is not credible as a complete loss total; the destruction of the Macedonian army is certain.",
+      "uncertainty_note": "The date is unusually secure because of the lunar eclipse on the night of 21-22 June 168 BC. The casualty contrast is a classic annalistic exaggeration on the Roman side.",
+      "outcome": "Crushing Roman victory. The Antigonid monarchy was abolished; Macedon was later turned into a province.",
+      "roman_result": "victory",
+      "why_it_mattered": "Pydna ended the Macedonian kingdom that had once been Alexander's and left Rome without a serious rival in the Greek east. The later sack of Corinth in 146 BC completed the reduction of Greece.",
+      "story": "The night before, the moon went into eclipse, and Paullus — who understood the astronomy — had a tribune explain it to the soldiers so the omen would not break them. The next day the phalanx pushed the Romans back, then opened fatal gaps on uneven ground; legionaries poured into them with short swords.",
+      "text": "On 22 June 168 BC, the day after a lunar eclipse, Lucius Aemilius Paullus broke the army of King Perseus near Pydna. The Macedonian phalanx first drove the Romans back, then lost its order on broken ground; legionaries pushed into the gaps and ended the Antigonid kingdom. Ancient writers give almost unbelievably low Roman losses; the eclipse date, at least, is solid.",
+      "sources": [
+        "Livy 44.36-42",
+        "Plutarch, Aemilius Paullus 17-22",
+        "Polybius 29 (fragments)"
+      ]
+    },
+    {
+      "id": "carthage-146",
+      "name": "Destruction of Carthage",
+      "year": -146,
+      "date_text": "146 BC (the city fell in the third year of the siege that began in 149)",
+      "lat": 36.853,
+      "lon": 10.323,
+      "type": "battle",
+      "era": "mediterranean-expansion",
+      "narrated_beat": false,
+      "location": "Carthage, on the coast near modern Tunis",
+      "belligerents": "Roman Republic vs Carthage",
+      "commanders": {
+        "roman": "Scipio Aemilianus",
+        "opponent": "Hasdrubal the Boetharch"
+      },
+      "forces": "A large Roman siege army and fleet, with a civic population and militia defending a still-formidable city. No reliable head-count survives.",
+      "losses": "Appian says the final street fighting lasted six days and that 50,000 people surrendered at the end. The number who died in the siege and the fire is unknown. Modern guesses vary widely.",
+      "uncertainty_note": "Appian, writing much later, is the main connected narrative. The later story that the Romans sowed the site with salt is a modern myth, not found in the ancient sources.",
+      "outcome": "The city was stormed, burned, and destroyed; the surviving population was sold. Africa became a Roman province. In the same year, Lucius Mummius destroyed Corinth.",
+      "roman_result": "victory",
+      "why_it_mattered": "The same year saw Carthage and Corinth ruined. The western and eastern basins of the Mediterranean were now under Roman power — a Roman lake in the making.",
+      "story": "For six days the Romans fought street by street up the Byrsa. Appian has Hasdrubal surrender while his wife, cursing him, throws herself and their children into the flames. Whether or not that scene is dressed for pathos, the city was left a ruin.",
+      "text": "In 146 BC, after a three-year siege, Scipio Aemilianus stormed Carthage. Appian describes six days of street fighting and 50,000 people left to surrender; the dead in the fire are not counted. The city was destroyed and Africa became a Roman province — and in the same year Corinth fell too. The tale that Rome sowed salt in the soil is a later myth, not an ancient report.",
+      "sources": [
+        "Appian, Punic Wars 127-132",
+        "Polybius 38-39 (fragments; Polybius was present)",
+        "Livy, Periocha 51"
+      ]
+    },
+    {
+      "id": "aquae-sextiae",
+      "name": "Aquae Sextiae",
+      "year": -102,
+      "date_text": "102 BC",
+      "lat": 43.503,
+      "lon": 5.734,
+      "type": "battle",
+      "era": "late-republic",
+      "narrated_beat": false,
+      "location": "Near Aquae Sextiae (Aix-en-Provence), often associated with the country around Pourrieres and Montagne Sainte-Victoire. The exact field is not certain.",
+      "belligerents": "Roman Republic vs the Teutones and Ambrones",
+      "commanders": {
+        "roman": "Gaius Marius",
+        "opponent": "Teutonic and Ambron leaders; King Teutobod of the Teutones is named in later tradition"
+      },
+      "forces": "Marius had several legions plus allies, perhaps 30,000-40,000. Ancient figures for the migrating peoples are huge and not trusted; a fighting force in the tens of thousands is more plausible than the hundreds of thousands in the sources.",
+      "losses": "Plutarch and later writers give enormous enemy death tolls (on the order of 100,000). These are rhetorical. Roman losses are not reliably recorded. The Teutones were effectively destroyed as a fighting migration.",
+      "uncertainty_note": "Numbers for the Cimbrian-Teutonic migrations are among the most inflated in the Latin tradition. The precise battlefield is also less certain than the general area.",
+      "outcome": "Decisive Roman victory. The Teutones were broken before they could enter Italy.",
+      "roman_result": "victory",
+      "why_it_mattered": "Together with Vercellae the next year, Aquae Sextiae ended the Cimbric War, the worst northern threat since the Allia, and made Marius the dominant man in Rome — with consequences for the late Republic.",
+      "story": "Marius posted a hidden detachment under Claudius Marcellus in a wooded ambush. When the Teutones were locked in a frontal fight, that force hit them from behind. Plutarch says the pursuit filled the valley.",
+      "text": "In 102 BC, Gaius Marius met the migrating Teutones and Ambrones near Aquae Sextiae in southern Gaul and destroyed them, in part with a hidden force that struck from the rear. Ancient death tolls in the hundreds of thousands are not believable, but the victory was real. It saved Italy from one half of the Cimbric threat; the other half would fall at Vercellae the next year.",
+      "sources": [
+        "Plutarch, Marius 15-21",
+        "Livy, Periocha 68",
+        "Frontinus, Stratagems 2.4.6"
+      ]
+    },
+    {
+      "id": "vercellae",
+      "name": "Vercellae",
+      "year": -101,
+      "date_text": "30 July 101 BC (the traditional day)",
+      "lat": 45.325,
+      "lon": 8.423,
+      "type": "battle",
+      "era": "late-republic",
+      "narrated_beat": false,
+      "location": "The Raudine Plain, traditionally near Vercellae (modern Vercelli) in the Po valley. Some scholars have argued for other sites in the region; the conventional pin remains Vercelli.",
+      "belligerents": "Roman Republic vs the Cimbri",
+      "commanders": {
+        "roman": "Gaius Marius and Quintus Lutatius Catulus",
+        "opponent": "Boiorix of the Cimbri (killed), with Lugius and others"
+      },
+      "forces": "Several Roman legions and allies under two commanders, perhaps 50,000 in a high estimate. Cimbric numbers in Plutarch are vast and not credible; a large migrating host, with a smaller fighting core, is all that can be said.",
+      "losses": "Plutarch reports 120,000 Cimbri killed and 60,000 captured, against 300 Roman dead — figures that cannot be taken literally. The Cimbri were destroyed as a threat.",
+      "uncertainty_note": "Both the astronomical casualty figures and, to a lesser degree, the exact site are problematic. The traditional date is 30 July.",
+      "outcome": "Decisive Roman victory. The Cimbric War ended.",
+      "roman_result": "victory",
+      "why_it_mattered": "The northern emergency was over. Marius, now the savior of Italy, stood at the height of his prestige; the political storms of the next decade were born in that glory.",
+      "story": "The Cimbri, Plutarch says, fought with their wagons circled behind them, and the women killed themselves and their children rather than be taken. Even if the scene is heightened, it became the Roman memory of the battle's end.",
+      "text": "On the Raudine Plain in 101 BC, traditionally near Vercellae, Marius and Catulus destroyed the Cimbri and killed their king, Boiorix. Plutarch's figures — 120,000 slain, 300 Romans dead — are not to be trusted, but the result is: the great northern migration was over, and Marius was the most famous man in Rome.",
+      "sources": [
+        "Plutarch, Marius 24-27",
+        "Livy, Periocha 68",
+        "Orosius 5.16"
+      ]
+    },
+    {
+      "id": "carrhae",
+      "name": "Carrhae",
+      "year": -53,
+      "date_text": "June 53 BC",
+      "lat": 36.865,
+      "lon": 39.031,
+      "type": "battle",
+      "era": "late-republic",
+      "narrated_beat": false,
+      "location": "The plain near Carrhae (modern Harran, southeastern Turkey)",
+      "belligerents": "Roman Republic vs the Parthian Empire",
+      "commanders": {
+        "roman": "Marcus Licinius Crassus (killed); his son Publius Crassus (killed)",
+        "opponent": "Surena (Surenas), a Parthian noble, in the service of King Orodes II"
+      },
+      "forces": "Plutarch: seven legions, nearly 4,000 cavalry, and about 4,000 light troops — on the order of 40,000-43,000 if the legions were reasonably up to strength. Surena's force is often put at around 10,000, mostly horse-archers with a core of cataphracts; that figure is plausible but not certain.",
+      "losses": "Plutarch: 20,000 Romans killed and 10,000 captured in the campaign, with a remnant escaping to Syria. Parthian losses are described as light.",
+      "uncertainty_note": "Plutarch is the main detailed source and is generally followed for the order of magnitude. Later stories of molten gold poured down Crassus's throat are Roman moralizing, not confirmed reportage.",
+      "outcome": "Catastrophic Roman defeat. Crassus was killed after the battle at a failed parley. The eagles were lost and became a long-running humiliation, recovered only under Augustus.",
+      "roman_result": "defeat",
+      "why_it_mattered": "Carrhae stopped Roman adventurism beyond the Euphrates for a generation, killed the third man of the so-called First Triumvirate, and left Pompey and Caesar to face each other alone.",
+      "story": "On a bare plain, Parthian horse-archers kept their distance and emptied their quivers into the packed legions, while cataphracts smashed any attempt to break out. Publius Crassus charged, was cut off, and died. His father, lured into a parley in the aftermath, was killed in the scuffle.",
+      "text": "In June 53 BC, near Carrhae in Mesopotamia, the Parthian commander Surena destroyed the army of Marcus Licinius Crassus with horse-archers and armoured cavalry. Plutarch says 20,000 Romans were killed and 10,000 captured; Crassus was slain after a failed parley. The defeat ended the three-man pact of Crassus, Pompey and Caesar — and left those two to fight it out.",
+      "sources": [
+        "Plutarch, Crassus 20-31",
+        "Cassius Dio 40.16-27",
+        "Britannica, Battle of Carrhae"
+      ]
+    },
+    {
+      "id": "alesia",
+      "name": "Alesia",
+      "year": -52,
+      "date_text": "September 52 BC",
+      "lat": 47.537,
+      "lon": 4.5,
+      "type": "battle",
+      "era": "late-republic",
+      "narrated_beat": true,
+      "location": "The Mandubian oppidum of Alesia, identified by most scholars with Alise-Sainte-Reine in Burgundy (a minority prefers other sites)",
+      "belligerents": "Roman Republic vs a Gallic coalition under Vercingetorix, plus a large relief army",
+      "commanders": {
+        "roman": "Julius Caesar, with lieutenants including Titus Labienus, Mark Antony, Gaius Trebonius and others",
+        "opponent": "Vercingetorix (besieged); Vercassivellaunos and Commius among leaders of the relief army"
+      },
+      "forces": "Caesar had 10-11 legions plus auxiliaries, often estimated at roughly 40,000-60,000 in all. He claims a relief army of about 250,000 and a large force inside Alesia; modern estimates more often put the relief in the region of 50,000-100,000 and the besieged lower still.",
+      "losses": "Caesar's figures — in one reading, hundreds of thousands of Gauls killed or captured, and 12,800 Roman casualties in a later epitome — are not independently checked and are widely thought exaggerated on the Gallic side. The Roman army was badly stretched but held.",
+      "uncertainty_note": "The only connected account is Caesar's own, written to justify the war. His enemy numbers are almost certainly too high. The Alise-Sainte-Reine identification is the majority view, not a unanimous one.",
+      "outcome": "Roman victory. Vercingetorix surrendered; organized Gallic resistance collapsed, and Gaul was brought under Roman power.",
+      "roman_result": "victory",
+      "why_it_mattered": "Alesia decided the Gallic Wars and added a vast, rich territory to Rome. It also made Caesar untouchable in Gaul — and, soon after, a player who could cross the Rubicon.",
+      "story": "Caesar ringed the hill with a line of ditches, towers and stakes facing in, then built a second line facing out. When the relief army came, the Romans fought both ways at once. Vercingetorix later rode out and laid down his arms.",
+      "text": "In September 52 BC, Caesar besieged Vercingetorix on the hill of Alesia and built two rings of fortification: one to hold the Gauls in, one to hold a huge relief army out. When that army came, the Romans fought both ways at once and held. Vercingetorix surrendered, and Gaul was Roman. Caesar's own numbers for the relief host are almost certainly too high.",
+      "sources": [
+        "Caesar, Gallic War 7.68-90",
+        "Plutarch, Caesar 27",
+        "Cassius Dio 40.39-41"
+      ],
+      "phases": [
+        {
+          "id": "phase_double_wall",
+          "label": "Inner and outer lines of investment"
+        },
+        {
+          "id": "phase_relief_assault",
+          "label": "Romans fight the besieged and the relief army at once"
+        },
+        {
+          "id": "phase_surrender",
+          "label": "Vercingetorix surrenders"
+        }
+      ]
+    },
+    {
+      "id": "pharsalus",
+      "name": "Pharsalus",
+      "year": -48,
+      "date_text": "9 August 48 BC (Julian reconstruction; sometimes cited simply as summer 48 BC)",
+      "lat": 39.297,
+      "lon": 22.384,
+      "type": "battle",
+      "era": "late-republic",
+      "narrated_beat": false,
+      "location": "The plain of Pharsalus in Thessaly, near modern Farsala",
+      "belligerents": "Caesar's Caesarian army vs the Pompeian army of the Republic's senate majority",
+      "commanders": {
+        "roman": "Julius Caesar",
+        "opponent": "Gnaeus Pompeius Magnus (Pompey); cavalry under Titus Labienus"
+      },
+      "forces": "Caesar claims about 22,000 infantry and 1,000 cavalry against Pompey's 45,000 infantry and 7,000 cavalry. He is an interested witness; most historians accept that he was outnumbered, especially in cavalry, without taking the totals as exact.",
+      "losses": "Caesar claims 15,000 Pompeians killed, 24,000 captured, and only 200 of his own dead. The last figure in particular is propaganda. Pompey's army was, in any case, broken.",
+      "uncertainty_note": "All detailed numbers come from the winning commander. The date 9 August is a widely used Julian equivalent.",
+      "outcome": "Caesarian victory. Pompey fled to Egypt and was murdered on arrival. The senatorial cause in the field did not recover.",
+      "roman_result": "civil",
+      "why_it_mattered": "Pharsalus decided the civil war against Pompey and left Caesar master of the Roman world — a mastery that lasted until the Ides of March, four years later.",
+      "story": "Pompey trusted his cavalry to outflank Caesar's right. Caesar had hidden a fourth line of cohorts behind that wing. They stood up, drove off the cavalry with their spears, and then hit the Pompeian flank. Pompey, watching the collapse, left the field and rode for the coast.",
+      "text": "On the plain of Pharsalus in 48 BC, Caesar, outnumbered, hid a fourth line of cohorts behind his right wing and used it to break Pompey's cavalry, then the army. Pompey fled to Egypt, where he was murdered. Caesar's own casualty figures are not to be trusted; the result is: the Republic's greatest general had lost to his former ally, and the civil war had a winner.",
+      "sources": [
+        "Caesar, Civil War 3.82-99",
+        "Plutarch, Caesar 42-47; Pompey 68-80",
+        "Appian, Civil Wars 2.64-82"
+      ]
+    },
+    {
+      "id": "philippi",
+      "name": "Philippi",
+      "year": -42,
+      "date_text": "October 42 BC (two battles, traditionally about 3 and 23 October)",
+      "lat": 41.013,
+      "lon": 24.286,
+      "type": "battle",
+      "era": "late-republic",
+      "narrated_beat": false,
+      "location": "The plain west of Philippi in Macedonia, near modern Filippoi, Greece",
+      "belligerents": "The triumvirs Mark Antony and Octavian vs the Liberators Brutus and Cassius",
+      "commanders": {
+        "roman": "Mark Antony and Octavian (the future Augustus)",
+        "opponent": "Marcus Junius Brutus and Gaius Cassius Longinus (both died by suicide)"
+      },
+      "forces": "Very large, perhaps 80,000-100,000 men on each side if the many legions named in the sources were anywhere near strength. Ancient legion counts are hard to convert into heads.",
+      "losses": "Not reliably known. Both Cassius (after the first battle) and Brutus (after the second) killed themselves. The Liberators' army dissolved.",
+      "uncertainty_note": "Appian and Plutarch are the main narratives; their legion counts and losses do not yield a firm head-count. The two-battle structure is clear.",
+      "outcome": "Victory for Antony and Octavian. The Republican or Liberator cause ended in the field.",
+      "roman_result": "civil",
+      "why_it_mattered": "Philippi avenged Caesar and cleared the way for the last rivalry of the Republic: Antony in the east, Octavian in the west, heading for Actium.",
+      "story": "In the first battle, Brutus overran Octavian's camp while Antony smashed Cassius's wing. Cassius, in the dust and confusion, thought the whole day was lost and killed himself — too soon. Three weeks later Brutus was defeated and fell on his sword.",
+      "text": "In October 42 BC, on the plain of Philippi, Antony and Octavian fought two battles against Brutus and Cassius, the men who had killed Caesar. Cassius killed himself after the first fight, wrongly thinking the day was lost; Brutus died after the second. The last Republican army was gone, and the future of Rome lay between the two victors.",
+      "sources": [
+        "Appian, Civil Wars 4.105-138",
+        "Plutarch, Brutus 38-53",
+        "Suetonius, Augustus 13"
+      ]
+    },
+    {
+      "id": "actium",
+      "name": "Actium",
+      "year": -31,
+      "date_text": "2 September 31 BC",
+      "lat": 38.925,
+      "lon": 20.725,
+      "type": "battle",
+      "era": "late-republic",
+      "narrated_beat": true,
+      "location": "The waters off the promontory of Actium, at the mouth of the Ambracian Gulf, western Greece",
+      "belligerents": "Octavian vs Mark Antony and Ptolemaic Egypt",
+      "commanders": {
+        "roman": "Octavian; the fleet was directed by Marcus Vipsanius Agrippa",
+        "opponent": "Mark Antony and Cleopatra VII"
+      },
+      "forces": "Ancient ship counts vary widely, often in the range of a few hundred galleys on each side, with Antony's typically described as heavier. Infantry numbers embarked are likewise uncertain.",
+      "losses": "Sources speak of several thousand dead (one common pairing is about 2,500 on Octavian's side and more than 5,000 on Antony's) and of large numbers of Antony's ships taken or burned. All such figures are approximate.",
+      "uncertainty_note": "The ancient narrative — Cleopatra's sudden departure, Antony following — is consistent in Plutarch and Cassius Dio, but modern historians still argue how far that flight was planned. Ship and casualty totals disagree.",
+      "outcome": "Naval victory for Octavian. Antony and Cleopatra fled to Egypt; both were dead the next year, and Octavian stood alone.",
+      "roman_result": "civil",
+      "why_it_mattered": "Actium ended the last civil war of the Republic. In 27 BC Octavian took the name Augustus, and the Principate began.",
+      "story": "As the fleets grappled, Cleopatra's squadron slipped through and headed south for Egypt. Antony boarded a five and followed her, leaving the rest of his line to be taken or burned. Within a year they were both dead in Alexandria.",
+      "text": "On 2 September 31 BC, off Actium in western Greece, Agrippa's fleet fought the ships of Antony and Cleopatra. In the ancient account, Cleopatra's squadron broke away for Egypt and Antony followed, leaving his fleet to be taken or destroyed. A year later both were dead, and Octavian was alone at the head of the Roman world.",
+      "sources": [
+        "Plutarch, Antony 61-68",
+        "Cassius Dio 50.31-35",
+        "Suetonius, Augustus 17"
+      ],
+      "phases": [
+        {
+          "id": "phase_cleopatra_breaks",
+          "label": "Cleopatra's squadron breaks away for Egypt"
+        },
+        {
+          "id": "phase_fleet_destroyed",
+          "label": "Antony's remaining fleet is taken or destroyed"
+        }
+      ]
+    },
+    {
+      "id": "teutoburg",
+      "name": "Teutoburg Forest",
+      "year": 9,
+      "date_text": "Autumn, AD 9 (over several days)",
+      "lat": 52.408,
+      "lon": 8.129,
+      "type": "battle",
+      "era": "principate",
+      "narrated_beat": true,
+      "location": "The main archaeological site is at Kalkriese, north of Osnabruck in Lower Saxony. The fighting unfolded along a length of track, not a single field.",
+      "belligerents": "Roman Empire vs a coalition of Germanic peoples led by the Cherusci",
+      "commanders": {
+        "roman": "Publius Quinctilius Varus (took his own life)",
+        "opponent": "Arminius of the Cherusci, a Roman-trained officer who had been given equestrian rank"
+      },
+      "forces": "Three legions — XVII, XVIII and XIX — plus cavalry, auxiliaries and camp followers: a column on the order of 15,000-20,000 combatants, and more non-combatants. Arminius's numbers are unknown.",
+      "losses": "The three legions were destroyed. Nearly all of the column was killed or enslaved; a few individuals escaped to the Rhine. Germanic losses are unknown.",
+      "uncertainty_note": "Kalkriese is the principal identified site, but the ambush was a running fight over days, as Cassius Dio describes. The Suetonius anecdote of Augustus beating his head on a door is a later biographical story, widely cited, not a contemporary transcript.",
+      "outcome": "Annihilating German victory. Rome abandoned the attempt to make the land between the Rhine and the Elbe into a province. Those legion numbers were never used again.",
+      "roman_result": "defeat",
+      "why_it_mattered": "Teutoburg fixed the Rhine, not the Elbe, as the practical northern frontier of the empire in Europe — a line that shaped European geography for centuries.",
+      "story": "Arminius, trusted as an ally, led Varus's column into tight forest and bog in the rain, then attacked for days. Varus fell on his sword. Suetonius says Augustus would beat his head against a door and cry out, 'Quintilius Varus, give me back my legions!'",
+      "text": "In the autumn of AD 9, Publius Quinctilius Varus led the Seventeenth, Eighteenth and Nineteenth legions into the German forests, trusting an officer named Arminius. Arminius had prepared an ambush. In rain and mud, over days, the column was destroyed; Varus killed himself. Rome never again made the Elbe its frontier. Suetonius says Augustus cried, 'Varus, give me back my legions!'",
+      "sources": [
+        "Cassius Dio 56.18-22",
+        "Velleius Paterculus 2.117-120",
+        "Tacitus, Annals 1.60-62",
+        "Suetonius, Augustus 23",
+        "Archaeology at Kalkriese"
+      ],
+      "quote": {
+        "text": "Quintilius Varus, give me back my legions!",
+        "cite": "Suetonius, Augustus 23"
+      },
+      "phases": [
+        {
+          "id": "phase_ambush",
+          "label": "The tribes attack the strung-out column"
+        },
+        {
+          "id": "phase_legions_destroyed",
+          "label": "The Seventeenth, Eighteenth and Nineteenth are wiped out"
+        }
+      ]
+    },
+    {
+      "id": "medway",
+      "name": "Medway",
+      "year": 43,
+      "date_text": "AD 43",
+      "lat": 51.389,
+      "lon": 0.498,
+      "type": "battle",
+      "era": "principate",
+      "narrated_beat": false,
+      "location": "A major river battle in Kent during the Claudian invasion, almost always identified with the River Medway near Rochester or Aylesford. Cassius Dio, the only detailed source, does not name the river.",
+      "belligerents": "Roman Empire vs Britons of the south-east, principally the Catuvellauni and their allies",
+      "commanders": {
+        "roman": "Aulus Plautius; Gaius Hosidius Geta is singled out for a hard fight; the emperor Claudius later arrived to complete the campaign",
+        "opponent": "Togodumnus and Caratacus"
+      },
+      "forces": "The invasion force is usually put at around 40,000 (four legions plus auxiliaries), not all of them engaged on a single day. British numbers are unknown.",
+      "losses": "Not recorded in any usable total. Togodumnus seems to have died in this phase of the campaign (Dio). The Romans forced the crossing after two days of fighting.",
+      "uncertainty_note": "The identification with the Medway is a strong scholarly inference, not a named fact in Dio. Force and loss totals are not preserved.",
+      "outcome": "Roman victory. The road to the Catuvellaunian capital at Camulodunum (Colchester) was opened; Claudius entered to receive the surrender of a number of British kings.",
+      "roman_result": "victory",
+      "why_it_mattered": "It was the decisive field fight of the invasion that made Britain a Roman province, a commitment that would last, in one form or another, for three and a half centuries.",
+      "story": "Dio says Batavian auxiliaries swam the river in full kit and attacked the British chariot horses from the water, while a hard second day almost broke Hosidius Geta — who plunged back into the fight and turned it.",
+      "text": "In AD 43, Aulus Plautius forced a defended river crossing in Kent, almost certainly on the Medway, against Togodumnus and Caratacus. Dio describes a two-day battle in which Batavian auxiliaries swam the river and attacked the British chariot teams. The victory opened the way to Camulodunum, and Britain became a Roman province.",
+      "sources": [
+        "Cassius Dio 60.19-21",
+        "Suetonius, Claudius 17"
+      ]
+    },
+    {
+      "id": "watling-street",
+      "name": "Watling Street",
+      "year": 60,
+      "date_text": "AD 60 or 61 (the year is still debated)",
+      "lat": 52.569,
+      "lon": -1.53,
+      "type": "battle",
+      "era": "principate",
+      "narrated_beat": false,
+      "location": "Somewhere along the Roman road later called Watling Street, in the Midlands. Mancetter in Warwickshire is a leading candidate, not a proven site.",
+      "belligerents": "Roman Empire vs a British coalition led by the Iceni and Trinovantes",
+      "commanders": {
+        "roman": "Gaius Suetonius Paulinus",
+        "opponent": "Boudica (Boudicca), queen of the Iceni"
+      },
+      "forces": "Tacitus: a Roman force of about 10,000 (a legion, detachments, and auxiliaries). He and Cassius Dio give vast figures for Boudica's host, which are not trusted; it was clearly much larger than the Roman line.",
+      "losses": "Tacitus claims 80,000 Britons killed and 400 Romans. Those numbers are rhetorical. The British army was broken, and the revolt collapsed; Boudica died soon after, by suicide in Tacitus, by illness in Dio.",
+      "uncertainty_note": "The year (60 vs 61) and the battlefield are both unsettled. Casualty figures in Tacitus and Dio are not credible as statistics. The pin at Mancetter is a conventional best guess.",
+      "outcome": "Roman victory. The Boudican revolt ended, after the destruction of Camulodunum, Londinium and Verulamium.",
+      "roman_result": "victory",
+      "why_it_mattered": "Britain was nearly lost in its first generation as a province. The victory kept the island in the empire, at a terrible cost to the southern tribes and to the three towns that had already been burned.",
+      "story": "Suetonius chose a narrow defile with woods behind him, so he could not be outflanked. The British wagons, parked in a ring at the rear of their own host, became a trap in the rout. Tacitus says the killing filled the space between the trees and the wagons.",
+      "text": "In AD 60 or 61, Gaius Suetonius Paulinus met Boudica's far larger host somewhere on Watling Street and broke it, fighting from a narrow defile with his rear protected by woods. The site is still not known for certain; Mancetter is one leading guess. Tacitus's death tolls are not believable, but the result was: the revolt that had burned three towns was over, and Britain stayed Roman.",
+      "sources": [
+        "Tacitus, Annals 14.29-39",
+        "Cassius Dio 62.1-12"
+      ]
+    },
+    {
+      "id": "jerusalem-70",
+      "name": "Siege of Jerusalem",
+      "year": 70,
+      "date_text": "AD 70 (the city and the Temple fell in late summer; Jewish tradition marks the Temple's destruction on 9 Av)",
+      "lat": 31.778,
+      "lon": 35.235,
+      "type": "battle",
+      "era": "principate",
+      "narrated_beat": false,
+      "location": "Jerusalem",
+      "belligerents": "Roman Empire vs Jewish rebel factions in the First Jewish War",
+      "commanders": {
+        "roman": "Titus, son of the emperor Vespasian, with Tiberius Julius Alexander among his senior officers",
+        "opponent": "John of Gischala, Simon bar Giora, and Eleazar ben Simon, leading rival factions inside the city"
+      },
+      "forces": "Titus commanded several legions (V Macedonica, X Fretensis, XII Fulminata, XV Apollinaris) plus allies and auxiliaries — a large siege army, perhaps 50,000 or more. The number of people trapped in the city is highly uncertain.",
+      "losses": "Josephus, a participant who later wrote under Flavian patronage, gives impossible figures (over a million dead in the siege). Modern estimates vary from tens of thousands upward and cannot be fixed. The Temple was burned; the city was largely destroyed.",
+      "uncertainty_note": "Josephus is indispensable and also compromised: he was a former rebel commander writing for the victors, and his numbers are widely rejected. The fact of the destruction is not in doubt.",
+      "outcome": "Roman victory. Jerusalem was taken and the Second Temple destroyed. The triumph in Rome is commemorated on the Arch of Titus.",
+      "roman_result": "victory",
+      "why_it_mattered": "The destruction of the Temple transformed Judaism and became a wound in Jewish memory. For Rome, it sealed the Flavian dynasty's claim to have won a major eastern war.",
+      "story": "Josephus describes famine, factional killing inside the walls, and a fire in the Temple that Titus — in Josephus's version — had not wanted to start. Whether or not that apology is true, the sanctuary burned, and the spoils were later carved on a Roman arch.",
+      "text": "In the late summer of AD 70, Titus stormed Jerusalem after a brutal siege and the Second Temple went up in flames. Josephus, who was there and later wrote for the Flavians, gives casualty figures no modern historian accepts; the destruction itself is certain. The loss of the Temple reshaped Judaism, and Rome advertised the victory on the Arch of Titus.",
+      "sources": [
+        "Josephus, Jewish War books 5-6",
+        "Tacitus, Histories 5.11-13 (incomplete)",
+        "Arch of Titus, Rome"
+      ]
+    },
+    {
+      "id": "mons-graupius",
+      "name": "Mons Graupius",
+      "year": 83,
+      "date_text": "AD 83 or 84",
+      "lat": 57.292,
+      "lon": -2.532,
+      "type": "battle",
+      "era": "principate",
+      "narrated_beat": false,
+      "location": "In northern Scotland (Caledonia). The mountain is unidentified; Bennachie in Aberdeenshire is a frequently cited candidate, not a proof.",
+      "belligerents": "Roman Empire vs Caledonian tribes",
+      "commanders": {
+        "roman": "Gnaeus Julius Agricola",
+        "opponent": "Calgacus, named only in Tacitus and possibly a literary figure"
+      },
+      "forces": "Tacitus: 8,000 auxiliary infantry in the main line, 3,000 cavalry, with the legions held in reserve; he puts the Caledonians at 30,000. These are a single author's figures, a generation after the event, and should be treated as approximate.",
+      "losses": "Tacitus: 10,000 Caledonians killed and 360 Romans. The contrast is characteristic of his style and is not independently confirmed.",
+      "uncertainty_note": "The year, the site, the enemy numbers, and even the historicity of Calgacus's famous speech are all open. The speech in Tacitus — including the line about making a desert and calling it peace — is a literary composition, not a recorded address.",
+      "outcome": "Roman victory in the field. Agricola was recalled soon after; Rome never permanently occupied the far north of Scotland.",
+      "roman_result": "victory",
+      "why_it_mattered": "It marks the high-water point of Roman arms in Britain. The win was real enough to be reported, but it did not become a lasting conquest of Caledonia.",
+      "story": "Tacitus, Agricola's son-in-law, has the Caledonian leader Calgacus denounce Roman empire in a speech written in Rome: they make a solitude and call it peace. It is one of the great denunciations in Latin literature, and it is Tacitus's voice, not a transcript from the Highlands.",
+      "text": "In AD 83 or 84, Agricola defeated a Caledonian host at a mountain Tacitus calls Mons Graupius, somewhere in northern Scotland — Bennachie is only a guess. Auxiliaries won the fight; the legions barely had to be used. Tacitus's casualty figures and the famous speech he gave the Caledonian leader Calgacus are literature as much as report, and Rome did not stay in the far north.",
+      "sources": [
+        "Tacitus, Agricola 29-38"
+      ]
+    },
+    {
+      "id": "sarmizegetusa",
+      "name": "Sarmizegetusa",
+      "year": 106,
+      "date_text": "AD 106 (the climax of Trajan's Second Dacian War, 105-106)",
+      "lat": 45.623,
+      "lon": 23.31,
+      "type": "battle",
+      "era": "principate",
+      "narrated_beat": false,
+      "location": "Sarmizegetusa Regia, the Dacian royal fortress in the Orastie Mountains of modern Romania (not the later Roman colony of the same name in the plain)",
+      "belligerents": "Roman Empire vs the Dacian kingdom",
+      "commanders": {
+        "roman": "The emperor Trajan",
+        "opponent": "King Decebalus (took his own life)"
+      },
+      "forces": "A very large imperial army: several legions, vexillations and auxiliaries, among the biggest concentrations of the Principate. Precise totals are not preserved.",
+      "losses": "Not reliably recorded. The Dacian capital fell; Decebalus killed himself to avoid capture, and his head was sent to Rome. Dacian and Roman dead in the two wars are unknown.",
+      "uncertainty_note": "The best visual narrative is Trajan's Column, a work of imperial art, not a staff diary. Literary sources for the wars are thin (Dio in epitome, a few fragments).",
+      "outcome": "Roman victory. Dacia was annexed as a province; its gold mines became a famous windfall.",
+      "roman_result": "victory",
+      "why_it_mattered": "The Dacian wars were the last great territorial conquest of the Principate in Europe. Under Trajan the empire would soon reach its greatest extent, from the North Sea to the Persian Gulf.",
+      "story": "Decebalus fled into the mountains and cut his own throat as Roman cavalry closed in. The scene is carved on Trajan's Column, and a soldier named Tiberius Claudius Maximus later claimed, on his tombstone, to have been the man who caught the king.",
+      "text": "In AD 106, Trajan's army took Sarmizegetusa Regia, the mountain capital of Dacia. King Decebalus killed himself rather than be paraded in Rome; his kingdom became a province, and its gold went west. The wars are carved, in imperial shorthand, on Trajan's Column. A few years later, in AD 117, the empire stood at its widest.",
+      "sources": [
+        "Cassius Dio 68.6-14 (in Xiphilinus's epitome)",
+        "Trajan's Column, Rome",
+        "Tombstone of Tiberius Claudius Maximus"
+      ]
+    },
+    {
+      "id": "edessa",
+      "name": "Edessa",
+      "year": 260,
+      "date_text": "AD 260",
+      "lat": 37.15,
+      "lon": 38.795,
+      "type": "battle",
+      "era": "crisis",
+      "narrated_beat": false,
+      "location": "Near Edessa (modern Sanliurfa, Turkey), in the borderland of Osroene, probably between Carrhae and Edessa",
+      "belligerents": "Roman Empire vs the Sasanian (Persian) Empire",
+      "commanders": {
+        "roman": "The emperor Valerian (captured)",
+        "opponent": "Shapur I"
+      },
+      "forces": "Unknown in any trustworthy detail. Both were substantial field armies; later numbers are guesswork.",
+      "losses": "Unknown. The defining loss was the emperor himself, captured with senior officers. The army was defeated and, in Shapur's own inscription, destroyed or taken.",
+      "uncertainty_note": "The capture is certain: Shapur recorded it in the Res Gestae Divi Saporis, and Roman sources agree. Later Christian and Roman stories of Valerian's humiliation and flaying (as in Lactantius) are polemic and cannot be confirmed. He died in Persian captivity.",
+      "outcome": "Sasanian victory. Valerian became the only Roman emperor taken in battle by a foreign enemy. The eastern frontier reeled; the crisis of the third century deepened.",
+      "roman_result": "defeat",
+      "why_it_mattered": "An emperor in enemy hands was an unimaginable shock. It advertised the weakness of a state already cracking under usurpation, plague, and invasion, and it stood as the low point of the third-century crisis in the east.",
+      "story": "Shapur had the scene carved at Naqsh-e Rostam: a mounted Persian king, a standing Roman in the cap of office, and a kneeling one. Valerian never came home. What was done to him in captivity is a place where later writers let their imaginations go, and we should not follow them past the evidence.",
+      "text": "In AD 260, near Edessa, the emperor Valerian met the Sasanian king Shapur I and was defeated and captured — the only Roman emperor taken in battle by a foreign enemy. Shapur recorded the feat in his own inscription and in rock reliefs. Valerian died in captivity; later tales of ritual humiliation are unproven. The eastern frontier, and the prestige of the throne, were shaken.",
+      "sources": [
+        "Res Gestae Divi Saporis",
+        "Rock reliefs at Naqsh-e Rostam",
+        "Eutropius 9.7",
+        "Aurelius Victor, De Caesaribus 32",
+        "Lactantius, On the Deaths of the Persecutors 5 (hostile later account)"
+      ]
+    },
+    {
+      "id": "milvian-bridge",
+      "name": "Milvian Bridge",
+      "year": 312,
+      "date_text": "28 October 312",
+      "lat": 41.936,
+      "lon": 12.467,
+      "type": "battle",
+      "era": "tetrarchy-constantine",
+      "narrated_beat": false,
+      "location": "The Pons Milvius (Ponte Milvio) on the Tiber, just north of Rome, and the approaches to it",
+      "belligerents": "Constantine vs Maxentius (two emperors in a civil war of the Tetrarchic succession)",
+      "commanders": {
+        "roman": "Constantine",
+        "opponent": "Maxentius (drowned in the Tiber)"
+      },
+      "forces": "Uncertain. Constantine had a veteran army from the Rhine, probably smaller than the forces Maxentius could in theory draw from Italy; ancient figures vary and are not consistent.",
+      "losses": "Not reliably totaled. Maxentius's army broke; he drowned when a bridge of boats over the Tiber failed in the retreat. Constantine entered Rome the next day.",
+      "uncertainty_note": "The battle is certain; the religious experience before it is reported in two Christian versions that do not match. Lactantius describes a dream the night before, telling Constantine to mark the shields with a heavenly sign. Eusebius, later, describes a vision of a cross in the sky and the words 'In this sign, conquer.' Both writers were close to Constantine; historians treat the reports as testimony, not as simple fact.",
+      "outcome": "Victory for Constantine. He became master of the western empire; in 324 he would take the east as well. In 313 the so-called Edict of Milan granted official tolerance to Christians.",
+      "roman_result": "civil",
+      "why_it_mattered": "It was the turning point of Constantine's career and, with it, of the empire's relationship to Christianity. A few years later he would found Constantinople, and the center of gravity would begin to move east.",
+      "story": "Maxentius drew up on the far side of the Tiber, with a pontoon behind him. When his line broke, the crush on the bridge dumped men into the river, the emperor among them. His body was fished out; his head was paraded into the city.",
+      "text": "On 28 October 312, Constantine defeated Maxentius at the Milvian Bridge, just north of Rome. Maxentius drowned in the Tiber when the bridge behind his army failed. Lactantius and Eusebius, two Christian writers close to the winner, say Constantine fought under a heavenly sign — a dream in one version, a vision and the words 'In this sign, conquer' in the other. He entered Rome as master of the West.",
+      "sources": [
+        "Lactantius, On the Deaths of the Persecutors 44",
+        "Eusebius, Life of Constantine 1.28-31; Church History 9.9",
+        "Panegyrici Latini 12(9)"
+      ]
+    },
+    {
+      "id": "adrianople",
+      "name": "Adrianople",
+      "year": 378,
+      "date_text": "9 August 378",
+      "lat": 41.81,
+      "lon": 26.5,
+      "type": "battle",
+      "era": "western-fall",
+      "narrated_beat": true,
+      "location": "Near Adrianople (modern Edirne, in European Turkey); the field itself lay some miles from the city, in the heat of the Thracian plain",
+      "belligerents": "Eastern Roman Empire vs a Gothic coalition (Thervingi, Greuthungi, and Alan allies)",
+      "commanders": {
+        "roman": "The emperor Valens (killed); senior officers including Sebastianus and Traianus also died",
+        "opponent": "Fritigern (Thervingi); Greuthungi cavalry under Alatheus and Saphrax"
+      },
+      "forces": "Modern estimates often fall in a band of about 15,000-30,000 for Valens and perhaps 15,000-20,000 or more for the Goths; the sources do not permit precision. Valens did not wait for the western emperor Gratian and his reinforcements.",
+      "losses": "Ammianus, the principal source, says only about a third of the Roman army escaped — a loss often put at 10,000-20,000 dead, including the emperor, whose body was never found. Gothic losses are unknown.",
+      "uncertainty_note": "Ammianus Marcellinus, a well-informed soldier-historian, is by far the best source, but even he does not give a staff total. Force estimates in modern books therefore differ.",
+      "outcome": "Gothic victory. The eastern field army was shattered; Valens was dead. Peace, when it came in 382, settled the Goths inside the empire as federates — a new and unstable bargain.",
+      "roman_result": "defeat",
+      "why_it_mattered": "Ammianus compared it to Cannae. It was the worst Roman field defeat in centuries, it killed an emperor, and it advertised that the empire could no longer dictate terms on its own soil in the Balkans.",
+      "story": "The army marched in full August heat without waiting for Gratian, and attacked a wagon laager before it was properly formed. Then the Greuthungi cavalry, returning from foraging, hit the Roman flank. The line folded in on itself; Valens disappeared in the crush or, in another version, in a burning cottage.",
+      "text": "On 9 August 378, the emperor Valens attacked Fritigern's Goths near Adrianople without waiting for western reinforcements, in the full heat of the day. Gothic cavalry returned from foraging and struck the flank; the Roman line collapsed. Something like two thirds of the army died, and Valens's body was never found. Ammianus, who left the best account, thought of Cannae.",
+      "sources": [
+        "Ammianus Marcellinus 31.12-13",
+        "Socrates, Church History 4.38",
+        "Peter Heather, The Fall of the Roman Empire (modern discussion of numbers)"
+      ],
+      "phases": [
+        {
+          "id": "phase_cavalry_flank",
+          "label": "Gothic cavalry strikes the Roman flank"
+        },
+        {
+          "id": "phase_collapse",
+          "label": "The Roman line folds in on itself; Valens is lost"
+        }
+      ]
+    },
+    {
+      "id": "sack-410",
+      "name": "Sack of Rome",
+      "year": 410,
+      "date_text": "24 August 410 (the city was entered after a third siege; the sack lasted about three days)",
+      "lat": 41.89,
+      "lon": 12.492,
+      "type": "battle",
+      "era": "western-fall",
+      "narrated_beat": false,
+      "location": "Rome",
+      "belligerents": "Visigoths vs the Western Roman Empire (the court was at Ravenna)",
+      "commanders": {
+        "roman": "The emperor Honorius, absent in Ravenna; no effective field commander in the city",
+        "opponent": "Alaric I"
+      },
+      "forces": "A Visigothic army that had been inside Italy for years, inflated or deflated by guesswork in later writers. The city was hungry and lightly defended.",
+      "losses": "Not tallied in any reliable form. Compared with later legend, the sack was relatively restrained: some churches were respected, and the city was not systematically burned. It was still a profound shock.",
+      "uncertainty_note": "This was a sack, not a pitched battle. Procopius's later anecdote of Honorius and his chicken named Roma is a story told a century later, not a contemporary report.",
+      "outcome": "Visigothic success. Alaric left after a few days, taking plunder and hostages, and died later that year. The empire in the West continued, weaker and more exposed.",
+      "roman_result": "defeat",
+      "why_it_mattered": "Rome had not been taken by a foreign enemy since the Gauls, eight centuries earlier. Jerome wrote that the city which had taken the whole world was itself taken. The political capital had already moved, but the symbolic wound was enormous.",
+      "story": "The Salarian Gate was opened on 24 August, probably by someone inside, after a siege that had starved the city. For three days the Visigoths plundered. St. Jerome, far away in Bethlehem, could hardly believe the news.",
+      "text": "On 24 August 410, Alaric's Visigoths entered Rome — the first time in eight hundred years that a foreign army had taken the city. The sack lasted about three days and was milder than later legend, but the shock was huge. Honorius was in Ravenna. Jerome wrote that the city which had taken the world was itself taken.",
+      "sources": [
+        "Zosimus 5.35-41",
+        "Orosius 7.39",
+        "Jerome, Letter 127 and the commentary on Ezekiel (preface)",
+        "Sozomen 9.9"
+      ]
+    },
+    {
+      "id": "catalaunian-plains",
+      "name": "Catalaunian Plains",
+      "year": 451,
+      "date_text": "June 451 (a precise day is sometimes given as 20 June, but it is not secure)",
+      "lat": 48.95,
+      "lon": 4.37,
+      "type": "battle",
+      "era": "western-fall",
+      "narrated_beat": false,
+      "location": "The Catalaunian Plains (Campus Mauriacus) in Champagne. Traditionally placed near Chalons-en-Champagne; other candidates lie closer to Troyes. The exact field is unknown.",
+      "belligerents": "A Western Roman and allied army (including Visigoths and Franks) vs the Huns and their subject peoples",
+      "commanders": {
+        "roman": "Flavius Aetius, with Theodoric I of the Visigoths (killed) and his son Thorismund",
+        "opponent": "Attila; allied and subject kings including the Gepids under Ardaric"
+      },
+      "forces": "Jordanes, writing a century later, gives fantastical totals in the hundreds of thousands. Modern estimates sometimes suggest perhaps 30,000-50,000 on each side, but this is informed guesswork.",
+      "losses": "Described as very heavy on both sides; Theodoric I was killed. No trustworthy figures exist. Attila withdrew from Gaul after the battle.",
+      "uncertainty_note": "The main connected narrative is Jordanes (6th century), drawing on Cassiodorus and Gothic tradition. Numbers are unusable. The site is not identified. The outcome was a bloody check, not a clean annihilation.",
+      "outcome": "A hard-fought strategic success for Aetius and his allies: Attila's invasion of Gaul was halted, though the Hunnic army was not destroyed. Attila invaded Italy the next year.",
+      "roman_result": "victory",
+      "why_it_mattered": "It is often called the last great combined stand of the Western Empire and its Gothic allies. It did not save civilization in the tidy way later retellings like, but it did keep Attila from taking Gaul.",
+      "story": "Jordanes says the fighting around a ridge was so fierce that a brook ran with blood, and that Theodoric was thrown and trampled — or speared — in the press. That night Attila is said to have prepared a funeral pyre of saddles in case the camp was overrun. The next day, he was allowed to withdraw.",
+      "text": "In June 451, on the Catalaunian Plains in Champagne, Aetius and a coalition that included the Visigothic king Theodoric I met Attila's Huns in a brutal, confused battle. Theodoric was killed; Attila withdrew from Gaul. Jordanes's huge numbers are not believable, and the exact field is still lost. What remains is the result: the Hunnic invasion of Gaul was stopped, if not destroyed.",
+      "sources": [
+        "Jordanes, Getica 36-41",
+        "Hydatius, Chronicle",
+        "Prosper of Aquitaine",
+        "Sidonius Apollinaris, letters and panegyrics (context)"
+      ]
+    },
+    {
+      "id": "sack-455",
+      "name": "Vandal sack of Rome",
+      "year": 455,
+      "date_text": "2-16 June 455 (about fourteen days of plunder)",
+      "lat": 41.89,
+      "lon": 12.492,
+      "type": "battle",
+      "era": "western-fall",
+      "narrated_beat": false,
+      "location": "Rome",
+      "belligerents": "The Vandal kingdom of North Africa vs the Western Roman Empire",
+      "commanders": {
+        "roman": "Petronius Maximus, who had just seized the throne, was killed by a mob as he fled, before the Vandals entered; Pope Leo I is credited with negotiating to limit the violence",
+        "opponent": "Gaiseric (Genseric)"
+      },
+      "forces": "A Vandal expeditionary force and fleet from Carthage. No reliable numbers.",
+      "losses": "Not totaled. The plunder was thorough — including treasures from the Temple of Jupiter and captives from the imperial family — but contemporary sources credit Leo with persuading Gaiseric to spare the city from fire and wholesale slaughter.",
+      "uncertainty_note": "A sack, not a field battle. Later tradition blackens it more than the mid-fifth-century chronicles do; the word vandalism is a much later coinage and should not be read back as a contemporary description.",
+      "outcome": "The Vandals looted Rome for two weeks and sailed back to Carthage with spoils and hostages, including the empress Eudoxia and her daughters. The Western court was left even weaker.",
+      "roman_result": "defeat",
+      "why_it_mattered": "Coming 45 years after Alaric, the second sack showed that Rome itself could now be raided from the sea at will. Twenty-one years later, the Western line of emperors ended.",
+      "story": "Valentinian III had been murdered; Petronius Maximus grabbed the purple and forced the widowed Eudoxia into marriage. She is said to have appealed to Gaiseric. Whether or not that invitation was real, the Vandal fleet arrived, Maximus was stoned in the streets, and Leo met Gaiseric at the gates.",
+      "text": "In June 455, Gaiseric's Vandals entered Rome and plundered it for two weeks. Pope Leo I, contemporary chronicles say, persuaded them not to burn the city or massacre the population; the treasures and the imperial captives still sailed for Carthage. It was the second sack in a generation, and the Western throne never recovered its authority.",
+      "sources": [
+        "Prosper of Aquitaine (contemporary)",
+        "Hydatius",
+        "Victor of Vita (Vandal Africa, context)"
+      ]
+    },
+    {
+      "id": "yarmouk",
+      "name": "Yarmouk",
+      "year": 636,
+      "date_text": "August 636 (a battle of several days, often placed about mid-month)",
+      "lat": 32.658,
+      "lon": 35.868,
+      "type": "battle",
+      "era": "middle-byzantine",
+      "narrated_beat": true,
+      "location": "The valley of the Yarmouk River, on the present border of Syria and Jordan, southeast of the Golan",
+      "belligerents": "Eastern Roman (Byzantine) Empire vs the Rashidun Caliphate",
+      "commanders": {
+        "roman": "Theodore Trithyrius, Vahan (Baanes), and other officers, under the overall direction of the emperor Heraclius, who was not on the field",
+        "opponent": "Khalid ibn al-Walid"
+      },
+      "forces": "Both Greek and Arabic sources give large, mutually inconsistent figures. Modern estimates vary widely; a cautious range is tens of thousands on each side, not the hundreds of thousands in some medieval totals.",
+      "losses": "Not reliably known. The Byzantine army was broken and many were driven into ravines and broken ground. Syria was lost in the aftermath.",
+      "uncertainty_note": "The Arabic tradition is full and late; Theophanes and other Greek sources are thinner. Numbers on both sides are inflated. The farewell to Syria attributed to Heraclius is a later story, not a documented utterance.",
+      "outcome": "Rashidun victory. Byzantine rule in Syria collapsed; Jerusalem would surrender in 637 or 638.",
+      "roman_result": "defeat",
+      "why_it_mattered": "Yarmouk decided the fate of Roman Syria and, with it, the Levantine core of the eastern empire. Egypt would follow. The empire that survived would be smaller, harder, and centered on Anatolia and the capital.",
+      "story": "After days of fighting in heat and dust, the Byzantine cavalry was separated from the infantry and the line was pushed toward the gorges of the Yarmouk. Later tradition has Heraclius looking back on the province and bidding it farewell. That line is legend-tinged; the loss of Syria was real.",
+      "text": "In August 636, a large Byzantine army met the Arab forces of Khalid ibn al-Walid by the Yarmouk River. After days of fighting, the imperial cavalry was cut off and the infantry was driven toward the ravines. Syria was lost for good. Later tradition has Heraclius say farewell to the province; the quotation is late, the strategic fact is not.",
+      "sources": [
+        "Theophanes the Confessor",
+        "al-Tabari and other early Islamic historians (later compilations)",
+        "Modern syntheses of the 7th-century conquests"
+      ],
+      "phases": [
+        {
+          "id": "phase_cavalry_cut_off",
+          "label": "Byzantine cavalry is separated and cut off"
+        },
+        {
+          "id": "phase_rout",
+          "label": "Infantry is driven toward the ravines"
+        }
+      ]
+    },
+    {
+      "id": "manzikert",
+      "name": "Manzikert",
+      "year": 1071,
+      "date_text": "26 August 1071",
+      "lat": 39.148,
+      "lon": 42.535,
+      "type": "battle",
+      "era": "middle-byzantine",
+      "narrated_beat": true,
+      "location": "Near Manzikert (modern Malazgirt), north of Lake Van in eastern Anatolia",
+      "belligerents": "Byzantine Empire vs the Seljuk Sultanate",
+      "commanders": {
+        "roman": "The emperor Romanos IV Diogenes (captured)",
+        "opponent": "Alp Arslan"
+      },
+      "forces": "A large imperial army, including mercenaries and levies, against a more mobile Seljuk force. Medieval totals are not trustworthy; both sides were substantial.",
+      "losses": "Uncertain. The political loss was larger than any one tally: the emperor was captured, part of the army deserted or failed to support him, and the subsequent civil conflict opened Anatolia to Turkish settlement.",
+      "uncertainty_note": "Michael Attaleiates, who was present, is the key Byzantine witness; later accounts dramatize the desertion, especially the role of Andronikos Doukas. The long-term opening of Anatolia was a process of the years after the battle, not a single afternoon.",
+      "outcome": "Seljuk victory. Romanos was captured — the first Byzantine emperor taken by the Turks — then released, and soon deposed. Central Anatolia slipped from effective imperial control in the years that followed.",
+      "roman_result": "defeat",
+      "why_it_mattered": "Manzikert is the conventional turning point after which the Anatolian heartland, the empire's reservoir of men and grain, began to be lost. The road to a much smaller, late Byzantine state starts here.",
+      "story": "A retreat order late in the day was misread as a rout. Units in the rear, among them men loyal to Romanos's rivals, left the field. The emperor was surrounded, captured, and brought to Alp Arslan, who treated him, the sources say, with surprising courtesy — and then sent him home to a civil war.",
+      "text": "On 26 August 1071, near Manzikert in eastern Anatolia, the emperor Romanos IV Diogenes fought the Seljuk sultan Alp Arslan. A retreat was misread, rivals in the rear walked away, and Romanos was surrounded and captured — the first emperor taken by the Turks. He was later released, then deposed. In the years that followed, the Anatolian heartland began to slip away.",
+      "sources": [
+        "Michael Attaleiates, History",
+        "Nikephoros Bryennios",
+        "John Skylitzes Continuatus"
+      ],
+      "phases": [
+        {
+          "id": "phase_retreat_confusion",
+          "label": "A retreat order is misread"
+        },
+        {
+          "id": "phase_emperor_captured",
+          "label": "Romanos is surrounded and captured"
+        }
+      ]
+    },
+    {
+      "id": "constantinople-1453",
+      "name": "Fall of Constantinople",
+      "year": 1453,
+      "date_text": "29 May 1453 (after a siege that began on 6 April)",
+      "lat": 41.012,
+      "lon": 28.978,
+      "type": "battle",
+      "era": "late-byzantine",
+      "narrated_beat": true,
+      "location": "Constantinople (modern Istanbul), especially the Theodosian land walls and the Golden Horn",
+      "belligerents": "Byzantine Empire and a few western helpers vs the Ottoman Empire",
+      "commanders": {
+        "roman": "Constantine XI Palaiologos (killed in the final assault)",
+        "opponent": "Sultan Mehmed II"
+      },
+      "forces": "The defenders are often estimated at around 7,000-8,000, including Genoese and other western troops under Giovanni Giustiniani. The Ottoman army and fleet were far larger — tens of thousands at least; some contemporary figures are higher than modern historians accept.",
+      "losses": "Not precisely known. The city was stormed at dawn on 29 May; Constantine XI died in the fighting and was not securely identified afterward. A three-day sack followed, later limited by the sultan.",
+      "uncertainty_note": "Greek, Italian and Ottoman accounts (Sphrantzes, Doukas, Kritoboulos, Leonard of Chios and others) agree on the outline and disagree on numbers and some details of the last hours. Constantine's exact death scene is not documented.",
+      "outcome": "Ottoman victory. After 1,123 years, the city of Constantine fell. The Eastern Roman Empire ended.",
+      "roman_result": "defeat",
+      "why_it_mattered": "It was the end of the Roman imperial state that had begun, by tradition, with Romulus. A new Ottoman capital rose in its place, and the last living branch of the ancient empire was gone.",
+      "story": "Mehmed dragged ships overland on greased logs to put a fleet inside the Golden Horn, bypassing the chain across the mouth. In the last assault, before dawn on 29 May, the land walls were breached. The last emperor is said to have thrown off his imperial insignia and gone into the melee; his body was never securely found.",
+      "text": "After a 53-day siege, at dawn on 29 May 1453, Ottoman troops of Mehmed II broke through the land walls of Constantinople. Giant cannon had battered the Theodosian defenses; ships had been hauled overland into the Golden Horn. Constantine XI died in the fighting. The empire that tradition traced to Romulus, and that Constantine had refounded on the Bosporus, was gone.",
+      "sources": [
+        "George Sphrantzes",
+        "Doukas",
+        "Kritoboulos of Imbros",
+        "Leonard of Chios",
+        "Ottoman chronicles of the conquest"
+      ],
+      "phases": [
+        {
+          "id": "phase_bombardment",
+          "label": "Ottoman cannon batter the land walls"
+        },
+        {
+          "id": "phase_ships_overland",
+          "label": "Ships are hauled overland into the Golden Horn"
+        },
+        {
+          "id": "phase_breach",
+          "label": "The walls are breached before dawn on 29 May"
+        },
+        {
+          "id": "fall_1453_fade",
+          "label": "The city falls; the empire ends"
+        }
+      ]
+    }
+  ]
+}

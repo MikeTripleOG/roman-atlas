@@ -1,0 +1,110 @@
+{
+ "eras": [
+  {
+   "id": "founding-legend",
+   "name": "Founding Legend",
+   "startYear": -800,
+   "endYear": -753,
+   "narration": "Every story of Rome begins with two brothers. Romulus and Remus, the legend says, were twin sons of the war god Mars, cast into the Tiber as infants and left to die. The river set them down at the foot of the Palatine Hill, where a she-wolf found them and nursed them, and a shepherd raised them as his own. Grown men now, they came back to found a city of their own, and they could not agree on where it should stand.",
+   "legendary": true
+  },
+  {
+   "id": "kingdom",
+   "name": "Kingdom of Rome",
+   "startYear": -753,
+   "endYear": -509,
+   "narration": "Legend says the brothers quarreled over the omens. Remus mocked his brother's new wall and leapt over it, and Romulus struck him dead. So in 753 BC, by tradition, the city took one brother's name: Rome. It began as huts on a hill above a river crossing, surrounded by Latins, Sabines and the powerful Etruscans. Seven kings ruled it. The last, Tarquin the Proud, was driven out in 509 BC, and the Romans swore never to be ruled by a king again.",
+   "legendary": false
+  },
+  {
+   "id": "early-republic",
+   "name": "Early Republic",
+   "startYear": -509,
+   "endYear": -264,
+   "narration": "In place of a king, Rome elected two consuls each year and was steered by a Senate of its leading families. Commoners fought the patricians for a voice and slowly won it. Around 390 BC the Gauls smashed a Roman army at the Allia and sacked the city, and Rome never forgot the shame. It rebuilt, fought the Latins and the Samnites, and outlasted the invader Pyrrhus. By 270 BC almost all of Italy answered to Rome.",
+   "legendary": false
+  },
+  {
+   "id": "mediterranean-expansion",
+   "name": "Mediterranean Expansion",
+   "startYear": -264,
+   "endYear": -133,
+   "narration": "In 264 BC Rome crossed into Sicily and ran straight into Carthage, the great sea power of Africa. Three wars followed. In the second, Hannibal marched elephants over the Alps and spent fifteen years in Italy, yet Rome refused to break. In 146 BC Carthage was razed to the ground, and in that same year Corinth fell. The Mediterranean was becoming a Roman lake.",
+   "legendary": false
+  },
+  {
+   "id": "late-republic",
+   "name": "Late Republic",
+   "startYear": -133,
+   "endYear": -27,
+   "narration": "Empire brought wealth, and wealth brought rot. In 133 BC the reformer Tiberius Gracchus was clubbed to death by senators, and politics turned violent. Generals now commanded armies loyal to them, not to Rome. Marius, then Sulla, then Pompey and Caesar fought for power. In 49 BC Caesar crossed the Rubicon. Five years later he was stabbed to death in the Senate, and the Republic died with him.",
+   "legendary": false
+  },
+  {
+   "id": "principate",
+   "name": "Principate",
+   "startYear": -27,
+   "endYear": 235,
+   "narration": "In 27 BC Caesar's heir Octavian took the name Augustus. He kept the forms of the Republic and quietly made himself its master. Two centuries of the Pax Romana followed, with roads, aqueducts and trade from Britain to the Euphrates. Under Trajan, in AD 117, the empire reached its greatest size. Rome was no longer just a city. It had become a world.",
+   "legendary": false
+  },
+  {
+   "id": "crisis",
+   "name": "Crisis of the Third Century",
+   "startYear": 235,
+   "endYear": 284,
+   "narration": "In AD 235 soldiers murdered the emperor Severus Alexander, and the empire came apart. For fifty years emperors rose and fell, most of them killed by their own troops. Persians and Goths broke through the frontiers, plague struck and the coinage turned to almost nothing. A Gallic empire split off in the west and Palmyra in the east. Only the soldier-emperor Aurelian managed to stitch it back together.",
+   "legendary": false
+  },
+  {
+   "id": "tetrarchy-constantine",
+   "name": "Tetrarchy and Constantine",
+   "startYear": 284,
+   "endYear": 395,
+   "narration": "Diocletian took power in AD 284 and decided one man could no longer rule it all. He divided the empire among four rulers, the Tetrarchy. After him Constantine fought his way to the top and won at the Milvian Bridge in 312, under a Christian sign. In 330 he dedicated a new capital on the Bosporus, Constantinople. Rome's center of gravity had moved east.",
+   "legendary": false
+  },
+  {
+   "id": "western-fall",
+   "name": "Fall of the West",
+   "startYear": 395,
+   "endYear": 476,
+   "narration": "When Theodosius died in AD 395, rule passed to his two sons, one in the East and one in the West. It was still one empire, but now with two courts, and the two halves drifted apart. The West weakened year after year. In 410 the Visigoths sacked Rome itself, and in 455 the Vandals did it again. In 476 the Germanic general Odoacer deposed the boy emperor Romulus Augustulus and sent the imperial regalia to Constantinople. In the West, the empire was over.",
+   "legendary": false
+  },
+  {
+   "id": "justinian",
+   "name": "Age of Justinian",
+   "startYear": 476,
+   "endYear": 610,
+   "narration": "In the East, Rome carried on, ruled from Constantinople and speaking more Greek every year. Then came Justinian. His general Belisarius won back North Africa and Italy, and in the capital the great dome of Hagia Sophia went up. Justinian's lawyers gathered Roman law into a single code that still shapes Europe. Then plague, the first great outbreak of its kind, tore through the empire in 541 and left the dream of restoring it all out of reach.",
+   "legendary": false
+  },
+  {
+   "id": "middle-byzantine",
+   "name": "Middle Byzantine Empire",
+   "startYear": 610,
+   "endYear": 1204,
+   "narration": "Heraclius took the throne in 610 and beat Persia, only to watch new Arab armies take Syria, Egypt and the Holy Land. The empire shrank, hardened and survived. Emperors fought over icons, and Basil the Second brought it back to real power. But in 1071 the Turks broke the army at Manzikert, and in 1204 crusaders bound for the East turned on Constantinople and looted it instead.",
+   "legendary": false
+  },
+  {
+   "id": "late-byzantine",
+   "name": "Late Byzantine Empire",
+   "startYear": 1204,
+   "endYear": 1453,
+   "narration": "After 1204 the empire was in pieces, but Greek exiles held on at Nicaea, and in 1261 Michael the Eighth retook Constantinople. What came back was a shadow of the old empire, squeezed between Venice, the Serbs and the rising Ottoman Turks. By the end it was little more than a city and its walls. On the twenty-ninth of May, 1453, those walls fell. The empire Romulus founded had lasted more than two thousand years.",
+   "legendary": false
+  }
+ ],
+ "spotlights": [
+  {
+   "id": "caesar-augustus",
+   "title": "From Republic to Empire",
+   "startYear": -60,
+   "endYear": 14,
+   "source": "transition-spotlight.json"
+  }
+ ],
+ "facts": []
+}

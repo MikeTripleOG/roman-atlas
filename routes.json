@@ -1,0 +1,1619 @@
+[
+  {
+    "id": "hannibal-alps-218",
+    "name": "Hannibal's march from Iberia to Italy",
+    "commander": "Hannibal Barca",
+    "side": "Carthage",
+    "era": "mediterranean-expansion",
+    "startYear": -218,
+    "endYear": -218,
+    "color_hint": "enemy",
+    "waypoints": [
+      {
+        "year": -218,
+        "date_text": "Late spring 218 BC",
+        "lat": 37.6,
+        "lon": -0.986,
+        "label": "New Carthage (Cartagena)",
+        "note": "Hannibal leaves Qart-ḥadašt with a large army and elephants after wintering in Spain. Polybius gives very high starting figures (later reduced by garrisons and desertion) that modern historians treat with caution.",
+        "disputed": false
+      },
+      {
+        "year": -218,
+        "date_text": "Summer 218 BC",
+        "lat": 40.813,
+        "lon": 0.521,
+        "label": "Ebro crossing",
+        "note": "The army crosses the Iberus in summer 218, leaving Hanno to hold the country south of the river.",
+        "disputed": false
+      },
+      {
+        "year": -218,
+        "date_text": "Summer 218 BC",
+        "lat": 42.465,
+        "lon": 2.864,
+        "label": "Pyrenees (Col du Perthus)",
+        "note": "Hannibal crosses the eastern Pyrenees, most likely by the coastal cols around today's Col du Perthus, and enters Gaul.",
+        "disputed": false
+      },
+      {
+        "year": -218,
+        "date_text": "Summer 218 BC",
+        "lat": 43.184,
+        "lon": 3.004,
+        "label": "Narbo (Narbonne)",
+        "note": "The march follows the coastal corridor of southern Gaul, where Polybius says many Gallic communities were won over or overawed rather than fought.",
+        "disputed": false
+      },
+      {
+        "year": -218,
+        "date_text": "September 218 BC",
+        "lat": 43.807,
+        "lon": 4.643,
+        "label": "Rhône crossing (near Beaucaire)",
+        "note": "Exact crossing is debated. A site near Beaucaire/Tarascon, about four days' march from the sea as Polybius describes, is the usual reconstruction; some place it nearer Arles, others further upstream toward Roquemaure or Orange. Volcae attacked from the east bank as the army rafted over, including the elephants.",
+        "disputed": true
+      },
+      {
+        "year": -218,
+        "date_text": "September 218 BC",
+        "lat": 45.045,
+        "lon": 4.851,
+        "label": "The Island (Rhône–Isère confluence)",
+        "note": "Polybius's 'Island' is generally identified as the triangle between the Rhône and the Isère, where Hannibal backed a local prince and then turned east into the Alps. A minority would have him leave the Rhône earlier, near the Drôme at Livron.",
+        "disputed": true
+      },
+      {
+        "year": -218,
+        "date_text": "October 218 BC",
+        "lat": 45.188,
+        "lon": 5.725,
+        "label": "Cularo (Grenoble)",
+        "note": "On the Col du Clapier reconstruction the army moves up the Isère past Grenoble. The rival Traversette route would instead have turned up the Drôme or Durance toward Gap and the Guil, so this leg is route-dependent.",
+        "disputed": true
+      },
+      {
+        "year": -218,
+        "date_text": "October 218 BC",
+        "lat": 45.1675,
+        "lon": 6.9228,
+        "label": "Col du Clapier",
+        "note": "Mainstream historical reconstruction of the pass (Col du Clapier-Savine Coche, in the Mont Cenis group). Leading alternative is the higher Col de la Traversette near Monte Viso, favoured by de Beer, Mahaney's rockfall and dung studies, and a 2026 energy-cost analysis. Mont Cenis and Montgenèvre are still argued.",
+        "disputed": true
+      },
+      {
+        "year": -218,
+        "date_text": "Late October 218 BC",
+        "lat": 45.137,
+        "lon": 7.05,
+        "label": "Segusio (Susa)",
+        "note": "Descent into the Dora Riparia valley and the land of the Taurini. This approach belongs with the Clapier / Mont Cenis / Montgenèvre family of routes; a Traversette crossing would come down the upper Po at Pian del Re instead.",
+        "disputed": true
+      },
+      {
+        "year": -218,
+        "date_text": "November 218 BC",
+        "lat": 45.07,
+        "lon": 7.686,
+        "label": "Taurini (Turin)",
+        "note": "Polybius says the descent brought Hannibal into Taurini country in the upper Po valley. He stormed their chief place, commonly placed at or near later Augusta Taurinorum. All the main pass theories arrive in this general district.",
+        "disputed": false
+      },
+      {
+        "year": -218,
+        "date_text": "November 218 BC",
+        "lat": 45.25,
+        "lon": 8.88,
+        "label": "Ticinus",
+        "note": "Cavalry fight with Publius Cornelius Scipio on the Ticino, probably in the plain near Vigevano or south toward Pavia. The exact field is not fixed. Scipio is wounded; the Romans fall back on Placentia.",
+        "disputed": true
+      },
+      {
+        "year": -218,
+        "date_text": "December 218 BC",
+        "lat": 45.025,
+        "lon": 9.59,
+        "label": "Trebia",
+        "note": "Hannibal lures the consular army of Sempronius Longus across the swollen Trebbia, west of Placentia, and breaks it in the winter cold. The precise stretch of riverbank is only approximately known.",
+        "disputed": false
+      }
+    ],
+    "summary": "In 218 BC Hannibal marched a Carthaginian army, and a handful of elephants, from New Carthage across the Pyrenees, the Rhône and the Alps, arriving in the Po valley in time to smash a Roman army on the frozen Trebbia. It remains one of the most audacious opening moves in any war.",
+    "uncertainty_note": "The Alpine pass is the classic puzzle of this march. This route follows the historian's usual reconstruction over the Col du Clapier after a Rhône crossing near Beaucaire and a turn east at the Rhône–Isère 'Island.' The strongest alternative takes a more southerly line over the Col de la Traversette. Mont Cenis and Montgenèvre also have advocates. Army strengths in Polybius are internally consistent after the Alps (20,000 infantry and 6,000 cavalry) but the huge Spanish starting figures are widely doubted.",
+    "sources": [
+      "Polybius, Histories 3.33-56, 3.60-74",
+      "Livy, Ab Urbe Condita 21.21-56",
+      "Walbank, A Historical Commentary on Polybius, vol. 1",
+      "Lazenby, Hannibal's War (1978)",
+      "Mahaney et al., Archaeometry 2010 (Traversette rockfall)",
+      "PNAS 2026 energy-cost study of Alpine pass options; Historical Research 99 (2026) on the state of the debate"
+    ]
+  },
+  {
+    "id": "hannibal-italy-cannae",
+    "name": "Hannibal's campaign in Italy to Cannae",
+    "commander": "Hannibal Barca",
+    "side": "Carthage",
+    "era": "mediterranean-expansion",
+    "startYear": -217,
+    "endYear": -216,
+    "color_hint": "enemy",
+    "waypoints": [
+      {
+        "year": -217,
+        "date_text": "Spring 217 BC",
+        "lat": 45.053,
+        "lon": 9.693,
+        "label": "Cisalpine winter quarters (near Placentia)",
+        "note": "After Trebia, Hannibal winters among the Gauls of the Po valley and prepares to break into central Italy, leaving the Roman colonies of Placentia and Cremona unreduced.",
+        "disputed": false
+      },
+      {
+        "year": -217,
+        "date_text": "Spring 217 BC",
+        "lat": 44.15,
+        "lon": 10.98,
+        "label": "Apennine crossing",
+        "note": "The pass Hannibal used from the Po into Etruria is not named in the sources and is reconstructed in several ways (often via the Porretta or a neighbouring Tuscan-Emilian col). The army suffered badly in a storm, and Hannibal himself lost an eye to ophthalmia.",
+        "disputed": true
+      },
+      {
+        "year": -217,
+        "date_text": "June 217 BC",
+        "lat": 43.807,
+        "lon": 11.293,
+        "label": "Faesulae (Fiesole)",
+        "note": "Hannibal comes down into Etruria near Faesulae and ravages the rich countryside, drawing the consul Gaius Flaminius out of Arretium.",
+        "disputed": false
+      },
+      {
+        "year": -217,
+        "date_text": "21 June 217 BC",
+        "lat": 43.198,
+        "lon": 12.095,
+        "label": "Lake Trasimene",
+        "note": "In the morning mist on the north shore of Trasimene, near modern Tuoro, Flaminius's army is ambushed and destroyed. The traditional calendar date is 21 June; the exact day depends on the Roman calendar of 217, which was already drifting.",
+        "disputed": false
+      },
+      {
+        "year": -217,
+        "date_text": "Summer 217 BC",
+        "lat": 43.843,
+        "lon": 13.017,
+        "label": "Adriatic coast (Fanum)",
+        "note": "Instead of marching on Rome, Hannibal turns east through Umbria to the Adriatic in Picenum, rests the army, and re-equips with captured Roman arms.",
+        "disputed": false
+      },
+      {
+        "year": -217,
+        "date_text": "Late summer 217 BC",
+        "lat": 41.13,
+        "lon": 14.13,
+        "label": "Ager Falernus (Campania)",
+        "note": "Fabius Maximus, appointed dictator, shadows Hannibal into Campania and thinks he has boxed him into the Falernian plain. Hannibal escapes by night, driving oxen with burning faggots to feint a hill path, and slips away over the Callicula ridge. The precise escape pass is only approximately placed.",
+        "disputed": true
+      },
+      {
+        "year": -217,
+        "date_text": "Winter 217/216 BC",
+        "lat": 41.74,
+        "lon": 14.85,
+        "label": "Gerunium",
+        "note": "Hannibal winters in northern Apulia at Gerunium, a town usually placed near modern Casacalenda, though the site is not certain. Minucius takes a beating here after ignoring Fabius's advice.",
+        "disputed": true
+      },
+      {
+        "year": -216,
+        "date_text": "2 August 216 BC",
+        "lat": 41.296,
+        "lon": 16.152,
+        "label": "Cannae",
+        "note": "On the plain by the Aufidus (Ofanto), near Canne della Battaglia, Hannibal's thinner centre and enveloping wings annihilate the eight-legion army of Varro and Paullus. Ancient casualty figures are enormous (Polybius gives 70,000 Roman dead); modern estimates are lower but still catastrophic. 2 August is the traditional Roman date.",
+        "disputed": false
+      }
+    ],
+    "summary": "In 217-216 BC Hannibal crossed the Apennines, wrecked a consular army in the mist at Lake Trasimene, slipped Fabius's leash in Campania, and on the Ofanto at Cannae pulled off the most famous double envelopment in military history. Rome lost an army; Hannibal, fatally, did not march on the city.",
+    "uncertainty_note": "The Apennine pass of 217 and the exact Campanian escape route over Callicula are not named in Polybius or Livy and have to be inferred. Gerunium's site is only approximately known. Cannae itself is firmly placed at Canne della Battaglia; troop numbers and the precise Roman calendar date remain debated.",
+    "sources": [
+      "Polybius, Histories 3.77-117",
+      "Livy, Ab Urbe Condita 22.1-50",
+      "Daly, Cannae: The Experience of Battle in the Second Punic War (2002)",
+      "Goldsworthy, The Punic Wars; Lazenby, Hannibal's War"
+    ]
+  },
+  {
+    "id": "scipio-africa",
+    "name": "Scipio's invasion of Africa",
+    "commander": "Publius Cornelius Scipio (Africanus)",
+    "side": "Rome",
+    "era": "mediterranean-expansion",
+    "startYear": -204,
+    "endYear": -202,
+    "color_hint": "roman",
+    "waypoints": [
+      {
+        "year": -204,
+        "date_text": "204 BC",
+        "lat": 37.8,
+        "lon": 12.435,
+        "label": "Lilybaeum (Marsala)",
+        "note": "Scipio sails from the western Sicilian port with a carefully trained invasion army, having spent 205 preparing in Sicily against senatorial doubts.",
+        "disputed": false
+      },
+      {
+        "year": -204,
+        "date_text": "204 BC",
+        "lat": 37.18,
+        "lon": 10.282,
+        "label": "Cape Farina (Promunturium Pulchrum)",
+        "note": "The fleet lands on the African coast at the Fair Promontory, east of Utica, and Scipio establishes Castra Cornelia on the adjoining shore.",
+        "disputed": false
+      },
+      {
+        "year": -204,
+        "date_text": "204-203 BC",
+        "lat": 37.057,
+        "lon": 10.062,
+        "label": "Utica",
+        "note": "A first season's siege of Utica stalls. In the spring of 203 Scipio burns the nearby camps of Hasdrubal son of Gisgo and the Numidian king Syphax in a night attack Livy and Polybius both describe in grim detail.",
+        "disputed": false
+      },
+      {
+        "year": -203,
+        "date_text": "203 BC",
+        "lat": 36.56,
+        "lon": 9.02,
+        "label": "Great Plains (Campi Magni)",
+        "note": "Scipio and Masinissa defeat Hasdrubal and Syphax on the Bagradas (Medjerda). The battlefield is usually placed on the middle river near modern Souk El Khemis, but the exact plain is not securely identified.",
+        "disputed": true
+      },
+      {
+        "year": -203,
+        "date_text": "203 BC",
+        "lat": 36.819,
+        "lon": 10.166,
+        "label": "Tunis",
+        "note": "Scipio advances on Tunis, in sight of Carthage, and negotiations begin. Meanwhile Laelius and Masinissa capture Syphax at Cirta. Hannibal is recalled from Italy and lands at Hadrumetum.",
+        "disputed": false
+      },
+      {
+        "year": -203,
+        "date_text": "Autumn 203 BC",
+        "lat": 35.825,
+        "lon": 10.637,
+        "label": "Hadrumetum (Sousse)",
+        "note": "Hannibal disembarks in Byzacena and begins raising a new army, including veterans from Italy and fresh African levies, while the armistice breaks down.",
+        "disputed": false
+      },
+      {
+        "year": -202,
+        "date_text": "October 202 BC",
+        "lat": 36.065,
+        "lon": 8.65,
+        "label": "Zama",
+        "note": "The decisive battle is fought somewhere in the interior west of Carthage, after a famous interview between Scipio and Hannibal. Polybius places it near Naraggara; a leading modern proposal is the Draa el Metnan plain about 13 km south-southwest of El Kef (Sicca). The site has never been fixed, and October 202 is a modern estimate of the season, not an ancient calendar date. Masinissa's Numidians and Laelius's Roman cavalry, both of them, return in time to roll up Hannibal's rear.",
+        "disputed": true
+      }
+    ],
+    "summary": "In 204 BC Scipio carried the war to Africa, burned two enemy camps outside Utica, and two years later met Hannibal himself in the African interior. At Zama it was Roman and Numidian cavalry — Laelius and Masinissa together — that came back at the critical moment and ended the Second Punic War.",
+    "uncertainty_note": "The landing and the operations around Utica are well placed. The Great Plains battlefield is only approximately located on the middle Bagradas. Zama is one of the most uncertain major battlefields in Roman history: Naraggara (Sakiet Sidi Youssef), a plain near Sicca/El Kef, and other interior sites all have advocates.",
+    "sources": [
+      "Polybius, Histories 14-15",
+      "Livy, Ab Urbe Condita 29-30",
+      "Lazenby, Hannibal's War; Goldsworthy, The Punic Wars",
+      "Modern discussions of the Zama problem (Livy Appendix 'the Zama Problem'; battlefield studies placing the fight near El Kef)"
+    ]
+  },
+  {
+    "id": "caesar-gaul",
+    "name": "Caesar's Gallic campaigns",
+    "commander": "Gaius Julius Caesar",
+    "side": "Rome",
+    "era": "late-republic",
+    "startYear": -58,
+    "endYear": -52,
+    "color_hint": "roman",
+    "waypoints": [
+      {
+        "year": -58,
+        "date_text": "58 BC",
+        "lat": 46.204,
+        "lon": 6.143,
+        "label": "Genava (Geneva)",
+        "note": "Caesar bars the Rhône bridge and throws up earthworks to stop the Helvetii from crossing into the Province, then follows them up the Saône.",
+        "disputed": false
+      },
+      {
+        "year": -58,
+        "date_text": "58 BC",
+        "lat": 46.43,
+        "lon": 4.83,
+        "label": "Arar (Saône) crossing",
+        "note": "Caesar catches part of the Helvetii still crossing the Saône, probably in the Mâcon–Tournus stretch. The exact crossing point is not named.",
+        "disputed": true
+      },
+      {
+        "year": -58,
+        "date_text": "58 BC",
+        "lat": 46.923,
+        "lon": 4.036,
+        "label": "Bibracte (Mont Beuvray)",
+        "note": "Near the Aeduan stronghold on Mont Beuvray, Caesar turns and defeats the Helvetii in a hard uphill fight, then sends the survivors home to the Swiss plateau.",
+        "disputed": false
+      },
+      {
+        "year": -58,
+        "date_text": "58 BC",
+        "lat": 47.237,
+        "lon": 6.024,
+        "label": "Vesontio (Besançon)",
+        "note": "Caesar seizes the Sequani capital to secure his position before facing Ariovistus, whose German following had settled in Alsace.",
+        "disputed": false
+      },
+      {
+        "year": -58,
+        "date_text": "58 BC",
+        "lat": 47.807,
+        "lon": 7.176,
+        "label": "Ariovistus (Ochsenfeld)",
+        "note": "The battle with Ariovistus is usually placed in the Sundgau, often on the Ochsenfeld near Cernay, but Caesar gives no place-name and the field remains a reconstruction.",
+        "disputed": true
+      },
+      {
+        "year": -57,
+        "date_text": "57 BC",
+        "lat": 49.401,
+        "lon": 3.9,
+        "label": "Axona (Aisne)",
+        "note": "Against the Belgic coalition Caesar fights on the Aisne, commonly placed near Berry-au-Bac, then turns north against the Nervii.",
+        "disputed": false
+      },
+      {
+        "year": -57,
+        "date_text": "57 BC",
+        "lat": 50.24,
+        "lon": 3.444,
+        "label": "Sabis (Sambre)",
+        "note": "The almost-disastrous battle with the Nervii is placed on the Sabis, usually identified with the Sambre. Saulzoir is a long-standing candidate; other stretches of the river have been argued, so the pin is a best estimate.",
+        "disputed": true
+      },
+      {
+        "year": -56,
+        "date_text": "56 BC",
+        "lat": 47.52,
+        "lon": -2.8,
+        "label": "Veneti (Morbihan)",
+        "note": "A naval battle in the Gulf of Morbihan / Quiberon Bay breaks the Veneti of Armorica. Caesar's legate Decimus Brutus commands the fleet.",
+        "disputed": false
+      },
+      {
+        "year": -55,
+        "date_text": "55 BC",
+        "lat": 50.45,
+        "lon": 7.47,
+        "label": "Rhine crossing",
+        "note": "Caesar bridges the Rhine in ten days and makes a short demonstration into Germania. The bridge is variously placed in the Neuwied basin, between Andernach and Koblenz, or elsewhere on the middle Rhine; no archaeological consensus exists.",
+        "disputed": true
+      },
+      {
+        "year": -55,
+        "date_text": "55 BC",
+        "lat": 50.726,
+        "lon": 1.614,
+        "label": "Portus Itius (Boulogne)",
+        "note": "Departure port for the British expeditions of 55 and 54. Caesar calls it Portus Itius and says it offered the shortest crossing. Boulogne (Gesoriacum) is the conventional identification; Wissant, nearer Cap Gris-Nez, fits the 'shortest crossing' remark and remains a strong alternative.",
+        "disputed": true
+      },
+      {
+        "year": -55,
+        "date_text": "Late summer 55 BC",
+        "lat": 51.21,
+        "lon": 1.4,
+        "label": "Kent landing",
+        "note": "The 55 BC landing is generally placed on the shingle between Deal and Walmer. The 54 BC return, with a larger force, may have come ashore slightly further north, toward Pegwell Bay.",
+        "disputed": false
+      },
+      {
+        "year": -52,
+        "date_text": "Winter 53/52 BC",
+        "lat": 47.902,
+        "lon": 1.909,
+        "label": "Cenabum (Orléans)",
+        "note": "The great revolt begins with the massacre of Roman traders at Cenabum. Caesar, who had been in Italy, races back across the Cévennes in winter.",
+        "disputed": false
+      },
+      {
+        "year": -52,
+        "date_text": "Spring 52 BC",
+        "lat": 47.081,
+        "lon": 2.399,
+        "label": "Avaricum (Bourges)",
+        "note": "After a grim siege Caesar storms the Bituriges' capital; he says 800 of 40,000 survived. The figures are his, and likely inflated, but the fall of Avaricum is not in doubt.",
+        "disputed": false
+      },
+      {
+        "year": -52,
+        "date_text": "Spring 52 BC",
+        "lat": 45.708,
+        "lon": 3.124,
+        "label": "Gergovia",
+        "note": "On the plateau of Gergovie, south of modern Clermont-Ferrand, Vercingetorix beats off Caesar's assault — the most serious setback of the Gallic War.",
+        "disputed": false
+      },
+      {
+        "year": -52,
+        "date_text": "Autumn 52 BC",
+        "lat": 47.537,
+        "lon": 4.5,
+        "label": "Alesia (Alise-Sainte-Reine)",
+        "note": "Caesar invests Vercingetorix on Mont Auxois with a double ring of works, then defeats a huge Gallic relief army. Alise-Sainte-Reine is the archaeologically established site (siege works, projectile finds). A minority still argues for Alaise in the Doubs, without comparable evidence.",
+        "disputed": false
+      }
+    ],
+    "summary": "From 58 to 52 BC Caesar fought his way from the Rhône to the Rhine and the Channel, then met the great revolt of Vercingetorix. He was checked at Gergovia, but the double lines at Alesia broke Gallic independence — and gave Caesar the army, the loot and the legend he would soon bring home.",
+    "uncertainty_note": "Alesia, Gergovia, Bibracte and the general sequence of campaigns are secure. Several field sites are not: the Saône crossing of 58, Ariovistus's battlefield, the exact stretch of the Sabis, the Rhine bridge of 55, and whether Portus Itius is Boulogne or Wissant. Army sizes in the Commentaries, especially the Alesia relief force, should be read as Caesar's figures.",
+    "sources": [
+      "Caesar, Commentarii de Bello Gallico 1-7",
+      "Hirtius, Bellum Gallicum 8",
+      "Plutarch, Life of Caesar; Cassius Dio 38-40",
+      "Riggsby, Caesar in Gaul and Rome; Goldsworthy, Caesar"
+    ]
+  },
+  {
+    "id": "caesar-pharsalus",
+    "name": "Rubicon to Pharsalus",
+    "commander": "Gaius Julius Caesar",
+    "side": "Rome (Caesarian)",
+    "era": "late-republic",
+    "startYear": -49,
+    "endYear": -48,
+    "color_hint": "roman",
+    "waypoints": [
+      {
+        "year": -49,
+        "date_text": "January 49 BC",
+        "lat": 44.418,
+        "lon": 12.203,
+        "label": "Ravenna",
+        "note": "Caesar, proconsul in Cisalpine Gaul, waits at Ravenna while the Senate and Pompey demand that he lay down his command.",
+        "disputed": false
+      },
+      {
+        "year": -49,
+        "date_text": "10-11 January 49 BC",
+        "lat": 44.1,
+        "lon": 12.393,
+        "label": "Rubicon",
+        "note": "Caesar leads Legio XIII across the Rubicon, the legal boundary of his province, and starts the civil war. The stream is officially identified with the Fiumicino at Savignano sul Rubicone, renamed Rubicone in the 1930s; the Pisciatello and the Uso still have defenders, so the pin is the mainstream modern identification, not a certainty. 'Alea iacta est' is a later Greek-to-Latin rendering of a phrase in Plutarch and Suetonius.",
+        "disputed": true
+      },
+      {
+        "year": -49,
+        "date_text": "January 49 BC",
+        "lat": 44.06,
+        "lon": 12.566,
+        "label": "Ariminum (Rimini)",
+        "note": "Ariminum is taken at once. Town after town in Italy opens its gates as Pompeian detachments fall back.",
+        "disputed": false
+      },
+      {
+        "year": -49,
+        "date_text": "March 49 BC",
+        "lat": 40.633,
+        "lon": 17.936,
+        "label": "Brundisium (Brindisi)",
+        "note": "Pompey slips away to Epirus with the consuls and much of the Senate before Caesar can close the harbour. Italy is Caesar's; the war is not over.",
+        "disputed": false
+      },
+      {
+        "year": -49,
+        "date_text": "Summer 49 BC",
+        "lat": 41.618,
+        "lon": 0.62,
+        "label": "Ilerda (Lleida)",
+        "note": "Rather than chase Pompey at once, Caesar marches to Spain and outmanoeuvres the Pompeian legions of Afranius and Petreius on the Segre at Ilerda, ending the war in Hispania Citerior without a full-scale pitched battle.",
+        "disputed": false
+      },
+      {
+        "year": -48,
+        "date_text": "January 48 BC",
+        "lat": 40.633,
+        "lon": 17.936,
+        "label": "Brundisium (sailing for Greece)",
+        "note": "In midwinter Caesar crosses the Adriatic with part of his army, leaving Mark Antony to bring the rest.",
+        "disputed": false
+      },
+      {
+        "year": -48,
+        "date_text": "January 48 BC",
+        "lat": 40.166,
+        "lon": 19.595,
+        "label": "Palaeste (Palasë)",
+        "note": "The winter landing is placed at Palaeste on the Acroceraunian coast. Caesar then takes Oricum and Apollonia and tries to bottle Pompey up at Dyrrhachium.",
+        "disputed": false
+      },
+      {
+        "year": -48,
+        "date_text": "July 48 BC",
+        "lat": 41.324,
+        "lon": 19.456,
+        "label": "Dyrrhachium (Durrës)",
+        "note": "Pompey's breakout from Caesar's siege lines is a sharp Caesarian defeat. Caesar himself later admitted he would have been finished had Pompey known how to win a war.",
+        "disputed": false
+      },
+      {
+        "year": -48,
+        "date_text": "9 August 48 BC",
+        "lat": 39.297,
+        "lon": 22.383,
+        "label": "Pharsalus (Farsala)",
+        "note": "In the plain of Thessaly, near Farsala, Caesar's smaller, hungrier army routs Pompey's. Pompey flees to Egypt and is murdered on arrival. 9 August is the traditional Julian date; the exact alignment of the two camps on the plain is still discussed, but the general location is not in serious doubt.",
+        "disputed": false
+      }
+    ],
+    "summary": "Caesar crossed the Rubicon in January 49 BC, seized Italy in weeks, cleaned up the Pompeian army in Spain at Ilerda, and — after a bruising reverse at Dyrrhachium — ended the first civil-war campaign on the plain of Pharsalus in August 48. The Republic's strongest general was a fugitive; its most famous one was now master of the Roman world, if he could keep it.",
+    "uncertainty_note": "The identity of the ancient Rubicon is the main geographic dispute (Fiumicino/Rubicone versus the Pisciatello or Uso). Palaeste, Ilerda, Dyrrhachium and the Pharsalus plain are well enough fixed, even if the exact battle lines at Pharsalus remain a matter of local argument. Midwinter calendar dates in 49 depend on the disordered Roman civil calendar.",
+    "sources": [
+      "Caesar, Commentarii de Bello Civili 1-3",
+      "Plutarch, Lives of Caesar and Pompey; Suetonius, Divus Julius 31-36",
+      "Appian, Civil Wars 2; Cassius Dio 41-42",
+      "Carter, The Civil War; Goldsworthy, Caesar"
+    ]
+  },
+  {
+    "id": "octavian-actium",
+    "name": "Octavian and Agrippa to Actium",
+    "commander": "Octavian and Marcus Vipsanius Agrippa",
+    "side": "Rome (Octavian)",
+    "era": "late-republic",
+    "startYear": -31,
+    "endYear": -30,
+    "color_hint": "roman",
+    "waypoints": [
+      {
+        "year": -31,
+        "date_text": "Spring 31 BC",
+        "lat": 40.633,
+        "lon": 17.936,
+        "label": "Brundisium",
+        "note": "Octavian assembles the invasion army in southern Italy while Agrippa, already at sea, begins cutting Antony's supply line to Greece and Egypt.",
+        "disputed": false
+      },
+      {
+        "year": -31,
+        "date_text": "Early 31 BC",
+        "lat": 36.815,
+        "lon": 21.705,
+        "label": "Methone",
+        "note": "Agrippa storms Methone in Messenia, a key Antonian naval station, and goes on to raid along the western Greek coast, isolating Antony's army on the Ambracian Gulf.",
+        "disputed": false
+      },
+      {
+        "year": -31,
+        "date_text": "Summer 31 BC",
+        "lat": 39.625,
+        "lon": 19.922,
+        "label": "Corcyra (Corfu)",
+        "note": "Octavian crosses from Italy and uses Corcyra as the forward base for the advance on the gulf.",
+        "disputed": false
+      },
+      {
+        "year": -31,
+        "date_text": "Summer 31 BC",
+        "lat": 39.29,
+        "lon": 20.26,
+        "label": "Toryne",
+        "note": "Octavian lands on the Epirote coast at Toryne, north of the Ambracian Gulf, and marches south to face Antony's camp on the southern shore.",
+        "disputed": false
+      },
+      {
+        "year": -31,
+        "date_text": "2 September 31 BC",
+        "lat": 38.933,
+        "lon": 20.733,
+        "label": "Actium",
+        "note": "Off the promontory of Actium, Agrippa's fleet outmanoeuvres Antony and Cleopatra. They break out toward Egypt with a fraction of the fleet; the rest surrenders or is taken. The camps and exact ship positions in the mouth of the gulf are reconstructed from later tradition and local topography.",
+        "disputed": false
+      },
+      {
+        "year": -30,
+        "date_text": "1 August 30 BC",
+        "lat": 31.2,
+        "lon": 29.919,
+        "label": "Alexandria",
+        "note": "Octavian enters Alexandria. Antony is already dead; Cleopatra dies a few days later. Egypt becomes the prize that funds the new regime.",
+        "disputed": false
+      }
+    ],
+    "summary": "In 31 BC Agrippa tore up Antony's supply line, Octavian crossed to Epirus, and on 2 September their fleet won the war off Actium. Antony and Cleopatra escaped to Egypt; a year later they were dead, and Octavian was left without a rival.",
+    "uncertainty_note": "The operational sequence — Methone, Corcyra, Toryne, Actium, then Egypt — is secure in Plutarch, Dio and the contemporary tradition. Fine detail of the battle in the mouth of the Ambracian Gulf (the exact blockade line, numbers of ships) is less certain, and ancient ship counts are probably inflated.",
+    "sources": [
+      "Plutarch, Life of Antony 61-68",
+      "Cassius Dio 50-51",
+      "Velleius Paterculus 2.84-87; Res Gestae Divi Augusti",
+      "Carter, The Battle of Actium; Gurval, Actium and Augustus"
+    ]
+  },
+  {
+    "id": "varus-teutoburg",
+    "name": "Varus into the Teutoburg",
+    "commander": "Publius Quinctilius Varus",
+    "side": "Rome",
+    "era": "principate",
+    "startYear": 9,
+    "endYear": 9,
+    "color_hint": "roman",
+    "waypoints": [
+      {
+        "year": 9,
+        "date_text": "Spring 9 AD",
+        "lat": 51.662,
+        "lon": 6.451,
+        "label": "Vetera (Xanten)",
+        "note": "The legionary fortress on the Lower Rhine was the principal base for the army of Germania. Varus's three legions (XVII, XVIII, XIX) had their operational home in this command, even if not every cohort wintered inside Vetera itself.",
+        "disputed": false
+      },
+      {
+        "year": 9,
+        "date_text": "Summer 9 AD",
+        "lat": 51.743,
+        "lon": 7.184,
+        "label": "Haltern (Lippe)",
+        "note": "Roman camps along the Lippe, especially Haltern, mark the usual military road from the Rhine into the interior. Whether Varus used this line on his way out in 9, and whether Haltern is the Aliso of the sources, is still argued.",
+        "disputed": true
+      },
+      {
+        "year": 9,
+        "date_text": "Summer 9 AD",
+        "lat": 52.288,
+        "lon": 8.917,
+        "label": "Weser summer camp (near Minden)",
+        "note": "Varus was holding assizes in the interior when Arminius sprang the revolt. A summer camp in the Weser lowlands near Minden or Porta Westfalica is the usual guess; no camp of 9 AD has been identified with certainty.",
+        "disputed": true
+      },
+      {
+        "year": 9,
+        "date_text": "September 9 AD",
+        "lat": 52.307,
+        "lon": 8.617,
+        "label": "Wiehengebirge foothills",
+        "note": "The reconstructed return march leaves the Lippe road and follows the northern foot of the Wiehengebirge, along a narrow strip of firm ground between the hills and the bogs, toward the Hase. This line is a modern inference from the Kalkriese finds, not a route named in Tacitus or Cassius Dio.",
+        "disputed": true
+      },
+      {
+        "year": 9,
+        "date_text": "September 9 AD",
+        "lat": 52.4077,
+        "lon": 8.129,
+        "label": "Kalkriese",
+        "note": "The archaeological site at Kalkriese, north of Osnabrück, is the mainstream location for the main killing zone of the Varus disaster: ramparts, discarded equipment, and coins that stop with Varus. A minority still asks whether this is only the last chapter, or even a later Germanicus battlefield. The approach path to the site remains a reconstruction.",
+        "disputed": true
+      }
+    ],
+    "summary": "In AD 9 Publius Quinctilius Varus led three legions out of their Rhine bases into the German interior, then tried to march them home by a path Arminius had chosen for him. In the bogs and timber at Kalkriese the army was cut to pieces, and Augustus, they say, cried for his legions back.",
+    "uncertainty_note": "Kalkriese is the archaeologically established core of the disaster, but the summer camp on the Weser and the exact line of the return march are reconstructions. The modern 'Teutoburg Forest' lies south of Kalkriese; the ancient saltus Teutoburgiensis was clearly a wider or different landscape. September is the conventional season, not a documented day.",
+    "sources": [
+      "Cassius Dio 56.18-22",
+      "Tacitus, Annals 1.60-62; Paterculus 2.117-119; Suetonius, Augustus 23",
+      "Archaeological publications of the Kalkriese excavations (Varusschlacht Museum)",
+      "Wells, The Battle That Stopped Rome; Murdoch, Rome's Greatest Defeat"
+    ]
+  },
+  {
+    "id": "claudius-britain",
+    "name": "Claudian invasion of Britain",
+    "commander": "Aulus Plautius (with Claudius)",
+    "side": "Rome",
+    "era": "principate",
+    "startYear": 43,
+    "endYear": 43,
+    "color_hint": "roman",
+    "waypoints": [
+      {
+        "year": 43,
+        "date_text": "Summer 43 AD",
+        "lat": 50.726,
+        "lon": 1.614,
+        "label": "Gesoriacum (Boulogne)",
+        "note": "Aulus Plautius assembles four legions and auxiliaries at the Classis Britannica port of Gesoriacum. Suetonius has the troops briefly refuse to embark, until a witty slave breaks the mood.",
+        "disputed": false
+      },
+      {
+        "year": 43,
+        "date_text": "Summer 43 AD",
+        "lat": 51.29,
+        "lon": 1.332,
+        "label": "Rutupiae (Richborough)",
+        "note": "The mainstream landing is at Rutupiae, later monumentalised as the invasion gateway. A serious alternative, argued from later palatial building and harbour evidence, puts at least part of the landing further west in the Solent, near Fishbourne/Chichester. Cassius Dio says the army sailed in three divisions.",
+        "disputed": true
+      },
+      {
+        "year": 43,
+        "date_text": "Summer 43 AD",
+        "lat": 51.389,
+        "lon": 0.505,
+        "label": "Medway crossing",
+        "note": "A two-day battle on a river, almost certainly the Medway near Rochester, is Dio's first major action: Batavian auxiliaries swim the river and the British resistance of Caratacus and Togodumnus is broken. The exact crossing is inferred, not excavated as a battlefield.",
+        "disputed": true
+      },
+      {
+        "year": 43,
+        "date_text": "Summer 43 AD",
+        "lat": 51.49,
+        "lon": 0.18,
+        "label": "Thames crossing",
+        "note": "Plautius pauses on the Thames and sends for the emperor, as he had been told to do. The crossing is usually placed in the London area, but the precise ford or bridgehead is not known.",
+        "disputed": true
+      },
+      {
+        "year": 43,
+        "date_text": "Autumn 43 AD",
+        "lat": 51.89,
+        "lon": 0.898,
+        "label": "Camulodunum (Colchester)",
+        "note": "Claudius arrives with reinforcements and elephants, enters the Catuvellaunian capital, and receives the submission of eleven British kings, if the later Arch of Claudius is to be believed. He stays only sixteen days; Plautius is left to hold the new province.",
+        "disputed": false
+      }
+    ],
+    "summary": "In AD 43 Aulus Plautius shipped an invasion army from Boulogne, fought his way across the Medway and the Thames, and waited for the emperor to take the credit at Camulodunum. Britain became a Roman province; Claudius was home again in a matter of weeks.",
+    "uncertainty_note": "Gesoriacum as the embarkation port and Camulodunum as the political objective are secure. The landing site is the live debate: Richborough is the mainstream choice, the Solent/Fishbourne a serious alternative, and Dio's 'three divisions' may allow more than one beach. The Medway and Thames crossings are reconstructed from Dio and from geography, not from a named field.",
+    "sources": [
+      "Cassius Dio 60.19-23",
+      "Suetonius, Divus Claudius 17",
+      "Tacitus, Agricola 13-14; Annals 12",
+      "Frere, Britannia; Manley, AD 43: The Roman Invasion of Britain (for the Solent hypothesis)"
+    ]
+  },
+  {
+    "id": "trajan-dacia",
+    "name": "Trajan's Dacian campaigns",
+    "commander": "Emperor Trajan",
+    "side": "Rome",
+    "era": "principate",
+    "startYear": 101,
+    "endYear": 106,
+    "color_hint": "roman",
+    "waypoints": [
+      {
+        "year": 101,
+        "date_text": "101 AD",
+        "lat": 44.737,
+        "lon": 21.23,
+        "label": "Viminacium",
+        "note": "Trajan uses the great Moesian fortress at Viminacium as the starting base of the first Dacian war. The Column in Rome is the visual companion to this campaign, even when it does not label every camp.",
+        "disputed": false
+      },
+      {
+        "year": 101,
+        "date_text": "101 AD",
+        "lat": 44.813,
+        "lon": 21.385,
+        "label": "Lederata (Ram)",
+        "note": "One Roman column is generally thought to have crossed the Danube at Lederata in the first war. A second column probably crossed further east, at Dierna or near later Drobeta. The exact division of forces is inferred from topography, the Column, and later road lines.",
+        "disputed": true
+      },
+      {
+        "year": 101,
+        "date_text": "101 AD",
+        "lat": 45.398,
+        "lon": 22.36,
+        "label": "Tibiscum (Jupa)",
+        "note": "The western and eastern columns are usually reconstructed as joining in the Tibiscus (Timiș) valley, at the Roman camp later called Tibiscum, before pushing into the mountains.",
+        "disputed": false
+      },
+      {
+        "year": 101,
+        "date_text": "101 AD",
+        "lat": 45.508,
+        "lon": 22.548,
+        "label": "Tapae",
+        "note": "A hard-fought battle at the Iron Gates of Transylvania (Poarta de Fier, near Bucova), the traditional funnel into the Dacian heartland. Trajan wins the first-war fight at Tapae but does not yet take the capital; Decebalus comes to terms in 102.",
+        "disputed": false
+      },
+      {
+        "year": 105,
+        "date_text": "105 AD",
+        "lat": 44.625,
+        "lon": 22.667,
+        "label": "Drobeta (Trajan's Bridge)",
+        "note": "For the second war Apollodorus of Damascus's great Danube bridge at Drobeta is in use, giving Trajan a permanent crossing into Dacia after Decebalus breaks the peace.",
+        "disputed": false
+      },
+      {
+        "year": 105,
+        "date_text": "105 AD",
+        "lat": 45.508,
+        "lon": 22.548,
+        "label": "Tapae (second war)",
+        "note": "The mountain gate at Tapae has to be forced again as Roman columns push toward the Orăștie Mountains. A second axis probably moved up the Mureș.",
+        "disputed": false
+      },
+      {
+        "year": 106,
+        "date_text": "106 AD",
+        "lat": 45.6225,
+        "lon": 23.3103,
+        "label": "Sarmizegetusa Regia",
+        "note": "The Dacian royal fortress in the Orăștie Mountains falls in 106. Decebalus flees and takes his own life rather than be paraded in Rome. Dacia becomes a province; a new colony, Ulpia Traiana Sarmizegetusa, is later founded in the lowlands, not on this hilltop.",
+        "disputed": false
+      }
+    ],
+    "summary": "Trajan fought Decebalus twice. In 101-102 he forced the mountain gate at Tapae and took a Dacian surrender; in 105-106 he crossed Apollodorus's Danube bridge, stormed Sarmizegetusa Regia, and turned the kingdom into a Roman province. The spoils, the Romans said, paid for a forum and a column.",
+    "uncertainty_note": "The endpoints — Viminacium, Tapae, Drobeta, Sarmizegetusa Regia — are firm. The first-war crossing is the main reconstruction problem: Lederata is the usual western crossing, but the pairing with an eastern crossing at Dierna or Drobeta, and the exact junction at Tibiscum, is inferred from the Column and the later road net rather than a written itinerary.",
+    "sources": [
+      "Cassius Dio 68.6-14",
+      "Trajan's Column (Rome) and the archaeological sites at Sarmizegetusa Regia, Drobeta and Viminacium",
+      "Lepper and Frere, Trajan's Column; Stefan, Les guerres daciques de Domitien et de Trajan",
+      "Oltean and Hanson on the LiDAR work around Sarmizegetusa Regia"
+    ]
+  },
+  {
+    "id": "alaric-rome",
+    "name": "Alaric's march to Rome",
+    "commander": "Alaric I",
+    "side": "Visigoths",
+    "era": "western-fall",
+    "startYear": 408,
+    "endYear": 410,
+    "color_hint": "enemy",
+    "waypoints": [
+      {
+        "year": 408,
+        "date_text": "Autumn 408",
+        "lat": 46.56,
+        "lon": 14.36,
+        "label": "Noricum",
+        "note": "After Stilicho's murder in August 408, Alaric, already posted in Noricum, gathers the Visigothic army and moves on Italy. The exact mustering place in Noricum is not named; the pin marks the province he left, in the Klagenfurt-Celje corridor.",
+        "disputed": false
+      },
+      {
+        "year": 408,
+        "date_text": "Autumn 408",
+        "lat": 45.763,
+        "lon": 14.106,
+        "label": "Julian Alps (Ad Pirum)",
+        "note": "The army crosses the Julian Alps into Italy, most likely by the well-worn Postojna / Ad Pirum route that so many invaders used.",
+        "disputed": false
+      },
+      {
+        "year": 408,
+        "date_text": "Autumn 408",
+        "lat": 45.768,
+        "lon": 13.368,
+        "label": "Aquileia (bypassed)",
+        "note": "Alaric enters the north Italian plain in the Aquileia district but does not settle into a siege; the target is the old capital, not the Adriatic fortress.",
+        "disputed": false
+      },
+      {
+        "year": 408,
+        "date_text": "Autumn 408",
+        "lat": 45.133,
+        "lon": 10.022,
+        "label": "Cremona",
+        "note": "Zosimus has Alaric move west across the Po plain by way of Cremona, then south, avoiding a direct smash at Ravenna, where Honorius sat behind the marshes.",
+        "disputed": false
+      },
+      {
+        "year": 408,
+        "date_text": "Autumn 408",
+        "lat": 44.06,
+        "lon": 12.566,
+        "label": "Ariminum (Rimini)",
+        "note": "From the Po he gains the Adriatic road and the Via Flaminia, the traditional highway from the north-east to Rome.",
+        "disputed": false
+      },
+      {
+        "year": 408,
+        "date_text": "September 408",
+        "lat": 41.89,
+        "lon": 12.492,
+        "label": "Rome (first siege)",
+        "note": "Alaric blockades Rome in late 408 and starves a settlement out of the Senate: gold, silver, and thousands of silk tunics. He withdraws to Etruria, but Honorius in Ravenna still refuses a lasting command and lands for the Goths.",
+        "disputed": false
+      },
+      {
+        "year": 409,
+        "date_text": "409",
+        "lat": 44.418,
+        "lon": 12.203,
+        "label": "Toward Ravenna",
+        "note": "In 409 Alaric is back in negotiation with Honorius, at one point advancing on Ravenna and setting up the pretender Priscus Attalus in Rome, then deposing him when the arrangement collapses.",
+        "disputed": false
+      },
+      {
+        "year": 410,
+        "date_text": "24 August 410",
+        "lat": 41.89,
+        "lon": 12.492,
+        "label": "Rome (the sack)",
+        "note": "The third blockade ends when the Salarian Gate is opened, by treachery or despair, on 24 August 410. For three days the Goths sack the city — a shock felt from Bethlehem to Africa — then move south toward a crossing to Africa that Alaric would never make. He dies at Consentia later in the year.",
+        "disputed": false
+      }
+    ],
+    "summary": "In 408, after Stilicho's fall, Alaric brought the Visigoths out of Noricum, down the Flaminian Way, and up to the gates of Rome. Two blockades and a puppet emperor later, on 24 August 410, the unthinkable happened: a Gothic army spent three days inside the city. The empire in the West did not end that week, but the idea of it did.",
+    "uncertainty_note": "The overall line — Noricum, the Julian Alps, the Po crossings, the Via Flaminia, three approaches to Rome — comes from Zosimus and the chroniclers and is not seriously in doubt. Fine-grained camps and the exact mustering point in Noricum are not recorded. The story of the Salarian Gate being opened from inside is ancient report, not proven fact.",
+    "sources": [
+      "Zosimus, New History 5.37-42, 6.1-13",
+      "Orosius 7.39; Sozomen 9; Jordanes, Getica 30",
+      "Olympiodorus fragments; Jerome, Letter 127",
+      "Heather, The Fall of the Roman Empire; Kulikowski, Rome's Gothic Wars"
+    ]
+  },
+  {
+    "id": "attila-gaul-italy",
+    "name": "Attila in Gaul and Italy",
+    "commander": "Attila",
+    "side": "Huns",
+    "era": "western-fall",
+    "startYear": 451,
+    "endYear": 452,
+    "color_hint": "enemy",
+    "waypoints": [
+      {
+        "year": 451,
+        "date_text": "Spring 451",
+        "lat": 47.16,
+        "lon": 20.2,
+        "label": "Pannonian plain",
+        "note": "Attila's court lay somewhere on the Great Hungarian Plain, east of the Danube, probably in the Tisza country. The exact royal camp has never been found.",
+        "disputed": false
+      },
+      {
+        "year": 451,
+        "date_text": "Spring 451",
+        "lat": 50.357,
+        "lon": 7.608,
+        "label": "Rhine crossing",
+        "note": "The Huns enter Gaul by crossing the Rhine. The precise crossing or crossings are not named; a middle-Rhine passage in the Koblenz-Mainz stretch is a conventional reconstruction, not a documented ford.",
+        "disputed": true
+      },
+      {
+        "year": 451,
+        "date_text": "7 April 451",
+        "lat": 49.12,
+        "lon": 6.177,
+        "label": "Metz",
+        "note": "Metz (Divodurum) is sacked, traditionally on 7 April 451, a date given by later tradition and perhaps too neat (it was Holy Saturday). Other cities in Belgica suffered in the same sweep.",
+        "disputed": false
+      },
+      {
+        "year": 451,
+        "date_text": "June 451",
+        "lat": 47.902,
+        "lon": 1.909,
+        "label": "Aurelianum (Orléans)",
+        "note": "Attila besieges Orléans, the hinge of central Gaul. Aetius, with a coalition that includes the Visigoths of Theodoric I, arrives in time; the Huns break off and withdraw eastward.",
+        "disputed": false
+      },
+      {
+        "year": 451,
+        "date_text": "Mid-June 451",
+        "lat": 48.288,
+        "lon": 3.973,
+        "label": "Catalaunian Plains (Montgueux)",
+        "note": "The great battle with Aetius is fought somewhere in Champagne, on the 'Catalaunian Plains' or Campus Mauriacus. This pin follows the best-developed modern proposal, the Maures ridge at Montgueux west of Troyes, five Roman miles from the city as one late source implies. The older textbook site is near Châlons-en-Champagne; Méry-sur-Seine and other ridges have also been argued. No identification is archaeologically proven.",
+        "disputed": true
+      },
+      {
+        "year": 452,
+        "date_text": "452",
+        "lat": 46.28,
+        "lon": 13.43,
+        "label": "Julian Alps",
+        "note": "The next year Attila invades Italy, crossing the Julian Alps into Venetia, a different approach from the Gallic campaign.",
+        "disputed": false
+      },
+      {
+        "year": 452,
+        "date_text": "452",
+        "lat": 45.768,
+        "lon": 13.368,
+        "label": "Aquileia",
+        "note": "Aquileia, the great fortress-city of the head of the Adriatic, is taken after a hard siege and effectively destroyed. Refugees from this coast would later be remembered in the founding stories of Venice.",
+        "disputed": false
+      },
+      {
+        "year": 452,
+        "date_text": "452",
+        "lat": 45.464,
+        "lon": 9.19,
+        "label": "Mediolanum (Milan)",
+        "note": "The Hunnic army fans out across the Po plain: Padua, Verona, Milan, Pavia and other cities are stormed or bought off.",
+        "disputed": false
+      },
+      {
+        "year": 452,
+        "date_text": "452",
+        "lat": 45.016,
+        "lon": 10.85,
+        "label": "Mincio (meeting with Leo)",
+        "note": "Near the Mincio, traditionally at Governolo where the river meets the Po, Attila receives an embassy led by Pope Leo I and then withdraws from Italy. Famine, disease, and an Eastern Roman raid on the Hun homeland are the usual practical reasons; the later legend that Leo alone turned him back is pious embroidery.",
+        "disputed": false
+      }
+    ],
+    "summary": "In 451 Attila crossed the Rhine, sacked Metz, and was stopped in Champagne by Aetius and the Visigoths after failing to take Orléans. He was back the next year, wrecking Aquileia and riding through the Po cities, then turned for home after a meeting on the Mincio with Pope Leo — and, more to the point, after famine and disease had done their work.",
+    "uncertainty_note": "The Rhine crossing of 451 is not documented in detail. The Catalaunian battlefield is the major unsolved problem: this route uses the Montgueux ridge west of Troyes, currently the most fully argued site, and notes Châlons and Méry-sur-Seine as the chief alternatives. No site has yielded a conclusive Hunnic battle deposit. The Mincio meeting is firmly in the ancient narrative; Governolo is the traditional local pinning of it.",
+    "sources": [
+      "Jordanes, Getica 36-43 (drawing on Priscus)",
+      "Hydatius; Chronicle of 452; Prosper of Aquitaine",
+      "Sidonius Apollinaris, letters and panegyrics",
+      "Heather, The Fall of the Roman Empire; MacDowall, Catalaunian Fields 451 (Montgueux hypothesis)"
+    ]
+  },
+  {
+    "id": "belisarius-africa",
+    "name": "Belisarius's reconquest of Africa",
+    "commander": "Belisarius",
+    "side": "Rome (East)",
+    "era": "justinian",
+    "startYear": 533,
+    "endYear": 533,
+    "color_hint": "roman",
+    "waypoints": [
+      {
+        "year": 533,
+        "date_text": "June 533",
+        "lat": 41.008,
+        "lon": 28.978,
+        "label": "Constantinople",
+        "note": "Justinian sends Belisarius with a modest expedition — Procopius, who was on the staff, is our eyewitness — to recover Africa from the Vandals, using the deposition of the friendly king Hilderic as the pretext.",
+        "disputed": false
+      },
+      {
+        "year": 533,
+        "date_text": "Late summer 533",
+        "lat": 36.788,
+        "lon": 14.508,
+        "label": "Caucana (Sicily)",
+        "note": "After a slow, storm-battered voyage via Methone, the fleet pauses at Caucana, near modern Santa Croce Camerina, while Belisarius waits for news that the Vandal fleet is away in Sardinia.",
+        "disputed": false
+      },
+      {
+        "year": 533,
+        "date_text": "Early September 533",
+        "lat": 35.225,
+        "lon": 11.158,
+        "label": "Caput Vada (Ras Kaboudia)",
+        "note": "The army lands at Caput Vada, a desert beach about five days' journey south of Carthage, and builds a fortified camp. Belisarius refuses a dash straight at the city and keeps the fleet in company along the coast.",
+        "disputed": false
+      },
+      {
+        "year": 533,
+        "date_text": "September 533",
+        "lat": 35.394,
+        "lon": 11.044,
+        "label": "Syllectus (Salakta)",
+        "note": "The first town opens its gates. Procopius says the troops were kept on a tight leash, and the Libyan towns began to treat the army as a market rather than a sack.",
+        "disputed": false
+      },
+      {
+        "year": 533,
+        "date_text": "September 533",
+        "lat": 35.681,
+        "lon": 10.878,
+        "label": "Leptis Minor (Lamta)",
+        "note": "The coastal road runs on through Leptis Minor and Hadrumetum (Sousse), the fleet still in sight on the right flank.",
+        "disputed": false
+      },
+      {
+        "year": 533,
+        "date_text": "September 533",
+        "lat": 35.825,
+        "lon": 10.637,
+        "label": "Hadrumetum (Sousse)",
+        "note": "Another peaceful passage through the old city of Byzacena, still some days short of Carthage.",
+        "disputed": false
+      },
+      {
+        "year": 533,
+        "date_text": "September 533",
+        "lat": 36.25,
+        "lon": 10.45,
+        "label": "Grasse",
+        "note": "Procopius places a Vandal royal park at Grasse, 350 stades from Carthage, where the army camped among fruit trees and first brushed Gelimer's scouts. The site is usually sought near Bouficha / Sidi Khelifa, but the identification is not certain. From here the road cuts inland across the neck of Cape Bon, leaving the fleet.",
+        "disputed": true
+      },
+      {
+        "year": 533,
+        "date_text": "13 September 533",
+        "lat": 36.75,
+        "lon": 10.28,
+        "label": "Ad Decimum",
+        "note": "At the tenth milestone south of Carthage, Gelimer's pincer comes apart. His brother Ammatas is killed in a premature dash from the city; the Moors and Vandals fail to close, and Belisarius holds the field. The milestone zone is clear even if the exact stretch of road is not fenced as a battlefield.",
+        "disputed": false
+      },
+      {
+        "year": 533,
+        "date_text": "15 September 533",
+        "lat": 36.858,
+        "lon": 10.331,
+        "label": "Carthage",
+        "note": "Belisarius enters Carthage without a sack, dines in Gelimer's palace, and restores the city to Roman rule ninety-five years after the Vandal capture.",
+        "disputed": false
+      },
+      {
+        "year": 533,
+        "date_text": "Mid-December 533",
+        "lat": 36.82,
+        "lon": 9.98,
+        "label": "Tricamarum",
+        "note": "Gelimer's last field army is broken some twenty to thirty miles west of Carthage. The site of Tricamarum has never been tightly located, so the pin is a best estimate in that belt. Gelimer flees to the Atlas and surrenders the following spring.",
+        "disputed": true
+      }
+    ],
+    "summary": "In 533 Belisarius landed at Caput Vada, walked up the African coast with his ships in company, and in a single confused afternoon at the tenth milestone scattered the Vandal kingdom. Two days later he ate in Gelimer's palace at Carthage; by Christmas the last Vandal army had gone the same way at Tricamarum.",
+    "uncertainty_note": "Procopius accompanied the army, so the sequence of towns from Caput Vada to Carthage is unusually secure. The two softer pins are Grasse (a royal park 350 stades from Carthage, not certainly identified) and Tricamarum (a battlefield 'about 20 miles' west of the city, never tightly located).",
+    "sources": [
+      "Procopius, Wars (Vandalic War) 3.11-4.7",
+      "J. B. Bury, History of the Later Roman Empire, ch. 17",
+      "Ian Hughes, Belisarius; Heather, Rome Resurgent"
+    ]
+  },
+  {
+    "id": "belisarius-italy",
+    "name": "Belisarius's reconquest of Italy",
+    "commander": "Belisarius",
+    "side": "Rome (East)",
+    "era": "justinian",
+    "startYear": 535,
+    "endYear": 540,
+    "color_hint": "roman",
+    "waypoints": [
+      {
+        "year": 535,
+        "date_text": "535",
+        "lat": 41.008,
+        "lon": 28.978,
+        "label": "Constantinople",
+        "note": "Justinian opens a second western war, ostensibly over the murder of the Gothic queen Amalasuntha, and sends Belisarius, fresh from Africa, to take Sicily and then Italy.",
+        "disputed": false
+      },
+      {
+        "year": 535,
+        "date_text": "535",
+        "lat": 37.076,
+        "lon": 15.287,
+        "label": "Syracuse",
+        "note": "Sicily falls in a single campaigning season. Syracuse and the east coast come over quickly; Panormus (Palermo) holds out a little longer, then yields.",
+        "disputed": false
+      },
+      {
+        "year": 536,
+        "date_text": "Spring 536",
+        "lat": 38.111,
+        "lon": 15.647,
+        "label": "Rhegium (Reggio Calabria)",
+        "note": "Belisarius crosses the strait into Italy at Rhegium. The Gothic resistance in the deep south is slight.",
+        "disputed": false
+      },
+      {
+        "year": 536,
+        "date_text": "November 536",
+        "lat": 40.851,
+        "lon": 14.268,
+        "label": "Neapolis (Naples)",
+        "note": "Naples is taken after a hard siege, the walls entered through a disused aqueduct — a grim preview of what the war would do to Italian cities.",
+        "disputed": false
+      },
+      {
+        "year": 536,
+        "date_text": "9 December 536",
+        "lat": 41.89,
+        "lon": 12.492,
+        "label": "Rome",
+        "note": "The Gothic garrison leaves, and Belisarius enters Rome through the Porta Asinaria on 9-10 December 536. Wittigis (Vitiges) brings a great Gothic host against the city the following March and besieges it for a year; Belisarius holds on with a small garrison until the Goths break off in 538.",
+        "disputed": false
+      },
+      {
+        "year": 538,
+        "date_text": "538",
+        "lat": 44.06,
+        "lon": 12.566,
+        "label": "Ariminum (Rimini)",
+        "note": "The war shifts to the Gothic north. A Roman force occupies Ariminum, drawing Wittigis off Rome; the Po campaigns of 538-539 are messy, and Milan, briefly recovered, is recaptured and massacred by the Goths and Burgundians.",
+        "disputed": false
+      },
+      {
+        "year": 539,
+        "date_text": "539",
+        "lat": 43.486,
+        "lon": 13.482,
+        "label": "Auximum (Osimo)",
+        "note": "Belisarius spends months reducing the strongly held Gothic fortress at Auximum, the key to Picenum, before he can close on the Gothic capital.",
+        "disputed": false
+      },
+      {
+        "year": 540,
+        "date_text": "May 540",
+        "lat": 44.418,
+        "lon": 12.203,
+        "label": "Ravenna",
+        "note": "Ravenna, half-protected by its marshes, surrenders in May 540. Wittigis is taken to Constantinople. Belisarius is recalled the same year; the victory is real, and incomplete. Totila would soon reopen the war.",
+        "disputed": false
+      }
+    ],
+    "summary": "From 535 to 540 Belisarius took Sicily in a season, climbed the Italian boot through Naples, held Rome through a year-long Gothic siege, and in May 540 walked into Ravenna. It looked like Justinian's Italy restored — until the war, left half-finished, caught fire again under Totila.",
+    "uncertainty_note": "Procopius is again an eyewitness for much of this war, and the operational sequence (Sicily, Rhegium, Naples, Rome, the Picenum campaign, Ravenna) is solid. This route follows Belisarius's own main axis and does not try to plot every detached column; the 538-539 fighting around Milan and in the Po valley was more tangled than a single arrow can show.",
+    "sources": [
+      "Procopius, Wars (Gothic War) 5-6",
+      "J. B. Bury, History of the Later Roman Empire, ch. 18-19",
+      "Ian Hughes, Belisarius; Heather, Rome Resurgent"
+    ]
+  },
+  {
+    "id": "heraclius-persia",
+    "name": "Heraclius's Persian counteroffensive",
+    "commander": "Emperor Heraclius",
+    "side": "Rome (East)",
+    "era": "middle-byzantine",
+    "startYear": 622,
+    "endYear": 628,
+    "color_hint": "roman",
+    "waypoints": [
+      {
+        "year": 622,
+        "date_text": "April 622",
+        "lat": 41.008,
+        "lon": 28.978,
+        "label": "Constantinople",
+        "note": "After a decade of disaster — Syria, Palestine and Egypt lost, the True Cross taken from Jerusalem — Heraclius leaves the capital, having melted church plate to pay for a new army, and opens a counter-war aimed at the Sasanian heartland rather than the occupied provinces.",
+        "disputed": false
+      },
+      {
+        "year": 622,
+        "date_text": "622",
+        "lat": 40.655,
+        "lon": 29.274,
+        "label": "Pylae (Yalova)",
+        "note": "The emperor lands at Pylae in Bithynia and spends the summer training the army in Asia Minor, then wins a first field success against Shahrbaraz in the autumn. The exact 622 battlefield in Anatolia is not securely placed.",
+        "disputed": false
+      },
+      {
+        "year": 624,
+        "date_text": "25 March 624",
+        "lat": 38.722,
+        "lon": 35.487,
+        "label": "Caesarea in Cappadocia",
+        "note": "A fresh offensive, begun on 25 March 624, recovers Caesarea and plunges east through Armenia, abandoning a safe line back to the sea.",
+        "disputed": false
+      },
+      {
+        "year": 624,
+        "date_text": "Spring 624",
+        "lat": 39.908,
+        "lon": 41.277,
+        "label": "Theodosiopolis (Erzurum)",
+        "note": "The army moves by Theodosiopolis and the Araxes into Sasanian Armenia.",
+        "disputed": false
+      },
+      {
+        "year": 624,
+        "date_text": "June 624",
+        "lat": 40.008,
+        "lon": 44.583,
+        "label": "Dvin",
+        "note": "Heraclius destroys Persian-held Dvin, the Armenian capital, then Nakhchivan, and turns toward Azerbaijan.",
+        "disputed": false
+      },
+      {
+        "year": 624,
+        "date_text": "624",
+        "lat": 36.604,
+        "lon": 47.235,
+        "label": "Adur Gushnasp (Takht-e Soleyman)",
+        "note": "The great fire temple of Adur Gushnasp is destroyed in revenge for Jerusalem. The temple is securely placed at Takht-e Soleyman; nearby Ganzak, where Khosrow's army was first met, is often identified separately at Leylan, south of Tabriz, so the approach path in Adurbadagan is a little looser than the temple itself.",
+        "disputed": true
+      },
+      {
+        "year": 625,
+        "date_text": "Winter 624/625",
+        "lat": 40.375,
+        "lon": 47.126,
+        "label": "Caucasian Albania (Partav)",
+        "note": "Heraclius winters north of the Araxes in Caucasian Albania (Arran), around the Kura country, and in 625 fights a fluid campaign against three Persian armies in Armenia and the upper Tigris.",
+        "disputed": false
+      },
+      {
+        "year": 626,
+        "date_text": "626",
+        "lat": 41.002,
+        "lon": 39.72,
+        "label": "Trebizond region",
+        "note": "While the Avars and Persians besiege Constantinople, Heraclius does not ride to the walls. He stays in the east, sends detachments to the capital and to his brother Theodore, and works up an alliance with the Western Turks. His exact 626 headquarters on the Black Sea-Caucasus fringe are only approximately known.",
+        "disputed": true
+      },
+      {
+        "year": 627,
+        "date_text": "Autumn 627",
+        "lat": 41.693,
+        "lon": 44.801,
+        "label": "Tiflis (Tbilisi)",
+        "note": "With Turkish allies Heraclius appears before Tiflis. He leaves Ziebel to press the siege and, in September, turns south across the Zagros into Assyria — a winter invasion no Persian commander expected.",
+        "disputed": false
+      },
+      {
+        "year": 627,
+        "date_text": "12 December 627",
+        "lat": 36.307,
+        "lon": 43.413,
+        "label": "Nineveh (Karamleis)",
+        "note": "On 12 December Heraclius defeats and kills the Persian general Rhahzadh in a day-long battle near the ruins of Nineveh. Walter Kaegi places the field by Karamleis Creek, east of Mosul; the general area is clear, the exact ground is not.",
+        "disputed": true
+      },
+      {
+        "year": 628,
+        "date_text": "January 628",
+        "lat": 33.94,
+        "lon": 44.93,
+        "label": "Dastagird",
+        "note": "Heraclius plunders Khosrow's favourite palace at Dastagird, recovering standards and treasure, but does not try to force the Nahrawan canal toward Ctesiphon. The palace-city is generally placed near al-Miqdadiyah in the Diyala province; the precise ruin is not universally agreed. Khosrow is overthrown in February; his son Kavadh II makes peace, and the occupied provinces and the Cross come back to Rome.",
+        "disputed": true
+      }
+    ],
+    "summary": "From 622 to 628 Heraclius did the unthinkable: he left a half-lost empire, trained a new army, and struck at Persia from the Caucasus. The fire temple in Azerbaijan burned, Rhahzadh died near Nineveh on 12 December 627, and by the spring of 628 Khosrow was fallen and the lost provinces were Roman again — just in time for a new war out of Arabia.",
+    "uncertainty_note": "The skeleton of the campaign is firm in Theophanes and the Armenian tradition, and has been carefully reconstructed by Kaegi and Howard-Johnston. Soft points are the 622 Anatolian battlefield, the exact relationship between Ganzak and Takht-e Soleyman, Heraclius's 626 station while Constantinople was besieged, the precise Nineveh field (Karamleis is Kaegi's best estimate), and the pinpointing of Dastagird near the Diyala.",
+    "sources": [
+      "Theophanes, Chronographia (AM 6113-6119)",
+      "Nikephoros, Short History; the Armenian history attributed to Sebeos",
+      "Walter E. Kaegi, Heraclius, Emperor of Byzantium (2003)",
+      "James Howard-Johnston, Witnesses to a World Crisis; The Last Great War of Antiquity"
+    ]
+  },
+  {
+    "id": "romanos-manzikert",
+    "name": "Romanos IV to Manzikert",
+    "commander": "Emperor Romanos IV Diogenes",
+    "side": "Rome (East)",
+    "era": "middle-byzantine",
+    "startYear": 1071,
+    "endYear": 1071,
+    "color_hint": "roman",
+    "waypoints": [
+      {
+        "year": 1071,
+        "date_text": "March 1071",
+        "lat": 41.008,
+        "lon": 28.978,
+        "label": "Constantinople",
+        "note": "Romanos IV marches east to repair the eastern frontier and to bring the Seljuk sultan Alp Arslan to a settlement. Michael Attaleiates, who accompanied the army, is the essential witness.",
+        "disputed": false
+      },
+      {
+        "year": 1071,
+        "date_text": "Spring 1071",
+        "lat": 40.71,
+        "lon": 29.51,
+        "label": "Helenopolis",
+        "note": "The army crosses into Bithynia by the usual Gulf of Nicomedia ferry and begins the long Anatolian haul.",
+        "disputed": false
+      },
+      {
+        "year": 1071,
+        "date_text": "Spring 1071",
+        "lat": 39.933,
+        "lon": 32.86,
+        "label": "Ancyra (Ankara)",
+        "note": "The column follows the familiar military road across the plateau through Ancyra.",
+        "disputed": false
+      },
+      {
+        "year": 1071,
+        "date_text": "Early summer 1071",
+        "lat": 38.722,
+        "lon": 35.487,
+        "label": "Caesarea (Kayseri)",
+        "note": "At Caesarea in Cappadocia the emperor reviews and disciplines the army before pushing on into the high east.",
+        "disputed": false
+      },
+      {
+        "year": 1071,
+        "date_text": "Summer 1071",
+        "lat": 39.75,
+        "lon": 37.015,
+        "label": "Sebasteia (Sivas)",
+        "note": "The march continues through Sebasteia, already on the edge of country the Turks had been raiding for years.",
+        "disputed": false
+      },
+      {
+        "year": 1071,
+        "date_text": "Summer 1071",
+        "lat": 39.908,
+        "lon": 41.277,
+        "label": "Theodosiopolis (Erzurum)",
+        "note": "Romanos uses Theodosiopolis as the last great base before Lake Van, then divides his forces — a decision much criticised after the event — sending a strong detachment toward Chliat (Ahlat) on the lake.",
+        "disputed": false
+      },
+      {
+        "year": 1071,
+        "date_text": "August 1071",
+        "lat": 38.754,
+        "lon": 42.495,
+        "label": "Chliat (Ahlat)",
+        "note": "The detached force under Joseph Tarchaneiotes (and, in some accounts, Roussel de Bailleul) is supposed to secure Ahlat and the grain of the lake country. It never rejoins. Whether it was defeated, blocked, or simply withdrew is one of the battle's bitter side-arguments.",
+        "disputed": true
+      },
+      {
+        "year": 1071,
+        "date_text": "26 August 1071",
+        "lat": 39.148,
+        "lon": 42.535,
+        "label": "Manzikert (Malazgirt)",
+        "note": "Romanos takes the fortress of Manzikert, then offers battle to Alp Arslan on the plain before the town on 26 August. Parts of the Roman line, notably the wing associated with Andronikos Doukas, peel away; the emperor is unhorsed and captured. The slaughter was not total, but the political damage was: a captured emperor, a civil war, and, in time, the opening of Anatolia to the Turks.",
+        "disputed": false
+      }
+    ],
+    "summary": "In the summer of 1071 Romanos IV marched a great army from the Bosphorus to the plain of Manzikert, then divided it in the face of Alp Arslan. On 26 August the emperor was taken alive. The defeat was bad; the civil war that followed was worse, and Anatolia was never the same again.",
+    "uncertainty_note": "Attaleiates gives a clear line of march through Anatolia, so the main road from Constantinople to Theodosiopolis and Manzikert is not in serious dispute. The doubtful leg is the detachment to Chliat/Ahlat: its orders, its fate, and how far it affects the battle are argued in the sources. The battlefield itself is the plain at Malazgirt; exact tactical deployments remain a reconstruction from literary accounts.",
+    "sources": [
+      "Michael Attaleiates, History",
+      "Nikephoros Bryennios; John Skylitzes Continuatus; Matthew of Edessa",
+      "Friendly, The Dreadful Day; Hillenbrand, Turkish Myth and Muslim Symbol; modern accounts drawing on Attaleiates"
+    ]
+  },
+  {
+    "id": "fourth-crusade",
+    "name": "Fourth Crusade: Venice to Constantinople",
+    "commander": "Boniface of Montferrat and Enrico Dandolo",
+    "side": "Fourth Crusade (Venice and Frankish crusaders)",
+    "era": "late-byzantine",
+    "startYear": 1202,
+    "endYear": 1204,
+    "color_hint": "enemy",
+    "waypoints": [
+      {
+        "year": 1202,
+        "date_text": "1 October 1202",
+        "lat": 45.44,
+        "lon": 12.316,
+        "label": "Venice",
+        "note": "Unable to pay in full for the Venetian fleet, the crusaders agree to help Venice recover Zara as the price of transport. The original contract had been aimed at Egypt, the centre of Ayyubid power — not 'the Holy Land' itself, and not Constantinople.",
+        "disputed": false
+      },
+      {
+        "year": 1202,
+        "date_text": "10-24 November 1202",
+        "lat": 44.119,
+        "lon": 15.231,
+        "label": "Zara (Zadar)",
+        "note": "The fleet besieges and takes the Christian city of Zara, already a Hungarian possession. Innocent III is furious and excommunicates the expedition, then later absolves most of the crusaders. They winter here.",
+        "disputed": false
+      },
+      {
+        "year": 1203,
+        "date_text": "May 1203",
+        "lat": 39.625,
+        "lon": 19.922,
+        "label": "Corfu",
+        "note": "In spring 1203 the fleet sails on, pausing at Corfu, now with a new diversion: the promise of the exiled prince Alexios Angelos to fund the crusade and reunite the churches if his father Isaac II is restored at Constantinople.",
+        "disputed": false
+      },
+      {
+        "year": 1203,
+        "date_text": "June 1203",
+        "lat": 40.195,
+        "lon": 26.405,
+        "label": "Abydos",
+        "note": "The fleet enters the Hellespont and waters at Abydos, then runs the Sea of Marmara toward the capital.",
+        "disputed": false
+      },
+      {
+        "year": 1203,
+        "date_text": "24 June 1203",
+        "lat": 40.983,
+        "lon": 29.025,
+        "label": "Chalcedon and Scutari",
+        "note": "The crusaders land first on the Asian shore, opposite the city, and camp at Chalcedon and Scutari (Chrysopolis) before crossing to the Golden Horn.",
+        "disputed": false
+      },
+      {
+        "year": 1203,
+        "date_text": "July 1203",
+        "lat": 41.025,
+        "lon": 28.974,
+        "label": "Galata and the Golden Horn",
+        "note": "They storm the Galata tower, break the harbour chain, and on 17 July 1203 force Alexios III to flee. Isaac II and Alexios IV are restored — a first capture, not yet the sack.",
+        "disputed": false
+      },
+      {
+        "year": 1204,
+        "date_text": "13 April 1204",
+        "lat": 41.008,
+        "lon": 28.978,
+        "label": "Constantinople (the sack)",
+        "note": "When the restored regime collapses and the crusaders' bills go unpaid, they assault the city a second time. On 13 April 1204 Constantinople is sacked. A Latin empire is set up; Byzantine successor states survive in Nicaea, Epirus and Trebizond. The sack, more than any Seljuk victory, is the wound the eastern Roman world never quite forgave.",
+        "disputed": false
+      }
+    ],
+    "summary": "A crusade contracted in Venice for an attack on Egypt was diverted, first to Zara and then — on a prince's promises — to Constantinople. The city fell once in 1203 and, on 13 April 1204, was sacked by men who had set out, they said, to fight for the Cross.",
+    "uncertainty_note": "The fleet's itinerary (Venice, Zara, Corfu, the Hellespont, the Asian shore, Galata, the two captures of the city) is recorded in detail by Villehardouin, Robert of Clari and Nicetas Choniates and is not in serious dispute. What remains argued is motive and blame — how early a Constantinopolitan diversion was intended, and how far Venetian policy drove it — not the path of the ships.",
+    "sources": [
+      "Geoffrey of Villehardouin, De la Conquête de Constantinople",
+      "Robert of Clari, La Conquête de Constantinople",
+      "Nicetas Choniates, Historia",
+      "Queller and Madden, The Fourth Crusade; Phillips, The Fourth Crusade"
+    ]
+  },
+  {
+    "id": "mehmed-1453",
+    "name": "Mehmed II and the fall of Constantinople",
+    "commander": "Sultan Mehmed II",
+    "side": "Ottoman Empire",
+    "era": "late-byzantine",
+    "startYear": 1453,
+    "endYear": 1453,
+    "color_hint": "enemy",
+    "waypoints": [
+      {
+        "year": 1453,
+        "date_text": "Late March 1453",
+        "lat": 41.677,
+        "lon": 26.556,
+        "label": "Edirne (Adrianople)",
+        "note": "Mehmed II, having already built Rumeli Hisarı on the Bosporus in 1452 to cut the city's grain route from the Black Sea, marches the land army from his European capital. The great bombard of the cannon-founder Orban is hauled with the column.",
+        "disputed": false
+      },
+      {
+        "year": 1453,
+        "date_text": "Early April 1453",
+        "lat": 41.074,
+        "lon": 28.247,
+        "label": "Selymbria (Silivri)",
+        "note": "The army follows the old Via Militaris along the Marmara shore, past Selymbria, toward the Theodosian walls.",
+        "disputed": false
+      },
+      {
+        "year": 1453,
+        "date_text": "6 April 1453",
+        "lat": 41.026,
+        "lon": 28.92,
+        "label": "Camp before the land walls",
+        "note": "The formal siege opens on 6 April. Mehmed's headquarters tent is pitched behind the line opposite the St Romanus Gate (Topkapı), in the Lycus valley, where the walls dip and Orban's gun can be brought to bear.",
+        "disputed": false
+      },
+      {
+        "year": 1453,
+        "date_text": "22 April 1453",
+        "lat": 41.042,
+        "lon": 28.995,
+        "label": "Diplokionion (Kabataş / Dolmabahçe)",
+        "note": "To get a fleet inside the Golden Horn, whose mouth is closed by a chain, Mehmed has ships hauled overland from the Bosporus. Kritoboulos places the start near Diplokionion, now identified with the Kabataş–Dolmabahçe shore. An older popular route starts further south at Tophane; some Ottoman evidence has also been read as a flatter line from the Beşiktaş side. The fact of the portage is not in doubt; this landing point is the leading reconstruction, not the only one.",
+        "disputed": true
+      },
+      {
+        "year": 1453,
+        "date_text": "22 April 1453",
+        "lat": 41.035,
+        "lon": 28.978,
+        "label": "Galata ridge (overland portage)",
+        "note": "The ships are dragged on greased cradles over the ridge behind Pera, some of the crews, Kritoboulos says, hoisting sails and pantomiming a voyage on dry land. The exact track across the hill — a steeper Tophane-Tepebaşı line, or a slightly longer path from Dolmabahçe — is disputed, and so is whether the work was done in a single night (as the defenders experienced it) or prepared over a longer time.",
+        "disputed": true
+      },
+      {
+        "year": 1453,
+        "date_text": "22 April 1453",
+        "lat": 41.035,
+        "lon": 28.967,
+        "label": "Golden Horn (Kasımpaşa)",
+        "note": "The ships are launched into the Horn at what Kritoboulos calls the bay of the Cold Waters, a little beyond Galata, generally identified with Kasımpaşa. A minority would put the launch nearer Eyüp. Numbers vary by witness: Barbaro about 72, Kritoboulos 67, Doukas about 80. The chain at the mouth still held; it no longer mattered.",
+        "disputed": true
+      },
+      {
+        "year": 1453,
+        "date_text": "29 May 1453",
+        "lat": 41.024,
+        "lon": 28.926,
+        "label": "St Romanus Gate (Topkapı)",
+        "note": "Before dawn on 29 May the final assault breaks the defence in the Mesoteichion, at the St Romanus Gate in the Lycus valley. Constantine XI is killed in the fighting; later accounts say he threw off his imperial insignia and died as a soldier. The city that had been Roman for eleven centuries is Ottoman before nightfall.",
+        "disputed": false
+      }
+    ],
+    "summary": "Mehmed II marched from Edirne in the spring of 1453, ringed the Theodosian walls, and on 22 April had a fleet dragged over the hill behind Galata into the Golden Horn, chain or no chain. On the morning of 29 May the line broke at the St Romanus Gate, and the Roman empire, in its last city, came to an end.",
+    "uncertainty_note": "The siege's dates, the camp opposite the St Romanus Gate, and the overland portage of 22 April are securely attested by Barbaro, Kritoboulos and others. The disputed legs are the exact Bosporus start (Diplokionion / Kabataş–Dolmabahçe versus Tophane or Beşiktaş), the track over the Galata ridge, and the precise launch point into the Horn (Kasımpaşa versus a site nearer Eyüp). Ship counts vary by source. Constantine XI's last acts come from later tradition and should be treated as 'accounts say.'",
+    "sources": [
+      "Kritoboulos of Imbros, History of Mehmed the Conqueror",
+      "Nicolò Barbaro, Diary of the Siege of Constantinople",
+      "Doukas; Leonard of Chios; Kritoboulos's topography of Diplokionion",
+      "Runciman, The Fall of Constantinople 1453; Philippides and Hanak, The Siege and Fall of Constantinople in 1453; Feridun Emecen on the portage route"
+    ]
+  }
+]

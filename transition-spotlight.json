@@ -1,0 +1,530 @@
+{
+  "id": "caesar-augustus",
+  "title": "From Republic to Empire",
+  "startYear": -60,
+  "endYear": 14,
+  "summary": "In seventy-odd years Rome's system of shared annual magistracies gave way to one-man rule. Julius Caesar, Pompey, and Crassus first carved up the state in private; Caesar then conquered Gaul, crossed the Rubicon, and made himself dictator for life, only to be murdered by senators who thought they were saving the Republic. They were wrong: another civil war followed, and Caesar's adopted son Octavian defeated every rival, took the name Augustus, and built a monarchy that wore republican clothes. By the time he died at Nola in AD 14, the question was no longer whether Rome would have a single ruler, but who would come next.",
+  "events": [
+    {
+      "year": -60,
+      "date_text": "60–59 BC",
+      "lat": 41.8929,
+      "lon": 12.485,
+      "place": "Rome",
+      "title": "The First Triumvirate",
+      "text": "Sometime in 60 BC, after Caesar's election as consul, he, Pompey, and Crassus struck a private bargain that was never a legal office: each would back the others' interests. The next year, as consul, Caesar pushed through Pompey's eastern settlements, land for Pompey's veterans, and a tax break for Crassus's publicani, while his colleague Bibulus withdrew in protest. Contemporaries had no formal name for the pact; 'First Triumvirate' is a modern label.",
+      "category": "politics",
+      "people": [
+        "Julius Caesar",
+        "Pompey",
+        "Marcus Licinius Crassus",
+        "Marcus Calpurnius Bibulus"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "No ancient source gives an exact day. The compact is usually placed in mid-to-late 60 BC, after Caesar returned from Spain and was elected consul, and it became public during his consulship of 59. Unlike the board of 43 BC, this alliance had no legal standing.",
+      "power_shift": "Caesar, Pompey, and Crassus jointly dominate Roman politics"
+    },
+    {
+      "year": -59,
+      "date_text": "59 BC",
+      "lat": 41.8929,
+      "lon": 12.485,
+      "place": "Rome",
+      "title": "Caesar's consulship",
+      "text": "As consul in 59 BC, Caesar drove through the allies' program and ignored Bibulus, who claimed to be watching the skies for bad omens in order to void the year's acts. At year's end Caesar took a multi-year proconsular command in Cisalpine Gaul, Illyricum, and Transalpine Gaul—the platform for everything that followed.",
+      "category": "politics",
+      "people": [
+        "Julius Caesar",
+        "Marcus Calpurnius Bibulus",
+        "Pompey",
+        "Marcus Licinius Crassus"
+      ],
+      "legendary": false,
+      "quote": {
+        "text": "non Caesare et Bibulo, sed Iulio et Caesare consulibus — 'in the consulship of Julius and Caesar,' not of Caesar and Bibulus",
+        "source": "Suetonius, Divus Julius 20, reporting a contemporary joke"
+      },
+      "uncertainty_note": null,
+      "power_shift": "Caesar holds the consulship and a multi-year Gallic command; the three allies still stand together"
+    },
+    {
+      "year": -58,
+      "date_text": "58–50 BC",
+      "lat": 46.2016,
+      "lon": 6.1466,
+      "place": "Genava (Geneva), then Gaul",
+      "title": "Caesar's Gallic Wars begin",
+      "text": "In 58 BC Caesar blocked the migrating Helvetii at the Rhône near Genava, beat them at Bibracte, and then turned on Ariovistus and the Belgae. Over the next eight years—retold, and sold to Roman readers, in his own Commentaries—he conquered Gaul, landed twice in Britain, and crushed Vercingetorix. The command made him rich, dangerously popular with his legions, and, once it was due to expire, impossible to bring home as a private citizen.",
+      "category": "war",
+      "people": [
+        "Julius Caesar",
+        "Vercingetorix",
+        "Ariovistus"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "Caesar's Commentaries are the main narrative and are partisan. Troop numbers, motives, and the human cost remain debated; the outline of the campaigns from 58 to 50 is not.",
+      "power_shift": "Caesar commands a veteran army in Gaul and stands as a power in his own right"
+    },
+    {
+      "year": -53,
+      "date_text": "May/June 53 BC",
+      "lat": 36.867,
+      "lon": 39.033,
+      "place": "Carrhae (Harran, Turkey)",
+      "title": "Crassus dies at Carrhae",
+      "text": "Marcus Licinius Crassus, chasing military glory to match his colleagues, marched seven legions into Mesopotamia and was destroyed on the plain south of Carrhae by the Parthian commander Surena's horse-archers and cataphracts. Crassus's son Publius died in the fighting; Crassus himself was killed a day or two later during a parley, and the eagles were lost. The informal pact of 60 BC died with him, leaving Caesar and Pompey to face each other.",
+      "category": "war",
+      "people": [
+        "Marcus Licinius Crassus",
+        "Publius Licinius Crassus",
+        "Surena"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "Ovid's Fasti ties the disaster to 9 June in the unreformed Roman calendar, then running ahead of the seasons; converted estimates place the battle around 6 May 53 BC. The exact spot on the Balikh plain south of Harran is not fixed. Later tales that the Parthians poured molten gold into Crassus's mouth are moralizing, not reliable reportage.",
+      "power_shift": "The triumvirate is broken; Caesar and Pompey remain as rival strongmen"
+    },
+    {
+      "year": -52,
+      "date_text": "autumn 52 BC",
+      "lat": 47.5366,
+      "lon": 4.5039,
+      "place": "Alesia (Alise-Sainte-Reine, France)",
+      "title": "The siege of Alesia",
+      "text": "Vercingetorix, having united much of Gaul, fell back to the hill town of Alesia. Caesar ringed it with a double line of works—one to starve the defenders, one to hold off a relief army—and both Gallic attacks failed. Vercingetorix surrendered; organized resistance in Gaul was broken, and Caesar's prestige in Rome soared.",
+      "category": "war",
+      "people": [
+        "Julius Caesar",
+        "Vercingetorix"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "The identification of Alesia with Mont Auxois at Alise-Sainte-Reine is strongly supported by archaeology and is the standard view, though a minority has argued for other sites. Precise days within autumn 52 BC are not recorded.",
+      "power_shift": "Caesar is master of Gaul and the most dangerous man in Roman politics"
+    },
+    {
+      "year": -49,
+      "date_text": "10–11 January 49 BC (Roman civil calendar)",
+      "lat": 44.17,
+      "lon": 12.4,
+      "place": "the Rubicon, northern Italy",
+      "title": "Caesar crosses the Rubicon",
+      "text": "Ordered to lay down his command before he could stand for a second consulship, Caesar led the Thirteenth Legion across the Rubicon, the official limit of his province, and marched on Italy. It was an act of civil war: once the river was crossed, there was no lawful turning back. Pompey and much of the Senate evacuated south, then to Greece, leaving Italy to Caesar.",
+      "category": "war",
+      "people": [
+        "Julius Caesar",
+        "Pompey"
+      ],
+      "legendary": false,
+      "quote": {
+        "text": "Iacta alea est — 'The die is cast.'",
+        "source": "Suetonius, Divus Julius 32. Plutarch (Caesar 32) and Appian say Caesar quoted a Greek line of Menander, ἀνερρίφθω κύβος ('let the die be thrown'), perhaps the words actually spoken; Suetonius preserves them in Latin."
+      },
+      "uncertainty_note": "The date is 10–11 January 49 BC in the unreformed Roman calendar, then badly out of step with the seasons; the crossing likely fell in mid-November 50 BC by seasonal reckoning. Which modern stream is the ancient Rubicon is still argued; the usual identification is the river now called Rubicone (formerly Fiumicino) near Savignano sul Rubicone.",
+      "power_shift": "Caesar invades Italy; the Republic is in open civil war"
+    },
+    {
+      "year": -48,
+      "date_text": "9 August 48 BC (Roman civil calendar)",
+      "lat": 39.3,
+      "lon": 22.383,
+      "place": "Pharsalus, Thessaly (near modern Farsala, Greece)",
+      "title": "Pharsalus",
+      "text": "On the plain near Pharsalus, Caesar's smaller, hungrier army shattered Pompey's larger force of senators, allies, and eastern levies. Pompey had wanted to starve Caesar out; his council pushed for battle, and Caesar's veterans broke the attacking cavalry, then the line. Pompey fled the field, and the senatorial cause in Greece collapsed in a day.",
+      "category": "war",
+      "people": [
+        "Julius Caesar",
+        "Pompey"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "9 August 48 BC is the traditional civil-calendar date; because that calendar still ran fast, the seasonal date was likely early summer, perhaps June. The precise battlefield near Farsala is not agreed.",
+      "power_shift": "Caesar has won the civil war's decisive battle; Pompey is a fugitive"
+    },
+    {
+      "year": -48,
+      "date_text": "28 September 48 BC",
+      "lat": 31.0428,
+      "lon": 32.5473,
+      "place": "Pelusium, Egypt",
+      "title": "Pompey is murdered in Egypt",
+      "text": "Hoping for refuge from the young Ptolemy XIII, a former client, Pompey came ashore at Pelusium in a small boat and was stabbed as he landed, on the advice of the king's courtiers, by a Roman officer in Egyptian service named Lucius Septimius. His head was later presented to Caesar at Alexandria; Plutarch and Cassius Dio say Caesar turned away and wept over Pompey's signet ring. It was a squalid end for the man who had been Rome's greatest general a decade earlier.",
+      "category": "death",
+      "people": [
+        "Pompey",
+        "Ptolemy XIII",
+        "Lucius Septimius",
+        "Julius Caesar"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "28 September 48 BC is the widely accepted date of his arrival and murder. The killing is securely placed at Pelusium, though the exact landing point is not marked.",
+      "power_shift": "Pompey's death leaves Caesar without a living equal; Egypt's court has miscalculated badly"
+    },
+    {
+      "year": -48,
+      "date_text": "late 48–47 BC",
+      "lat": 31.213,
+      "lon": 29.895,
+      "place": "Alexandria, Egypt",
+      "title": "Caesar and Cleopatra",
+      "text": "Caesar reached Alexandria in early October 48 BC, days after Pompey's murder, and soon took the side of Cleopatra VII against her brother-husband Ptolemy XIII. She was smuggled into the palace to meet him—Plutarch says in a bed-sack, not a carpet—and a bitter urban war followed until relief forces and a fight in the Delta destroyed Ptolemy's cause in 47. Cleopatra was left on the throne, and their son Ptolemy XV Caesarion was born later that year.",
+      "category": "politics",
+      "people": [
+        "Julius Caesar",
+        "Cleopatra VII",
+        "Ptolemy XIII",
+        "Ptolemy XV Caesarion"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "Plutarch (Caesar 49) is the source for the bedding-sack entrance; later retellings turned it into a rolled carpet. Caesarion's paternity was accepted by Cleopatra and later denounced by Octavian; most modern historians think Caesar was the father, but it cannot be proved. The exact day of the first meeting is not recorded.",
+      "power_shift": "Caesar holds Egypt in his orbit; Cleopatra rules as his ally"
+    },
+    {
+      "year": -46,
+      "date_text": "6 April 46 BC",
+      "lat": 35.626,
+      "lon": 11.048,
+      "place": "Thapsus (Ras Dimas, Tunisia)",
+      "title": "Thapsus",
+      "text": "In Africa the remaining republican commanders—Quintus Metellus Scipio and King Juba I of Numidia—met Caesar near the coastal town of Thapsus and were routed. In the days that followed, Scipio died at sea and Cato the Younger killed himself at Utica rather than accept Caesar's pardon. The old cause in Africa was finished.",
+      "category": "war",
+      "people": [
+        "Julius Caesar",
+        "Quintus Caecilius Metellus Scipio",
+        "Juba I",
+        "Cato the Younger"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "6 April 46 BC is the usual date; 46 was the long 'year of confusion' as Caesar reformed the calendar, so conversions can differ by days. Thapsus is identified with Ras Dimas on the Tunisian coast.",
+      "power_shift": "Caesar has destroyed the republican army in Africa"
+    },
+    {
+      "year": -45,
+      "date_text": "17 March 45 BC",
+      "lat": 37.376,
+      "lon": -5.196,
+      "place": "Munda, Hispania (near La Lantejuela, Spain)",
+      "title": "Munda",
+      "text": "Caesar's last pitched battle was also his hardest: in southern Spain he faced Pompey's sons Gnaeus and Sextus and a veteran army stiffened by his old legate Labienus. After a vicious fight on a hill near Munda, the Pompeian line broke; Labienus and Gnaeus died soon after, though Sextus escaped. Caesar was now unchallenged master of the Roman world.",
+      "category": "war",
+      "people": [
+        "Julius Caesar",
+        "Gnaeus Pompeius",
+        "Sextus Pompey",
+        "Titus Labienus"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "The exact site of Munda has been argued for centuries (Montilla, Ronda, Osuna and others). The leading modern case, supported by inscribed sling bullets, places the fighting near La Lantejuela, between Osuna and Écija; the identification is probable, not certain.",
+      "power_shift": "Caesar is unchallenged; only mopping-up and politics at Rome remain"
+    },
+    {
+      "year": -44,
+      "date_text": "between 26 January and 15 February 44 BC",
+      "lat": 41.8929,
+      "lon": 12.485,
+      "place": "Rome",
+      "title": "Dictator perpetuo",
+      "text": "Already dictator and consul, Caesar accepted a new title: dictator perpetuo, dictator not for six months or a year, but for life. The grant fell after his ovation of 26 January 44 and was already in force by the Lupercalia of 15 February, when Antony offered him a diadem and he refused it in public. To many senators, the mask was off: the emergency office of the old Republic had been made permanent.",
+      "category": "power",
+      "people": [
+        "Julius Caesar",
+        "Mark Antony"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "No source gives the exact day. Cicero (Philippics 2.87) shows Caesar was already dictator perpetuo at the Lupercalia on 15 February; he was still styled dictator IIII on 26 January. A date around 13–14 February is often suggested but is not attested.",
+      "power_shift": "Caesar holds a lifelong dictatorship, the Republic's emergency power without a term"
+    },
+    {
+      "year": -44,
+      "date_text": "15 March 44 BC",
+      "lat": 41.8952,
+      "lon": 12.4743,
+      "place": "Curia of Pompey, Rome",
+      "title": "The Ides of March",
+      "text": "A group of senators, including Marcus Junius Brutus and Gaius Cassius Longinus, stabbed Caesar at a Senate meeting in the Curia attached to Pompey's Theatre—twenty-three wounds, according to Suetonius. He was fifty-five, and had dismissed his Spanish bodyguard. The killers called themselves liberators; they had no plan for what came next, and the city did not rise for them.",
+      "category": "death",
+      "people": [
+        "Julius Caesar",
+        "Marcus Junius Brutus",
+        "Gaius Cassius Longinus",
+        "Decimus Brutus",
+        "Mark Antony"
+      ],
+      "legendary": false,
+      "quote": {
+        "text": "καὶ σὺ, τέκνον; — 'You too, child?'",
+        "source": "Suetonius, Divus Julius 82, reporting what 'some have written'; in the same chapter he notes that other accounts say Caesar uttered only a groan and no words. Plutarch (Caesar 66) and Cassius Dio (44.19) also give silence. The Latin line 'Et tu, Brute?' is not attested in any ancient source; it is Shakespeare's, from Julius Caesar (1599)."
+      },
+      "uncertainty_note": "The date and place are certain. Whether Caesar spoke at all is already disputed in the ancient sources. 'Et tu, Brute' is early-modern drama, not testimony.",
+      "power_shift": "Caesar is dead; Antony as surviving consul holds the initiative at Rome, while the assassins control no army in Italy"
+    },
+    {
+      "year": -44,
+      "date_text": "March–May 44 BC",
+      "lat": 41.8929,
+      "lon": 12.485,
+      "place": "Rome (will read in the Forum); Octavian was at Apollonia",
+      "title": "Octavian is named Caesar's heir",
+      "text": "Caesar's will, deposited with the Vestals and dated 13 September 45 BC, was opened after the murder: his eighteen-year-old great-nephew Gaius Octavius was adopted as his son and left three-quarters of the estate. The young man, studying at Apollonia in Illyria, took the name Gaius Julius Caesar, ignored advice to stay away, and came to Rome to claim the inheritance Antony was slow to release. A second Caesar had entered the game.",
+      "category": "power",
+      "people": [
+        "Octavian (Gaius Octavius)",
+        "Julius Caesar",
+        "Mark Antony"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "The will's terms are reported by Suetonius (Divus Julius 83; Augustus 8), Plutarch, and Appian and are not in serious doubt. The exact day of the public reading is not precisely fixed, but it followed the assassination and belonged to the scramble of late March and April 44.",
+      "power_shift": "Octavian claims Caesar's name and inheritance; Antony still controls Caesar's papers, money, and the consulship"
+    },
+    {
+      "year": -43,
+      "date_text": "October–7 December 43 BC",
+      "lat": 44.4938,
+      "lon": 11.3426,
+      "place": "Bononia (Bologna), then Rome; Cicero killed near Formiae",
+      "title": "The Second Triumvirate and the proscriptions",
+      "text": "Near Bononia in October 43, Octavian, Antony, and Lepidus agreed to rule together; the Lex Titia of 27 November made them tresviri rei publicae constituendae, a legal board with overriding powers for five years. They posted proscription lists and raised money and revenge on the backs of their enemies. Cicero, hunted down near his villa at Formiae on 7 December, was beheaded; his head and hands were nailed to the Rostra in Rome.",
+      "category": "power",
+      "people": [
+        "Octavian",
+        "Mark Antony",
+        "Marcus Aemilius Lepidus",
+        "Cicero"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "The Bononia meeting, the Lex Titia (27 November 43), and Cicero's death (7 December 43) are securely dated. Numbers of the proscribed vary widely in later sources and should not be treated as exact.",
+      "power_shift": "Octavian, Antony, and Lepidus legally share supreme power and purge their enemies"
+    },
+    {
+      "year": -42,
+      "date_text": "3 and 23 October 42 BC",
+      "lat": 41.0119,
+      "lon": 24.2847,
+      "place": "Philippi, Macedonia (near modern Filippoi, Greece)",
+      "title": "Philippi",
+      "text": "On the plain of Philippi the armies of Brutus and Cassius met Antony and Octavian in two battles three weeks apart. In the first, Cassius, wrongly thinking the day lost, killed himself; in the second, Brutus was defeated and fell on his sword. Antony won the military credit; Octavian, ill and almost overrun in the first fight, survived to claim the victory of Caesar's heirs. The Republican cause of the Ides was finished.",
+      "category": "war",
+      "people": [
+        "Mark Antony",
+        "Octavian",
+        "Marcus Junius Brutus",
+        "Gaius Cassius Longinus"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "The traditional dates are 3 and 23 October 42 BC. Ancient narratives (Plutarch, Appian) are detailed but partisan; the site itself, west of the ancient city of Philippi, is well established.",
+      "power_shift": "The assassins are dead; Antony and Octavian divide the Roman world, with Lepidus in a lesser share"
+    },
+    {
+      "year": -41,
+      "date_text": "41–early 40 BC",
+      "lat": 43.1121,
+      "lon": 12.3888,
+      "place": "Perusia (Perugia, Italy)",
+      "title": "The Perusine War",
+      "text": "While Antony was in the East, his brother Lucius Antonius and his wife Fulvia raised Italy against Octavian, who bottled them up in Perusia and starved the city into surrender in early 40 BC. Octavian spared Lucius but was harsh with Perusia's elite; Fulvia fled and soon died. The Treaty of Brundisium later that year papered over the quarrel and left Antony the East and Octavian the West.",
+      "category": "war",
+      "people": [
+        "Octavian",
+        "Lucius Antonius",
+        "Fulvia",
+        "Mark Antony"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "The siege ran through the winter of 41/40; Perusia probably surrendered in February or March 40 BC. Later stories of extravagant cruelty at the surrender are hard to verify in detail.",
+      "power_shift": "Octavian controls the West; Antony retains the East after Brundisium"
+    },
+    {
+      "year": -36,
+      "date_text": "3 September 36 BC",
+      "lat": 38.275,
+      "lon": 15.45,
+      "place": "off Naulochus, Sicily (near Spadafora)",
+      "title": "Naulochus",
+      "text": "Agrippa, commanding Octavian's fleet, crushed Sextus Pompey in a naval battle off the Sicilian promontory of Naulochus and ended years of blockade and famine in Italy. Sextus fled east and was later killed. Lepidus then tried to seize Sicily for himself; Octavian stripped him of his triumviral power and left him as Pontifex Maximus, a priest without an army.",
+      "category": "war",
+      "people": [
+        "Marcus Vipsanius Agrippa",
+        "Octavian",
+        "Sextus Pompey",
+        "Marcus Aemilius Lepidus"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "The date 3 September 36 BC is standard. Ancient Naulochus is identified with the coast near modern Spadafora, just east of Milazzo; the fight was offshore, so the pin is approximate.",
+      "power_shift": "Octavian is master of the West; Lepidus is out; only Antony remains as a rival"
+    },
+    {
+      "year": -31,
+      "date_text": "2 September 31 BC",
+      "lat": 38.933,
+      "lon": 20.767,
+      "place": "off Actium, Ambracian Gulf (near Preveza, Greece)",
+      "title": "Actium",
+      "text": "Outside the strait of the Ambracian Gulf, Agrippa's fleet fought the combined ships of Antony and Cleopatra. After hard fighting, Cleopatra's squadron broke out and Antony followed her toward Egypt, leaving most of his fleet and, soon after, his land army to come to terms with Octavian. It was not the end of Antony's life, but it was the end of his war.",
+      "category": "war",
+      "people": [
+        "Octavian",
+        "Marcus Vipsanius Agrippa",
+        "Mark Antony",
+        "Cleopatra VII"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "The date 2 September 31 BC is secure. Ancient and modern accounts disagree about whether the flight of Cleopatra's ships was a planned breakout or a collapse; either way, Antony abandoned the fight to follow her.",
+      "power_shift": "Octavian has won the last civil war; Antony and Cleopatra withdraw to Egypt"
+    },
+    {
+      "year": -30,
+      "date_text": "August 30 BC",
+      "lat": 31.213,
+      "lon": 29.895,
+      "place": "Alexandria, Egypt",
+      "title": "Deaths of Antony and Cleopatra",
+      "text": "Octavian entered Alexandria in early August 30 BC. Antony, on a false report that Cleopatra was already dead, stabbed himself and died in her arms; she was taken alive. About ten days later Cleopatra killed herself rather than be paraded in a Roman triumph—Plutarch reports both the story of an asp and that of hidden poison, and the method remains open. Egypt became Octavian's personal province, and the last rival court was gone.",
+      "category": "death",
+      "people": [
+        "Mark Antony",
+        "Cleopatra VII",
+        "Octavian"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "Antony's death is tied to Octavian's entry into the city, traditionally 1 August 30 BC (later marked as a festival). Cleopatra's death is usually placed around 10 or 12 August; the exact day is not certain. Whether she died by snakebite, poison, or another means was already uncertain in Plutarch (Antony 85–86).",
+      "power_shift": "Octavian stands alone; Egypt is under his direct control"
+    },
+    {
+      "year": -27,
+      "date_text": "13 and 16 January 27 BC",
+      "lat": 41.8929,
+      "lon": 12.485,
+      "place": "Rome",
+      "title": "The First Settlement and the name Augustus",
+      "text": "In a carefully staged Senate meeting on 13 January 27 BC, Octavian announced that he was handing the state back to the Senate and People. Three days later they voted him the name Augustus, a civic crown, and a vast provincial command of Spain, Gaul, and Syria, renewed in ten-year grants. He was now first citizen, not king: a Republican vocabulary wrapped around lasting personal power.",
+      "category": "power",
+      "people": [
+        "Augustus (Octavian)"
+      ],
+      "legendary": false,
+      "quote": {
+        "text": "Post id tempus auctoritate omnibus praestiti, potestatis autem nihilo amplius habui quam ceteri qui mihi quoque in magistratu conlegae fuerunt. — 'After that time I excelled all in influence, but I had no more formal power than my colleagues in each magistracy.'",
+        "source": "Augustus, Res Gestae 34, describing the position he claimed after 27 BC"
+      },
+      "uncertainty_note": "The dates 13 January (the 'restoration') and 16 January (the name Augustus) are standard and rest on the Fasti and later historians, especially Cassius Dio 53. The sincerity of the 'restoration' is a matter of interpretation; the legal grants are not.",
+      "power_shift": "Octavian, now Augustus, is princeps: first in the state with a Republican facade"
+    },
+    {
+      "year": -23,
+      "date_text": "23 BC",
+      "lat": 41.8929,
+      "lon": 12.485,
+      "place": "Rome",
+      "title": "The Settlement of 23 BC",
+      "text": "After a near-fatal illness in 23 BC, Augustus resigned the annual consulship he had held year after year since Actium. In its place he took a lasting tribunician power—the civil backbone of his authority in Rome—and a maius imperium proconsulare, military authority that outranked other governors and did not lapse when he crossed the city boundary. This, more than the name of 27, became the constitutional machine of the Principate.",
+      "category": "reform",
+      "people": [
+        "Augustus"
+      ],
+      "legendary": false,
+      "quote": null,
+      "uncertainty_note": "Cassius Dio 53.32 is the main narrative. The exact calendar day of each grant is not recorded, and scholars still debate how far tribunician power and proconsular imperium had already been anticipated before 23. The overall shift in 23 is not in doubt.",
+      "power_shift": "Augustus rules through tribunician power and superior proconsular imperium, without monopolizing the consulship"
+    },
+    {
+      "year": -13,
+      "date_text": "4 July 13 BC – 30 January 9 BC",
+      "lat": 41.9034,
+      "lon": 12.4788,
+      "place": "Campus Martius, Rome (original site of the Ara Pacis)",
+      "title": "Pax Augusta and the Ara Pacis",
+      "text": "When Augustus came home from the western provinces, the Senate voted on 4 July 13 BC an altar of the Augustan Peace on the Campus Martius, dedicated on 30 January 9 BC, Livia's birthday. The marble precinct advertised a new age of order after decades of civil war, with the imperial family itself carved into the procession. Peace was now a virtue of one household.",
+      "category": "politics",
+      "people": [
+        "Augustus",
+        "Livia"
+      ],
+      "legendary": false,
+      "quote": {
+        "text": "When I returned from Spain and Gaul... the Senate decreed that an altar of the Augustan Peace should be consecrated for my return on the Campus Martius, and ordered the magistrates, priests, and Vestal Virgins to perform an annual sacrifice there.",
+        "source": "Augustus, Res Gestae 12 (paraphrased in English from the Latin text)"
+      },
+      "uncertainty_note": "The vow date (4 July 13 BC) and dedication date (30 January 9 BC) are recorded in the Fasti and in Res Gestae 12. The altar was later moved; the pin marks its original Campus Martius site near Via in Lucina, not the modern museum building.",
+      "power_shift": "Augustus's regime presents itself as the guarantor of lasting peace"
+    },
+    {
+      "year": -2,
+      "date_text": "5 February 2 BC",
+      "lat": 41.8925,
+      "lon": 12.4848,
+      "place": "Forum, Rome",
+      "title": "Pater Patriae",
+      "text": "The Senate and People formally hailed Augustus as Pater Patriae, Father of his Country, a title he placed at the climax of his Res Gestae. Suetonius has the senator Valerius Messalla speak the motion, and Augustus, in tears, answer that he had no further prayer except to keep that unanimous approval to the end of his life. The Republic's language of fatherhood now described a monarch.",
+      "category": "power",
+      "people": [
+        "Augustus",
+        "Valerius Messalla Corvinus"
+      ],
+      "legendary": false,
+      "quote": {
+        "text": "Compos factus votorum meorum, p. c., quid habeo aliud deos immortales precari, quam ut hunc consensum vestrum ad ultimum finem vitae mihi perferre liceat? — 'Having attained the object of my prayers, conscript fathers, what more have I to ask of the immortal gods than that I may keep this unanimous approval of yours to the very end of my life?'",
+        "source": "Suetonius, Augustus 58, giving Augustus's reply to Messalla's motion. Suetonius says he quoted both speeches verbatim."
+      },
+      "uncertainty_note": "The date 5 February 2 BC is given in the Fasti and is generally accepted. The wording of the exchange comes from Suetonius, writing about a century later; the grant itself is confirmed by Res Gestae 35.",
+      "power_shift": "Augustus's honorary supremacy is complete; the succession, not the form of government, is the open question"
+    },
+    {
+      "year": 9,
+      "date_text": "autumn AD 9 (probably September)",
+      "lat": 52.4077,
+      "lon": 8.1292,
+      "place": "Teutoburg Forest (Kalkriese, Germany)",
+      "title": "The Teutoburg disaster",
+      "text": "Publius Quinctilius Varus, leading three legions—XVII, XVIII, and XIX—through Germanic territory, was led into a running ambush by Arminius, a Cheruscan noble who held Roman citizenship and had served as an officer. The columns were destroyed in the wet woods; Varus fell on his sword, and the three legion numbers were never used again. The Rhine, not the Elbe, became Rome's practical frontier in the north.",
+      "category": "war",
+      "people": [
+        "Publius Quinctilius Varus",
+        "Arminius",
+        "Augustus"
+      ],
+      "legendary": false,
+      "quote": {
+        "text": "Quintili Vare, legiones redde! — 'Quinctilius Varus, give me back my legions!'",
+        "source": "Suetonius, Augustus 23, describing Augustus's later outbursts, months after the news, not words spoken on the battlefield"
+      },
+      "uncertainty_note": "The year AD 9 is certain; the month is not recorded, though the march to winter quarters points to early autumn, often given as September. Kalkriese, north of Osnabrück, is the leading archaeological identification of at least part of the disaster, but the running fight likely stretched over days and kilometres, and some scholars still debate the exact route.",
+      "power_shift": "Augustus remains princeps, but Roman expansion east of the Rhine is broken"
+    },
+    {
+      "year": 14,
+      "date_text": "19 August AD 14",
+      "lat": 40.926,
+      "lon": 14.5273,
+      "place": "Nola, Campania",
+      "title": "Death of Augustus at Nola",
+      "text": "Augustus died at Nola, in the same room, Suetonius says, as his father, on 19 August AD 14, aged seventy-five. He had already shared tribunician power and imperium with Tiberius, his adopted son, so the succession was in place before the funeral. Rome did not return to the Republic; it acquired a second emperor.",
+      "category": "death",
+      "people": [
+        "Augustus",
+        "Tiberius",
+        "Livia"
+      ],
+      "legendary": false,
+      "quote": {
+        "text": "Ἐπεὶ δὲ πάνυ καλῶς πέπαισται, δότε κρότον καὶ πάντες ἡμᾶς μετὰ χαρᾶς προπέμψατε. — 'Since the play has been acted so well, give your applause and all of you dismiss us with joy.' Suetonius also gives his last words to Livia: 'Livia, nostri coniugii memor vive, ac vale' — 'Livia, live mindful of our marriage, and farewell.'",
+        "source": "Suetonius, Augustus 99. Tacitus (Annals 1.5) and Cassius Dio record rumors that Livia poisoned him with figs; those stories are later and widely doubted."
+      },
+      "uncertainty_note": "The date and place are certain (Suetonius, the Fasti, Tacitus, Dio). The theatrical last words and the farewell to Livia are reported only by Suetonius and may be literary colour.",
+      "power_shift": "Tiberius succeeds as princeps; one-man rule outlives its founder"
+    }
+  ]
+}

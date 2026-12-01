@@ -1,0 +1,1083 @@
+{
+  "title": "Roman Atlas — era style guide",
+  "version": "1.0",
+  "updated": "2026-11-30",
+  "purpose": "Historically grounded visual direction for the map engine (Game Dev) and the Page (Remi). The atlas should feel grand, imperial and authentic — like a traveler seeing Rome, then Constantinople, for the first time — without Hollywood costume clichés. Hex values are working approximations of real pigments and stones, not laboratory spectra.",
+  "global": {
+    "look": "Engraved gold capitals; deep imperial purple (Tyrian, a reddish violet, never modern blue-purple) and crimson; marble panels framed in heavy gold; a laurel wreath and a single-headed aquila on the title and era cards; slow, weighty camera; an aged parchment map in the spirit of the Tabula Peutingeriana.",
+    "camera": "Slow, weighty moves; no whip-pans. On the title, a gradual light sweep and a slow rise on ROMA. At each era change, a held breath and a reveal, as if a traveler has just come into sight of the city.",
+    "map_base": "Aged parchment after the Tabula Peutingeriana (Österreichische Nationalbibliothek, Vienna, Codex Vindobonensis 324), a medieval copy of a late-antique Roman road map: toasted vellum, stained routes, a soft vignette. It is a period atmosphere, not a claim that the surviving scroll is itself ancient.",
+    "google_fonts_import": "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=GFS+Didot&family=GFS+Neohellenic:ital,wght@0,400;0,700;1,400&family=Uncial+Antiqua&display=swap",
+    "typography_house": {
+      "display_latin": "Cinzel and, for the title word ROMA only, Cinzel Decorative — both free Google Fonts modelled on the carved capitals of Trajan's Column (dedicated AD 113). Use them as the atlas house face from the Republic onward. They are an imperial letterform, so on founding and kingdom cards keep the letters smaller, less flourished, and incised in stone or terracotta rather than in gold leaf.",
+      "display_greek": "GFS Didot for Greek display (formal book-Greek with the weight of an inscription). Do not set Greek in Cinzel or Uncial Antiqua: Cinzel is a Latin Trajan face and Uncial Antiqua has no Greek glyphs.",
+      "body_latin": "Cardo (David Perry), a scholar's serif with Latin and polytonic Greek, for narration and captions in the Latin eras.",
+      "body_greek": "GFS Neohellenic for Greek body text in the Byzantine eras; Cardo remains acceptable when a single bilingual face is needed.",
+      "notes": "Cardo for sources, dates and scholarly notes throughout. EB Garamond is a fallback if Cardo fails to load.",
+      "late_antique_accent": "Uncial Antiqua may be used sparingly, from Constantine onward, for short Latin sacred or caption lines (uncial is a late-antique Latin book hand). Never for Greek, and never before the fourth century.",
+      "avoid": "Papyrus, Comic Sans, Cinzel Decorative on long paragraphs, blackletter, faux-Greek Olympic display faces, and any font that cannot render the closing Greek line."
+    },
+    "title_screen": {
+      "treatment": "A full-screen slab of pale marble, heavily framed in gold, on a field of deep Tyrian purple. The word ROMA in Cinzel Decorative rises slowly as a band of light sweeps across engraved gold capitals, as if dawn were striking gilded bronze. A single-headed legionary aquila (wings raised, silver or gilt bronze) stands above, enclosed by a laurel corona triumphalis. No double-headed eagle, no Chi-Rho, no SPQR on this first card — those belong to later eras. After the motto, the view should give way to the traveler's arrival into Rome, then dissolve into the map.",
+      "colors": {
+        "field": "#66023C",
+        "frame": "#D4AF37",
+        "lettering": "#D4AF37",
+        "marble": "#F7F4EF",
+        "shadow": "#1A0A10"
+      }
+    },
+    "epigraph": {
+      "latin": "tu regere imperio populos, Romane, memento",
+      "translation": "Remember, Roman, to rule the nations with your power",
+      "source": "Virgil, Aeneid 6.851",
+      "typography": "Cinzel, incised as carved stone capitals beneath ROMA, gold filled or left as a cut shadow in the marble. Do not set this line in Cinzel Decorative.",
+      "continuation_note": "The next lines (6.852-853), not required on the title but available for a sources screen, are: (hae tibi erunt artes) pacique imponere morem, / parcere subiectis et debellare superbos."
+    },
+    "closing_card": {
+      "greek": "ΒΑΣΙΛΕΙΑ ΤΩΝ ΡΩΜΑΙΩΝ",
+      "transliteration": "Basileia tōn Rhōmaiōn",
+      "translation": "Empire of the Romans",
+      "typography": "GFS Didot, gold on porphyry or on a gold-tessera ground. This is the empire's own name for itself; they called themselves Rhomaioi, Romans, until 29 May 1453.",
+      "ornament": "A Palaiologan double-headed eagle is appropriate only on this last card (and on late-byzantine era cards). Prefer also, or instead, the tetragrammatic cross (gold cross on red with four betas). Do not put a Western Holy-Roman eagle here."
+    },
+    "marker_icons": {
+      "battle": {
+        "founding-legend_through_principate": "Crossed short swords of gladius type. Use a leaf-shaped Hispaniensis for the mid- and late Republic; a Mainz or Pompeii gladius for the Principate. Do not use a medieval longsword or a hoplite xiphos after the Second Punic War.",
+        "crisis_through_western-fall": "Crossed spathae (the longer cavalry-derived sword that becomes the standard infantry sword in the third century), or a spatha laid over a large oval or round shield.",
+        "justinian_through_late-byzantine": "A kontarion (long cavalry lance) crossed with a spathion. From 988, Varangian or Rus battles may use a two-handed pelekys (Danish axe) in place of the sword."
+      },
+      "city": "A compact Roman city-gate: two towers and an arched porta, as on camp and city reliefs. Alternatively the mural crown of a city Tyche for eastern cities.",
+      "capital_rome": "The same city-gate, wreathed in laurel, or a she-wolf of the Republican coin type (not the Capitoline bronze as a dated artifact).",
+      "capital_constantinople": "A walled peninsula or a cross-on-orb above a three-arched gate. From the middle-byzantine era, a cross-on-steps (the late-sixth-century solidus type) is the right civic emblem; a double-headed eagle only in the late-byzantine era.",
+      "naval": "A bronze rostrum (warship ram), after the First Punic War rams from the Egadi Islands, Museo archeologico regionale Lilibeo, Marsala.",
+      "legendary": "A thatched Palatine hut, or the she-wolf and twins as they appear on early Roman silver (see founding-legend motifs)."
+    },
+    "uniform_kit": {
+      "republic_manipular": {
+        "period": "c. mid-4th century to late 2nd century BC (the Polybian legion)",
+        "eras": [
+          "early-republic",
+          "mediterranean-expansion"
+        ],
+        "units": "Hastati, principes and triarii in the manipular line, with velites (light-armed) in front.",
+        "helmet": "Bronze Montefortino, later Coolus; a crest is possible, horns are not.",
+        "body": "A small square pectorale for poorer men; mail lorica hamata for wealthier principes and triarii. Bronze musculata is for officers and parade, not the line.",
+        "shield": "Large oval or oblong curved scutum with a central boss. The squared rectangular scutum of imperial reliefs is later.",
+        "weapons": "Pila for hastati and principes; a thrusting hasta for the triarii. The gladius Hispaniensis is adopted during the Second Punic War (plausibly after the capture of New Carthage in 209 BC) and is standard in the mediterranean-expansion era; do not put it on every soldier in the fifth or early fourth century.",
+        "do_not_show": "Lorica segmentata, rectangular imperial scuta, caligae-and-cingulum Hollywood kit, stirrups, or a uniformly red tunic as issue dress (tunics were often undyed off-white)."
+      },
+      "marian": {
+        "period": "Late 2nd-1st century BC. Ancient tradition credits Gaius Marius with several army changes; modern scholarship treats a single Marian reform with caution. The kit below is the converging heavy-infantry look of the late Republic, not a one-year decree.",
+        "eras": [
+          "late-republic"
+        ],
+        "units": "Cohort-based heavy infantry, increasingly uniformly equipped; the old hastati/principes/triarii class dress fades.",
+        "helmet": "Montefortino and Coolus.",
+        "body": "Mail hamata is the standard cuirass. No segmentata: there is no evidence in Caesars Gallic War horizons, and the earliest fittings belong to the Augustan period.",
+        "shield": "Large scutum, still often oval; squared ends begin to appear only at the very end of the century.",
+        "weapons": "Pilum and gladius Hispaniensis (and early Mainz types by the 40s-20s BC).",
+        "standards": "Pliny, Natural History 10.16, says that in Mariuss second consulship (104 BC) the eagle became the sole legionary standard, replacing wolf, minotaur, horse and boar. The eagle had already been first among those five. Other animals continue later as legion badges, so an aquila may lead the legion without erasing every other emblem.",
+        "do_not_show": "Segmentata, ridge helmets, Christian blazons, stirrups."
+      },
+      "principate": {
+        "period": "27 BC-AD 235",
+        "eras": [
+          "principate"
+        ],
+        "helmet": "Imperial Gallic and Imperial Italic types.",
+        "body": "Lorica segmentata is now available: Kalkriese-type fittings from Dangstetten (c. 15-9 BC) and a breastplate from the Teutoburg battlefield at Kalkriese (AD 9); Corbridge type from the mid-first century; Newstead type from the early second, into the early or mid-third century. Mail hamata and scale squamata are used throughout, especially by auxiliaries, cavalry and officers. Do not armour an entire legion only in segmentata.",
+        "shield": "The classic curved rectangular scutum for legionaries in the first and second centuries; auxiliaries more often carry oval shields.",
+        "weapons": "Pilum; Mainz then Pompeii gladius for infantry; the longer spatha already for cavalry.",
+        "other": "Nailed caligae; cingulum; sagum or paenula. Officers may wear a musculata and a paludamentum. No stirrups.",
+        "do_not_show": "Late ridge helmets as the default, Christian labarum, trousers as standard legionary dress, horned helmets, the straight-arm Roman salute."
+      },
+      "late_roman": {
+        "period": "Mid-third century through the fifth, and still the basic look of Justinians field armies in the 530s",
+        "eras": [
+          "crisis",
+          "tetrarchy-constantine",
+          "western-fall",
+          "justinian"
+        ],
+        "helmet": "Ridge helmets of Intercisa and Berkasovo type (fourth and early fifth centuries), then spangenhelms. Mail or scale aventails appear in the east.",
+        "body": "Segmentata is gone by the mid-third century. Mail, scale and lamellar; officer musculata for ceremony. Long-sleeved tunics and trousers (bracae) are now normal.",
+        "shield": "Large oval or round dished shields, often with painted blazons. The shield patterns in the Notitia Dignitatum may inspire late-fourth- and early-fifth-century units, with the caution that the surviving manuscripts are medieval copies.",
+        "weapons": "Spatha as the standard sword; hasta or lancea; plumbatae (weighted darts) in some infantry; the pilum has faded. Heavy cavalry (cataphracti, clibanarii) grow under Sasanian influence. Chi-Rho and other Christian blazons belong after 312, not on Diocletians army.",
+        "stirrups": "Do not add stirrups to third-, fourth- or fifth-century cavalry, or to Belisariuss men in the 530s as standard kit. Iron stirrups reach Europe with the Avars in the sixth century; Maurices Strategikon (c. 600) already assumes them, but archaeological finds inside the empire become clear mainly in the seventh century.",
+        "do_not_show": "Segmentata, Republican gladii as the standard sword, horned barbarian helmets on foederati (who usually wear late Roman kit)."
+      },
+      "middle_byzantine": {
+        "period": "c. 610-1204",
+        "eras": [
+          "middle-byzantine"
+        ],
+        "skoutatoi": "Heavy infantry: large skoutarion (round, then almond or kite-shaped in the tenth and eleventh centuries), kontarion or the heavier menaulion in the anti-cavalry ranks, spathion, padded kavadion or zava, with mail or a lamellar klivanion for the better armed.",
+        "kataphraktoi": "Tenth-century heavy cavalry as in Nikephoros II Phokass Praecepta Militaria (c. 965): klivanion with sleeves to the elbows, forearm guards, kremasmata (skirt of mail or lamellar), epilorikion over the cuirass, helmet with aventail, armour for the horse, a kontarion, and maces (bardoukia) in the front ranks; some men also carry bows. Stirrups are now standard.",
+        "varangian_guard": "Formed after Basil II received some 6,000 Rus from Vladimir of Kiev in 988, in the settlement that also bound Vladimirs conversion and his marriage to Basils sister Anna. Distinctive kit: a two-handed pelekys (Danish axe), mail, and a round or later kite shield. Do not place Varangians in any era before 988.",
+        "flags": "Crosses, labara and the cross-on-steps. No double-headed eagle as an imperial flag, and no tetragrammatic cross with four betas (those are Palaiologan)."
+      },
+      "late_byzantine": {
+        "period": "1204-1453",
+        "eras": [
+          "late-byzantine"
+        ],
+        "kit": "Smaller, less uniform armies: pronoia cavalry, imperial guards, and a growing share of Western mercenaries. Mail and lamellar continue; after 1204, Western coats of plates and, very late, some plate elements appear, but full Gothic plate is not standard Roman issue. Shields move from kite toward heater and pavise-like forms; bows and some crossbows are in use.",
+        "emblems": "The Palaiologan double-headed eagle (gold on red in surviving examples) is now appropriate on dress and some banners; its first secure imperial use is the 1301 chrysobull of Andronikos II, where the emperor sits on a cushion patterned with the bird. The usual imperial banner remains the tetragrammatic cross: a gold cross on red between four betas (or firesteels).",
+        "varangians": "A reduced Varangian presence is still attested into the thirteenth and fourteenth centuries; the axe remains their badge if they appear."
+      }
+    },
+    "anachronisms_to_avoid_global": [
+      "No double-headed eagle before the Palaiologan period. As a decorative motif it appears in Byzantine art in the tenth-twelfth centuries, but the first secure imperial use is Andronikos II chrysobull of 1301. It was a senior Palaiologan family emblem, not the official flag of Justinian or of the Macedonian dynasty.",
+      "No Chi-Rho, staurogram or labarum as an imperial or army emblem before the Battle of the Milvian Bridge, 28 October 312. Earlier Christians had used the Chi-Rho as a discreet abbreviation, but it does not belong on Republican, Principate, or Diocletianic imagery.",
+      "No lorica segmentata in the Republic, and none after the mid-third century. Earliest fittings: Dangstetten, c. 15-9 BC; the famous breastplate is from Kalkriese, AD 9. It is gone by the Tetrarchy.",
+      "No stirrups before the Avar period in the late sixth century, and not as standard Byzantine kit before c. 600. Republican, Principate, Constantinian and early Justinianic cavalry ride without them.",
+      "No straight-arm Roman salute (a modern invention, from 18th-century neoclassical painting and later Fascist use; no Roman text or relief shows it) and no horned helmets on Roman soldiers.",
+      "Do not treat the Capitoline Wolf in the Musei Capitolini as a securely fifth-century BC bronze. The twins were added in the late fifteenth century, probably by Antonio del Pollaiuolo; radiocarbon and thermoluminescence point to an 11th-12th-century casting for the wolf, though some scholars still argue for an Etruscan date. Use the Republican coin type for the ancient motif.",
+      "No Varangian Guard before 988.",
+      "No tetragrammatic cross (four betas) before the Palaiologoi.",
+      "On an AD 117 panorama: the Colosseum, Trajans Forum and Trajans Column are present; Hadrians domed Pantheon (c. 118-125) is not, nor are the Arch of Constantine (315) or the Basilica of Maxentius.",
+      "Cinzels Trajan capitals are an imperial house face, not the lettering of early Rome (see the Lapis Niger and other archaic inscriptions). Keep early cards incised and sober.",
+      "Avoid all-red legionary tunics as a uniform rule, leather gladiator army kit, and Viking or Celtic horned helmets on foederati."
+    ]
+  },
+  "eras": [
+    {
+      "id": "founding-legend",
+      "name": "Founding Legend",
+      "startYear": -800,
+      "endYear": -753,
+      "mood": "Mythic and close to the ground: river-mud, thatch, wolf-milk and firelight on the Palatine, before marble or empire.",
+      "palette": {
+        "primary": {
+          "hex": "#7A4E28",
+          "note": "Early Italian cast bronze, the colour of a votive or a cooking blade by the Tiber, not of gilded imperial statues."
+        },
+        "secondary": {
+          "hex": "#B56A45",
+          "note": "Terracotta of Palatine hut daub and the painted architectural plaques of early hilltop shrines."
+        },
+        "accent": {
+          "hex": "#8B2E1A",
+          "note": "Red ochre (hematite), the earth pigment already used on Italic terracottas and in early wall colour."
+        },
+        "background": {
+          "hex": "#1C1610",
+          "note": "Soot-darkened tufa and hut interior; a night scene by the river, not a marble hall."
+        },
+        "text": {
+          "hex": "#F0E4C8",
+          "note": "Bone and ivory, or the pale slip on early terracotta."
+        }
+      },
+      "typography": {
+        "display": "Cinzel, used sparingly and incised as if cut into tufa or terracotta. No Cinzel Decorative, no gold-leaf fill: those are later imperial manners.",
+        "body": "Cardo, for the legend as told by Livy, Plutarch and Dionysius of Halicarnassus — tradition, not recorded history.",
+        "notes": "Cardo, italic for source notes; mark the era legendary."
+      },
+      "motifs": [
+        {
+          "name": "She-wolf and twins",
+          "dates": "The story is legendary; the image is first sure on Romano-Campanian silver didrachms, c. 269-266 BC",
+          "source": "Coin type, e.g. British Museum. Do not treat the Capitoline Wolf (Musei Capitolini) as a dated fifth-century object: the twins are late-fifteenth-century additions, and the wolf's own date is debated (traditionally Etruscan, scientific dates often 11th-12th century).",
+          "use": "The founding emblem. Prefer the lean coin wolf to the famous bronze."
+        },
+        {
+          "name": "Ficus Ruminalis and the Lupercal",
+          "dates": "Legendary; later commemorated under the Palatine",
+          "source": "Literary tradition (Livy 1.4); Augustan restorations are centuries later and should not be back-dated as scenery.",
+          "use": "A wild fig and a cave mouth, not a marble nymphaeum."
+        },
+        {
+          "name": "Thatched Palatine huts (casa Romuli tradition)",
+          "dates": "Iron Age hut foundations on the Palatine, eighth-seventh centuries BC",
+          "source": "Palatine antiquarium and the reconstructed hut-footprints on the hill.",
+          "use": "The only honest architecture of the era."
+        }
+      ],
+      "banner_title_style": "Small incised Cinzel capitals on a terracotta or tufa band, ochre-filled, no gold leaf, no wreath of empire, no SPQR.",
+      "era_card_ornament": "A simple terracotta palmette or a wolf in profile, framed in weathered bronze rather than gold.",
+      "map_treatment": {
+        "parchment_tint": "#C9B089",
+        "border_glow": "#7A4E28",
+        "notes": "A darker, barely-settled parchment; the Tiber and the seven hills are the only sure landmarks. No imperial border glow."
+      },
+      "backdrop_reference": {
+        "work": "Early Palatine and Sant'Omobono architectural terracottas (painted plaques and antefixes), with the Iron Age hut foundations of the Palatine",
+        "date": "Seventh-sixth centuries BC for the plaques; eighth-seventh for the huts",
+        "location": "Palatine Museum and Musei Capitolini, Rome",
+        "use": "Fired clay, palmettes and earth pigments — the look of the hill before marble. Use the later wolf-and-twins coin type if an animal emblem is needed."
+      },
+      "anachronisms_to_avoid": [
+        "No SPQR (a Republican formula), no legionary aquila, no laurel corona triumphalis as an imperial jewel, no Tyrian-purple court dress as a system, no marble temples of later type.",
+        "No Capitoline Wolf bronze presented as a fifth-century original, and no fifteenth-century twins treated as ancient.",
+        "No Trajanic gold lettering or Cinzel Decorative.",
+        "No Roman salute, no horned helmets, no lorica segmentata."
+      ]
+    },
+    {
+      "id": "kingdom",
+      "name": "Kingdom of Rome",
+      "startYear": -753,
+      "endYear": -509,
+      "mood": "An Etruscan-tinged hill town under seven kings: painted terracotta gods, bucchero, gold granulation, and the first hint of royal purple.",
+      "palette": {
+        "primary": {
+          "hex": "#9C3B2A",
+          "note": "Painted terracotta red, as on the life-size terracotta sculpture of late-regal Etruria (Apollo of Veii)."
+        },
+        "secondary": {
+          "hex": "#1A1410",
+          "note": "Bucchero, the black burnished ceremonial ware of Etruscan and early Roman elites."
+        },
+        "accent": {
+          "hex": "#C9A227",
+          "note": "Granulated gold, as on the jewellery of the Regolini-Galassi tomb (Vatican Museums), the court metal of the seventh-sixth centuries."
+        },
+        "background": {
+          "hex": "#E6D4B8",
+          "note": "Cream clay slip and Roman tufa, the pale ground of early painted sculpture and temple cladding."
+        },
+        "text": {
+          "hex": "#2A100C",
+          "note": "Dark iron-oxide outline, readable on cream slip; a touch of reserved royal purple in ornaments only."
+        }
+      },
+      "typography": {
+        "display": "Cinzel incised in stone or terracotta, still sober; a thin gold fill is allowed on a king's name, not on every heading.",
+        "body": "Cardo.",
+        "notes": "Cardo. Treat 753 BC and the seven kings as tradition anchored to later annalists."
+      },
+      "motifs": [
+        {
+          "name": "Royal and magisterial fasces",
+          "dates": "Attributed by Roman tradition to the kings; an Etruscan inheritance",
+          "source": "Literary tradition (e.g. Livy) and later reliefs of lictors; the object is earlier than the Republic even if most images are later.",
+          "use": "Axe-in-rods as a compact emblem of regal imperium. Do not give them a Republican SPQR banner."
+        },
+        {
+          "name": "Augur's lituus",
+          "dates": "Regalo-Republican priesthood",
+          "source": "Coins and later reliefs of augurs; the curved staff is the right sacred instrument for founding-and-kingdom ritual.",
+          "use": "Beside the fasces on a kingdom card."
+        },
+        {
+          "name": "Etruscan architectural palmette, lotus and gorgoneion",
+          "dates": "Sixth century BC",
+          "source": "Terracotta revetments from Veii, the Palatine and Sant'Omobono; Apollo of Veii, Villa Giulia.",
+          "use": "Border ornament on the era card."
+        },
+        {
+          "name": "Trabea and the first purple",
+          "dates": "Royal dress in later Roman memory",
+          "source": "Literary descriptions of the kings' embroidered purple; the dye is Tyrian murex, already a luxury in the archaic Mediterranean.",
+          "use": "A narrow purple-and-gold trim, not a full imperial chlamys."
+        }
+      ],
+      "banner_title_style": "Incised Cinzel on a cream terracotta band, with a thin granulated-gold rule and a small palmette at each end.",
+      "era_card_ornament": "Fasces and lituus crossed, or a painted terracotta palmette frieze in the Veii manner, framed in bronze-gold.",
+      "map_treatment": {
+        "parchment_tint": "#D4C09A",
+        "border_glow": "#9C3B2A",
+        "notes": "A slightly warmer parchment; Rome is still a Latin town among Etruscan neighbours. Soft terracotta glow, not Tyrian radiance."
+      },
+      "backdrop_reference": {
+        "work": "Apollo of Veii (Aplu), painted terracotta acroterion from the Portonaccio temple",
+        "date": "c. 510-500 BC",
+        "location": "National Etruscan Museum, Villa Giulia, Rome",
+        "use": "Polychrome terracotta, archaic smile, the Etruscan world that shaped Rome's last kings. The Sarcophagus of the Spouses (c. 530-520 BC), also at Villa Giulia, is a second source for banquet colour and dress."
+      },
+      "anachronisms_to_avoid": [
+        "No SPQR, no Marian aquila, no Corinthian-columned marble Rome, no Colosseum skyline.",
+        "No toga as later imperial costume; early dress is closer to Etruscan tebenna and bordered robes.",
+        "No Chi-Rho, no double-headed eagle, no segmentata, no stirrups."
+      ]
+    },
+    {
+      "id": "early-republic",
+      "name": "Early Republic",
+      "startYear": -509,
+      "endYear": -264,
+      "mood": "Austere and civic: tufa, peperino and weathered bronze, two consuls and a Senate, a city that has been sacked and refuses to stay down.",
+      "palette": {
+        "primary": {
+          "hex": "#5C4A2E",
+          "note": "Weathered civic bronze, the colour of early Republican statuary (the so-called Capitoline Brutus type)."
+        },
+        "secondary": {
+          "hex": "#D9CDB5",
+          "note": "Travertine, Anio tufa and peperino — the stones of mid-Republican Rome before the opening of the Luna/Carrara quarries."
+        },
+        "accent": {
+          "hex": "#6B1C3D",
+          "note": "The purple-red border of the toga praetexta, dyed with murex; a magistrate's trim, not an emperor's silk."
+        },
+        "background": {
+          "hex": "#EDE6D6",
+          "note": "Pale travertine and stucco, the sober ground of early civic building."
+        },
+        "text": {
+          "hex": "#1A1610",
+          "note": "Dark bronze lettering, as if incised and filled with niello rather than gold."
+        }
+      },
+      "typography": {
+        "display": "Cinzel, carved as if on a peperino or travertine architrave; no decorative swashes.",
+        "body": "Cardo.",
+        "notes": "Cardo."
+      },
+      "motifs": [
+        {
+          "name": "SPQR (Senatus Populusque Romanus)",
+          "dates": "The state's Republican name; the abbreviated logo is not safely attested on stone before the late Republic (around the early first century BC). The phrase is older than the monogram.",
+          "source": "Later inscriptions and official language. On early-Republic cards prefer the words written out, or a very plain SPQR, rather than an imperial-style stamp.",
+          "use": "Civic emblem of the Republic. Do not place it on founding or kingdom screens."
+        },
+        {
+          "name": "Consular fasces",
+          "dates": "From the beginning of the Republic, 509 BC in tradition",
+          "source": "Lictors attending the two annual consuls, later a common relief type.",
+          "use": "A pair of fasces for collegial rule."
+        },
+        {
+          "name": "Dioscuri (Castor and Pollux)",
+          "dates": "Cult vowed after the legendary Battle of Lake Regillus; Temple of Castor in the Forum dedicated 484 BC",
+          "source": "The temple site in the Forum; later Republican denarii showing the charging twins.",
+          "use": "Horsemen or a star-crowned pair, the early Republic's divine cavalry."
+        },
+        {
+          "name": "Wolf, horse and other pre-Marian standards",
+          "dates": "Before 104 BC the eagle was only first among five animal badges (Pliny, NH 10.16)",
+          "source": "Pliny the Elder, Natural History 10.16.",
+          "use": "A wolf standard is more of this era than a lone aquila."
+        }
+      ],
+      "banner_title_style": "Travertine band with incised Cinzel and a narrow praetexta-purple rule. SPQR may appear in small letters, not as a gold blazon.",
+      "era_card_ornament": "A pair of fasces and a plain oak wreath (civic, not yet the jewelled imperial laurel). Frame in bronze, not heavy gold leaf.",
+      "map_treatment": {
+        "parchment_tint": "#E2D3B5",
+        "border_glow": "#5C4A2E",
+        "notes": "Plain Peutinger parchment, a modest bronze edge. Italy fills in by the 270s; no glow over Sicily or Spain yet."
+      },
+      "backdrop_reference": {
+        "work": "Esquiline historical fresco (tomb painting of fighting and treaty-making)",
+        "date": "Late fourth or early third century BC",
+        "location": "Musei Capitolini / Centrale Montemartini, Rome",
+        "use": "Rare early Roman narrative painting: earth colours, togate and armed figures, a civic rather than a palatial world. The Capitoline Brutus (Palazzo dei Conservatori; date debated, often placed in the fourth-third centuries) supplies the bronze portrait face of the era."
+      },
+      "anachronisms_to_avoid": [
+        "No lorica segmentata, no rectangular imperial scutum, no gladius Hispaniensis as universal kit before the Second Punic War (this era ends as that war begins).",
+        "No Carrara marble (Luna quarries are a late-Republican opening), no Augustan acanthus, no aquila as the sole standard (Marius, 104 BC, is still in the future).",
+        "No Chi-Rho, no Roman salute, no horned helmets, no stirrups."
+      ]
+    },
+    {
+      "id": "mediterranean-expansion",
+      "name": "Mediterranean Expansion",
+      "startYear": -264,
+      "endYear": -133,
+      "mood": "The Republic goes to sea and comes home in triumph: rams, Greek marble, and the first deep wash of Tyrian purple.",
+      "palette": {
+        "primary": {
+          "hex": "#66023C",
+          "note": "Tyrian purple from murex (Bolinus brandaris, Hexaplex trunculus). Pliny (NH 9.62) prized the shade of clotted blood — blackish until held to the light, a deep reddish violet, not modern blue-purple. Here it is the toga picta of the triumphator."
+        },
+        "secondary": {
+          "hex": "#F3EBDD",
+          "note": "Pentelic marble, the honey-white Attic stone with a faint golden iron stain, imported as Rome's eastern wars bring Greek material culture west."
+        },
+        "accent": {
+          "hex": "#C4A35A",
+          "note": "Gilt bronze, the colour of a warship's ram and of rostral columns (after Mylae, 260 BC, and the Egadi victory of 241)."
+        },
+        "background": {
+          "hex": "#E8DCC8",
+          "note": "Warm stucco and mid-Republican wall ground, still a city of plaster and tufa dressed with new Greek stone."
+        },
+        "text": {
+          "hex": "#2B2118",
+          "note": "Dark bronze-brown inscription colour on marble or stucco."
+        }
+      },
+      "typography": {
+        "display": "Cinzel, now confidently inscriptional, with a gold fill on victory titles.",
+        "body": "Cardo.",
+        "notes": "Cardo."
+      },
+      "motifs": [
+        {
+          "name": "Rostrum (ship ram) and rostral victory imagery",
+          "dates": "Naval prizes already after Antium (338 BC); the great age is the First Punic War, 264-241 BC",
+          "source": "Bronze rams from the Egadi Islands, Museo archeologico regionale Lilibeo, Marsala; later rostral coins and the tradition of the columna rostrata of Gaius Duilius (260 BC).",
+          "use": "The emblem of this era. A bronze ram on the era card and on naval battle pins."
+        },
+        {
+          "name": "SPQR",
+          "dates": "Standard Republican formula by now",
+          "source": "Official language of the Senate and People.",
+          "use": "May sit in a laurel wreath on banners."
+        },
+        {
+          "name": "Corona triumphalis (laurel)",
+          "dates": "The Republican triumph is already ancient by 264 BC",
+          "source": "Literary accounts of the triumph; later reliefs of the laurel crown.",
+          "use": "A simple laurel, not a jewelled late-antique diadem."
+        },
+        {
+          "name": "Winged Victory (Nike types)",
+          "dates": "Intensifies after contact with the Hellenistic east, especially from the second century BC",
+          "source": "Greek and Roman victory statuary and coin types.",
+          "use": "A Nike on a prow is of this moment; a Christian angel is not."
+        }
+      ],
+      "banner_title_style": "Gold Cinzel on a Tyrian band, or gold on Pentelic marble, with a bronze ram or a plain laurel at the sides.",
+      "era_card_ornament": "A rostrum beneath a laurel wreath; a thin gold frame on honeyed marble.",
+      "map_treatment": {
+        "parchment_tint": "#E8D5A8",
+        "border_glow": "#C4A35A",
+        "notes": "A brighter Mediterranean wash. Sicily is Roman from 241 BC, Sardinia and Corsica from 238; the Spanish coast should not turn Roman before 206 BC (and only a northeastern foothold from 218). A gilt-bronze glow on coasts Rome actually holds."
+      },
+      "backdrop_reference": {
+        "work": "Altar of Domitius Ahenobarbus (census and lustrum relief), with the Egadi bronze rams for the naval world",
+        "date": "Late second century BC for the altar (at the end of this era); rams of 241 BC",
+        "location": "Louvre, Paris (altar); Museo archeologico regionale Lilibeo, Marsala (rams)",
+        "use": "The relief is the best surviving picture of mid-Republican soldiers in mail, with oval scuta, at a civic sacrifice. The rams give the bronze and the sea."
+      },
+      "anachronisms_to_avoid": [
+        "No lorica segmentata, no squared imperial scutum as the default, no ridge helmets.",
+        "No aquila as the only standard until the very end of the era (Pliny dates Marius's change to 104 BC, which falls in the next era).",
+        "No Chi-Rho, no stirrups, no marble imperial-forum architecture.",
+        "Do not paint coastal Spain Roman in 216 BC; Rome then holds only a foothold around Emporion and Tarraco."
+      ]
+    },
+    {
+      "id": "late-republic",
+      "name": "Late Republic",
+      "startYear": -133,
+      "endYear": -27,
+      "mood": "Luxury and civil blood: cinnabar villas, Egyptian blue, gold, and generals whose eagles answer to them, not to the Senate.",
+      "palette": {
+        "primary": {
+          "hex": "#66023C",
+          "note": "Tyrian purple of senatorial broad stripes and of men who triumph more than once; still a Republican dye, already a political charge."
+        },
+        "secondary": {
+          "hex": "#1034A6",
+          "note": "Egyptian blue (calcium copper silicate, CaCuSi4O10), the manufactured pigment of Second-Style wall painting. Actual cakes range from powdery greenish blue to deep royal blue; this hex is the usual modern reference, a little more saturated than a weathered fresco."
+        },
+        "accent": {
+          "hex": "#E34234",
+          "note": "Cinnabar (mercuric sulfide, vermilion), the costly scarlet of late-Republican and Pompeian walls. Surviving Pompeian red often looks duller, because some walls used red ochre or the cinnabar has darkened."
+        },
+        "background": {
+          "hex": "#16100E",
+          "note": "The black-ground rooms of Second-Style painting, against which purple, blue and cinnabar burn."
+        },
+        "text": {
+          "hex": "#F7F1E5",
+          "note": "White marble and lead-white highlights, as if letters were cut on a polished slab."
+        }
+      },
+      "typography": {
+        "display": "Cinzel, gold or cinnabar-filled capitals, sharper and more public than before.",
+        "body": "Cardo.",
+        "notes": "Cardo."
+      },
+      "motifs": [
+        {
+          "name": "Aquila of the legions",
+          "dates": "Pliny, NH 10.16: Gaius Marius, second consulship, 104 BC, made the eagle the legion's chief standard",
+          "source": "A silver or gilt-bronze eagle with raised wings, small enough to be lifted from its staff. Other animal badges survive as legion emblems, but the aquila is now the standard to lose or die for.",
+          "use": "The military emblem of the era. Crossed with SPQR on army screens."
+        },
+        {
+          "name": "Corona civica (oak) and corona triumphalis (laurel)",
+          "dates": "Republican military decorations, already old, now worn in civil war politics",
+          "source": "Literary and later Augustan reuse (the oak crown over Augustus's door).",
+          "use": "Oak for saving a citizen, laurel for a triumph."
+        },
+        {
+          "name": "SPQR and the tropaeum",
+          "dates": "Throughout",
+          "source": "Trophies of arms on coins and reliefs; the language of the Senate and People even as armies become private.",
+          "use": "A tropaeum on battle cards."
+        },
+        {
+          "name": "Pileus (liberty cap) and daggers",
+          "dates": "Most famously the EID MAR denarius of Brutus, 42 BC",
+          "source": "Coins of the Liberators, after the Ides of March, 44 BC.",
+          "use": "Only on the Ides / Philippi beat, not as a general era badge."
+        }
+      ],
+      "banner_title_style": "Gold Cinzel on Tyrian, or Cinzel cut into a black-ground panel with cinnabar rules, in the manner of a late-Republican wall.",
+      "era_card_ornament": "An aquila in a laurel wreath, gold frame on dark ground, a thin Egyptian-blue inner fillet.",
+      "map_treatment": {
+        "parchment_tint": "#D9C7A3",
+        "border_glow": "#E34234",
+        "notes": "A slightly bloodied parchment; cinnabar edge-glow on civil-war routes (Pharsalus, Philippi, Actium should read as civil, not as foreign conquest). Keep the map grand, not lurid."
+      },
+      "backdrop_reference": {
+        "work": "Aulus Metellus (the Arringatore), a togate orator of the last generations of the free Republic; colour world from Second-Style wall painting at the Villa of the Mysteries",
+        "date": "Late second or early first century BC for the statue; Villa of the Mysteries frescoes c. 60-50 BC",
+        "location": "Museo Archeologico Nazionale, Florence (statue); Villa of the Mysteries, Pompeii, in situ (frescoes)",
+        "use": "The bronze togate figure is the civic face of the era; the villa supplies cinnabar, Egyptian blue, gold and black for backdrops. Veristic portraits (the Green Caesar in the Antikensammlung, Berlin, or the Pompey type in the Ny Carlsberg Glyptotek, Copenhagen) are supporting faces."
+      },
+      "anachronisms_to_avoid": [
+        "No lorica segmentata (Augustan at the earliest; no finds in Caesar's Gallic horizons).",
+        "No Chi-Rho, no radiate solar crown as a regular Republican badge, no double-headed eagle.",
+        "No stirrups, no Roman salute, no horned helmets.",
+        "Do not dress every legionary in a scarlet Hollywood tunic or in imperial rectangular scuta as if they were already standard issue."
+      ]
+    },
+    {
+      "id": "principate",
+      "name": "Principate",
+      "startYear": -27,
+      "endYear": 235,
+      "mood": "The high imperial wow: Carrara marble, gold leaf, Tyrian and laurel, a city of forums and a Mediterranean that looks like a Roman lake.",
+      "palette": {
+        "primary": {
+          "hex": "#66023C",
+          "note": "Imperial Tyrian purple — the same murex reddish-violet, now the colour of the princeps, still closer to clotted blood than to a modern violet."
+        },
+        "secondary": {
+          "hex": "#D4AF37",
+          "note": "Gold leaf on wood, stucco and bronze; the gilded bronze of honorific letters and of Victory's wings."
+        },
+        "accent": {
+          "hex": "#9B1B30",
+          "note": "Kermes crimson (coccus, from Kermes vermilio), the deep insect scarlet used beside purple in imperial textiles and in the paludamentum."
+        },
+        "background": {
+          "hex": "#F7F4EF",
+          "note": "Luna (Carrara) marble, opened in the late Republic and used lavishly from Augustus on — a cooler, brighter white than honeyed Pentelic. Augustus's city of marble, and the stone of Trajan's Forum."
+        },
+        "text": {
+          "hex": "#2A0A16",
+          "note": "Letters the colour of porphyry or of incised and painted capitals on white marble."
+        }
+      },
+      "typography": {
+        "display": "Cinzel and, for era titles only, Cinzel Decorative — this is the period whose carved capitals the font is based on (Trajan's Column, AD 113). Gold-filled monumental letters.",
+        "body": "Cardo.",
+        "notes": "Cardo."
+      },
+      "motifs": [
+        {
+          "name": "Corona civica, laurel trees and the clipeus virtutis",
+          "dates": "Voted to Augustus, 27 BC and after",
+          "source": "Res Gestae and the decoration of the house on the Palatine; oak crown and laurels.",
+          "use": "Augustan title and era-card ornaments."
+        },
+        {
+          "name": "Acanthus scroll of the Ara Pacis",
+          "dates": "Altar commissioned 13 BC, dedicated 9 BC",
+          "source": "Ara Pacis Augustae, Rome.",
+          "use": "The floral border of principate panels — living, not stiff heraldry."
+        },
+        {
+          "name": "Single-headed aquila and SPQR",
+          "dates": "Throughout the Principate",
+          "source": "Legionary reliefs, including Trajan's Column (dedicated AD 113).",
+          "use": "Title-card eagle: one head only, wings up, gilt or silvered bronze."
+        },
+        {
+          "name": "Corona triumphalis",
+          "dates": "Still the laurel of a triumph; later emperors also use the radiate crown on coinage (from Nero, then commonly in the third century)",
+          "source": "Imperial coinage and relief.",
+          "use": "Laurel for the high empire; keep the radiate crown for late principate or crisis coin-style accents, not for Augustus."
+        }
+      ],
+      "banner_title_style": "Large gold Cinzel Decorative or Cinzel capitals on Tyrian purple, flanked by laurel, set on a Carrara panel with a heavy gold frame.",
+      "era_card_ornament": "A laurel wreath enclosing a single-headed aquila, or a length of Ara Pacis acanthus, on white marble with gold and Tyrian.",
+      "map_treatment": {
+        "parchment_tint": "#E8D5A8",
+        "border_glow": "#D4AF37",
+        "notes": "The classic atlas look: Peutinger parchment, a soft Tyrian-and-gold glow on the imperial border at its greatest extent under Trajan in AD 117. The glow should follow conquest dates, not modern coastlines of the empire at every earlier year."
+      },
+      "backdrop_reference": {
+        "work": "Trajan's Column and the Forum of Trajan, with the Ara Pacis and the Augustus of Prima Porta for the Augustan opening of the era",
+        "date": "Column dedicated AD 113; Ara Pacis 13-9 BC; Prima Porta statue early first century AD (after a likely earlier type)",
+        "location": "The column and forum in Rome; Ara Pacis, Rome; Augustus of Prima Porta, Vatican Museums",
+        "use": "This is the AD 117 height-of-empire panorama: the Column, Trajan's Forum and basilica, the Colosseum (already thirty years old). Do not add Hadrian's domed Pantheon (rebuilt c. 118-125), the Arch of Constantine (315), or the Basilica of Maxentius."
+      },
+      "anachronisms_to_avoid": [
+        "No Chi-Rho or labarum (those begin in 312), no double-headed eagle, no Christian cross as a state emblem.",
+        "No stirrups. Segmentata is correct for many (not all) legionaries; do not give it to every auxiliary or to third-century successors after this era ends.",
+        "No horned helmets, no Roman salute.",
+        "Monument dating: no Hadrianic Pantheon dome, no Constantinian or Maxentian buildings in an AD 117 view."
+      ]
+    },
+    {
+      "id": "crisis",
+      "name": "Crisis of the Third Century",
+      "startYear": 235,
+      "endYear": 284,
+      "mood": "Iron, debased silver and a hard military gold: soldier-emperors, a crowded battle sarcophagus, the sun-god on the coin.",
+      "palette": {
+        "primary": {
+          "hex": "#2F3233",
+          "note": "Forged iron and darkened steel, the armour colour of a field army that is making and unmaking emperors."
+        },
+        "secondary": {
+          "hex": "#8A7C6A",
+          "note": "Debased antoninianus metal — silver washed over bronze, the colour of a coinage that has almost failed."
+        },
+        "accent": {
+          "hex": "#E0B04A",
+          "note": "The gold of Sol Invictus, whose Roman temple Aurelian dedicated in 274, and of the radiate crown on third-century coin portraits."
+        },
+        "background": {
+          "hex": "#161210",
+          "note": "Smoke-dark stone and the shadowed ground of a battle sarcophagus."
+        },
+        "text": {
+          "hex": "#E6DCC8",
+          "note": "Worn marble, as if a once-white sarcophagus had taken on city dust."
+        }
+      },
+      "typography": {
+        "display": "Cinzel, tighter and less decorative than in the Principate; gold or iron-brown fill, no flourish.",
+        "body": "Cardo.",
+        "notes": "Cardo."
+      },
+      "motifs": [
+        {
+          "name": "Sol Invictus and the radiate crown",
+          "dates": "Radiate crowns on coinage are older, but Aurelian's cult of Sol (temple 274) is the crisis-era public face of the sun",
+          "source": "Antoniniani and Aurelianic coinage; the Roman temple of Sol.",
+          "use": "A radiate head or a small sunburst, used as a military-divine badge, not as a Christian monogram."
+        },
+        {
+          "name": "Battle-sarcophagus densely packed figures",
+          "dates": "Mid-third century",
+          "source": "Great Ludovisi Battle Sarcophagus, c. 250-260.",
+          "use": "The ornamental language of the era: crowded cavalry, captured enemies, a general in the press — not the calm processions of the Ara Pacis."
+        },
+        {
+          "name": "Legionary and vexillum standards",
+          "dates": "Throughout",
+          "source": "Third-century reliefs and coins.",
+          "use": "Standards still led by an aquila; the draco (windsock dragon) is coming in, especially with cavalry, and may appear late in the era."
+        }
+      ],
+      "banner_title_style": "Cinzel in worn gold or pale marble on an iron-dark band, a thin Sol-gold rule, no heavy laurel-and-purple pomp.",
+      "era_card_ornament": "A radiate crown or a hard laurel over crossed standards, framed in darkened bronze rather than bright gold leaf.",
+      "map_treatment": {
+        "parchment_tint": "#C4B08A",
+        "border_glow": "#8A7C6A",
+        "notes": "A cracked, slightly darkened parchment. The border glow should look unstable: the Gallic Empire and Palmyra can be read in a colder or a more eastern tint, then rejoin Aurelian's restored outline. Avoid making the map look already split into a permanent East and West."
+      },
+      "backdrop_reference": {
+        "work": "Great Ludovisi Battle Sarcophagus (Grande Ludovisi)",
+        "date": "c. AD 250-260",
+        "location": "Palazzo Altemps, Museo Nazionale Romano, Rome",
+        "use": "The visual shock of the crisis: packed combat, drilled eyes, a general in the melee. The bronze Trebonianus Gallus (Metropolitan Museum of Art, New York) is a supporting soldier-emperor body."
+      },
+      "anachronisms_to_avoid": [
+        "No Chi-Rho or labarum (still before 312).",
+        "No lorica segmentata as the default — it is fading or gone during this half-century; mail, scale and heavier cavalry kit are safer.",
+        "No stirrups, no Palaiologan eagle, no horned Gothic helmets, no Roman salute.",
+        "Do not treat the Gallic Empire or Palmyra as foreign costume dramas; both are Roman breakaway courts."
+      ]
+    },
+    {
+      "id": "tetrarchy-constantine",
+      "name": "Tetrarchy and Constantine",
+      "startYear": 284,
+      "endYear": 395,
+      "mood": "Porphyry and gold: four tight-embracing rulers, then a Christian sign in the sky and a new capital on the Bosporus.",
+      "palette": {
+        "primary": {
+          "hex": "#4A1530",
+          "note": "Imperial porphyry from Mons Porphyrites (Gebel Dokhan) in Egypt's Eastern Desert — a deep purple-red stone with white feldspar, reserved for emperors, sarcophagi, and the Portrait of the Four Tetrarchs."
+        },
+        "secondary": {
+          "hex": "#D4AF37",
+          "note": "Gold leaf, now the partner of porphyry on palaces, on the new Christian labarum, and on honorific letters."
+        },
+        "accent": {
+          "hex": "#9B1B30",
+          "note": "The red of the late-antique chlamys and of jewelled ceremonial dress, beside porphyry rather than replacing it."
+        },
+        "background": {
+          "hex": "#F0EBE3",
+          "note": "The pale marble of reused reliefs on the Arch of Constantine (dedicated 315) and of Constantinian building in Rome and the new city."
+        },
+        "text": {
+          "hex": "#F0D78C",
+          "note": "Gold lettering on porphyry or on white marble."
+        }
+      },
+      "typography": {
+        "display": "Cinzel for Latin display, gold on porphyry. After 312, short sacred Latin lines may use Uncial Antiqua as an accent only. Greek captions for Constantinople may use GFS Didot, but Latin remains the court's public language through this era.",
+        "body": "Cardo; GFS Neohellenic if a Greek body line is needed.",
+        "notes": "Cardo."
+      },
+      "motifs": [
+        {
+          "name": "The four Tetrarchs, in matching dress, embracing",
+          "dates": "c. AD 300-305",
+          "source": "Porphyry Portrait of the Four Tetrarchs, taken from Constantinople in 1204, now at the south-west corner of San Marco, Venice.",
+          "use": "The emblem of Diocletian's system (from 293, four men). Use on cards for 284-305. Jovius and Herculius were the divine styles of the two Augusti."
+        },
+        {
+          "name": "Chi-Rho and the labarum",
+          "dates": "From the Battle of the Milvian Bridge, 28 October 312",
+          "source": "Lactantius, De mortibus persecutorum 44, describes a heavenly sign painted on shields; Eusebius, Life of Constantine 1.28-31, later describes the labarum with the Chi-Rho. The monogram appears on coins from about 317. Earlier Christians had used the Chi-Rho as a quiet abbreviation, including in third-century catacombs — not as a state standard.",
+          "use": "Only on imagery from 312 on. Never on Diocletian, the early Tetrarchy, or any earlier era."
+        },
+        {
+          "name": "Sol still rides with Constantine",
+          "dates": "Into the 320s",
+          "source": "Coinage pairing Constantine with Sol Invictus for years after 312.",
+          "use": "Do not wipe solar imagery away on the day after the Milvian Bridge."
+        },
+        {
+          "name": "Tyche of Constantinople / New Rome",
+          "dates": "City dedicated 11 May 330",
+          "source": "Constantinopolitan coin and official types.",
+          "use": "A turreted city-goddess for the new capital, not an old Rome-only skyline."
+        }
+      ],
+      "banner_title_style": "Gold Cinzel incised as if into porphyry, or gold on a white marble fascia with a porphyry fillet. After 312 a small gold Chi-Rho may sit in the corner, never as a pre-312 badge.",
+      "era_card_ornament": "Porphyry frame, gold corner bosses. For 284-312: the paired tetrarchs or a simple laurel. From 312: a labarum or Chi-Rho in gold. No double-headed eagle.",
+      "map_treatment": {
+        "parchment_tint": "#E4D3B0",
+        "border_glow": "#4A1530",
+        "notes": "A porphyry-coloured border glow. From 330 the visual centre of gravity should be able to drift toward the Bosporus. In 395 the map may show two courts, but it is still one empire — do not label a permanent East-West split."
+      },
+      "backdrop_reference": {
+        "work": "Portrait of the Four Tetrarchs (porphyry), with the Arch of Constantine and the Colossus of Constantine for the second half of the era",
+        "date": "Tetrarchs c. AD 300; Arch dedicated 315; Colossus early fourth century",
+        "location": "San Marco, Venice (tetrarchs, from Constantinople); the Arch in the Roman Forum; fragments of the Colossus in the Musei Capitolini, Rome",
+        "use": "Porphyry, similar dress, a locked embrace: the Tetrarchy's visual idea. After 312, the Arch's inscription and reused earlier reliefs, and Constantine's huge marble head, take over the wow."
+      },
+      "anachronisms_to_avoid": [
+        "No Chi-Rho, labarum or Christian cross on Diocletianic or early-tetrarchic scenes (284-312).",
+        "No lorica segmentata (gone by this period); use ridge helmets, mail, scale, oval shields, the spatha.",
+        "No stirrups, no double-headed eagle, no Roman salute.",
+        "Do not call the 395 division a permanent partition of two empires; it is two courts in one empire."
+      ]
+    },
+    {
+      "id": "western-fall",
+      "name": "Fall of the West",
+      "startYear": 395,
+      "endYear": 476,
+      "mood": "A starry Ravenna vault: gold tesserae over night-blue glass, pearl diadems, a western court that is running out of time.",
+      "palette": {
+        "primary": {
+          "hex": "#C9A84C",
+          "note": "Gold-glass tesserae — gold leaf fused between glass, the mosaic gold of late-antique Ravenna and Rome."
+        },
+        "secondary": {
+          "hex": "#0C2A3A",
+          "note": "The night-blue glass of the vault of the Mausoleum of Galla Placidia, a deep cupric / cobalt blue closer to Egyptian blue in family than to a bright modern cyan."
+        },
+        "accent": {
+          "hex": "#66023C",
+          "note": "Tyrian purple, still worn at both courts, now seen in small luminous patches against the dark vault."
+        },
+        "background": {
+          "hex": "#0B1520",
+          "note": "The darkened ground of a mosaic vault at night, against which gold and blue carry the picture."
+        },
+        "text": {
+          "hex": "#F0D78C",
+          "note": "Gold tessera lettering, as if the title were set in mosaic rather than cut in stone."
+        }
+      },
+      "typography": {
+        "display": "Cinzel for Latin titles, gold on the dark vault. Uncial Antiqua is appropriate here for short Latin sacred lines (uncial is a late-antique book hand). Do not switch the house face to Greek yet: the western court still writes in Latin.",
+        "body": "Cardo.",
+        "notes": "Cardo."
+      },
+      "motifs": [
+        {
+          "name": "Chi-Rho, cross and labarum, now standard official signs",
+          "dates": "Late fourth and fifth centuries",
+          "source": "Theodosian official art; sarcophagi; the mosaics of Ravenna (Galla Placidia, Orthodox / Neonian Baptistery).",
+          "use": "Christian emblems are now expected on court and army imagery."
+        },
+        {
+          "name": "Pearl diadem and Theodosian ceremonial",
+          "dates": "From the late fourth century",
+          "source": "Missorium of Theodosius I, AD 388, Real Academia de la Historia, Madrid; base of the Obelisk of Theodosius, Hippodrome, Istanbul, c. 390; ivory diptychs such as the Stilicho diptych, c. 395, Cathedral Treasury, Monza.",
+          "use": "A jewelled diadem, a heavy chlamys, a still frontality — not the tousled dynamism of a second-century battle relief."
+        },
+        {
+          "name": "Starry cross-vault",
+          "dates": "c. 425",
+          "source": "Mausoleum of Galla Placidia, Ravenna.",
+          "use": "The era's ceiling: gold stars on night-blue glass."
+        },
+        {
+          "name": "Roma and Constantinopolis still paired",
+          "dates": "Throughout",
+          "source": "Ivory and silver official art.",
+          "use": "Two cities, one imperial idea; the West is failing, the name of Rome is not."
+        }
+      ],
+      "banner_title_style": "Gold mosaic Cinzel, or Uncial Antiqua for a short Latin line, on a night-blue band scattered with gold stars.",
+      "era_card_ornament": "A gold Chi-Rho or a jewelled cross in a simple mosaic frame of gold and night-blue; pearl-like dots for a diadem edge. No Germanic horns, no double-headed eagle.",
+      "map_treatment": {
+        "parchment_tint": "#C9B896",
+        "border_glow": "#C9A84C",
+        "notes": "The western border glow should thin and break after 406-410, more so after 455; the eastern court keeps a steadier gold. Do not stain the whole Mediterranean as if the empire had already ended in 410. In 476 the western line goes out; the east remains."
+      },
+      "backdrop_reference": {
+        "work": "Mosaics of the Mausoleum of Galla Placidia, especially the starry vault and the good shepherd lunette",
+        "date": "c. AD 425 (some scholars date parts of the decoration slightly later)",
+        "location": "Ravenna",
+        "use": "The western court's last wow: intimate, jewelled, vaulted in night-blue and gold. The Missorium of Theodosius (Madrid) and the Stilicho ivory (Monza) support ceremonial dress and court frontality."
+      },
+      "anachronisms_to_avoid": [
+        "No horned helmets, fur-clad barbarian cartoons, or wild-man foederati: Gothic and Vandal officers in imperial service usually wear late Roman kit.",
+        "No double-headed eagle, no Palaiologan emblems, no stirrups as standard (still early for Avar influence in the West).",
+        "No lorica segmentata, no Republican gladii as the ordinary sword.",
+        "Do not treat 410 as the end of the empire, or 395 as a final legal split."
+      ]
+    },
+    {
+      "id": "justinian",
+      "name": "Age of Justinian",
+      "startYear": 476,
+      "endYear": 610,
+      "mood": "The East in full gold: a purple chlamys, pearl-and-gem stemma, and a dome that seems to hang from heaven — Rome continuing in Greek, still legally Latin at court.",
+      "palette": {
+        "primary": {
+          "hex": "#66023C",
+          "note": "The Tyrian-purple chlamys of Justinian in the San Vitale mosaic: murex purple, almost black-crimson in the shadows, luminous at the edges."
+        },
+        "secondary": {
+          "hex": "#E6C35C",
+          "note": "Byzantine gold-glass tesserae at their densest — the gold ground of San Vitale and of Justinian's Hagia Sophia, leaf sealed in glass, brighter and more tessellated than western mural gold."
+        },
+        "accent": {
+          "hex": "#1F5C4A",
+          "note": "Thessalian verd antique (green marble) of the Great Church's columns, and the emerald stones of Theodora's collar."
+        },
+        "background": {
+          "hex": "#1A140C",
+          "note": "The dark setting bed under a gold mosaic, used so the gold can flash."
+        },
+        "text": {
+          "hex": "#F6F1E3",
+          "note": "Pearl and silver tesserae, the colour of the stemma's pearls and of white marble letters on gold."
+        }
+      },
+      "typography": {
+        "display": "Bilingual display: Cinzel for remaining Latin titles (Justinian's laws are still issued in Latin); GFS Didot for Greek display, including any line of ΡΩΜΑΙΩΝ. Uncial Antiqua only for short Latin sacred captions.",
+        "body": "Cardo for Latin narration; GFS Neohellenic for Greek lines.",
+        "notes": "Cardo (polytonic Greek and Latin)."
+      },
+      "motifs": [
+        {
+          "name": "Justinian and his court at San Vitale",
+          "dates": "Church consecrated 547",
+          "source": "Mosaic of Emperor Justinian with archbishop Maximian and guards, San Vitale, Ravenna. The soldiers' shield bears a Chi-Rho.",
+          "use": "The era's master image: purple chlamys with a gold tablion, jewelled stemma, haloed emperor, frontal court. Theodora's panel is the matching empress image."
+        },
+        {
+          "name": "Hagia Sophia impost capitals, monograms, peacocks and vines",
+          "dates": "The church of 532-537",
+          "source": "Hagia Sophia, Constantinople (Ayasofya, Istanbul). The building and its non-figural Justinianic ornament are of this moment; most of the famous figurative mosaics (Zoe, Deesis, the vestibule Virgin) are later and must not be used as Justinianic.",
+          "use": "Monogrammed capitals, peacocks, vines, a gold dome. The architecture is the wow; the later mosaics belong to middle- and late-byzantine eras."
+        },
+        {
+          "name": "Chi-Rho, cross and labarum; Victory becoming an angel",
+          "dates": "Sixth century",
+          "source": "San Vitale shields; ivory (the Barberini ivory, Louvre, often associated with a sixth-century emperor).",
+          "use": "Christian imperial icons, still with a late-Roman military frame."
+        },
+        {
+          "name": "Cross-on-steps coin type",
+          "dates": "Appears at the very end of this era (cross potent on steps is established on solidi in the late sixth century, from Tiberius II, 578-582)",
+          "source": "Late-sixth-century gold coinage.",
+          "use": "A small, late motif only; it becomes a house emblem in the next era."
+        }
+      ],
+      "banner_title_style": "Gold GFS Didot or gold Cinzel on a tessera ground, with a Greek subtitle such as ΡΩΜΑΙΩΝ. A Chi-Rho or a plain cross in the corner, never a double-headed eagle.",
+      "era_card_ornament": "A mosaic frame in gold and verd-antique green; a pearl-stemma line; the San Vitale Chi-Rho shield as a compact badge.",
+      "map_treatment": {
+        "parchment_tint": "#E6D4A6",
+        "border_glow": "#E6C35C",
+        "notes": "Gold-tessera glow on recovered Africa and Italy in the 530s-550s, then a quieter line as the reconquest strains. The glow is mosaic gold, not the Tyrian-gold of the Principate. Spain's brief Byzantine foothold should stay modest."
+      },
+      "backdrop_reference": {
+        "work": "Court mosaics of Justinian and Theodora, San Vitale, Ravenna; the architecture (not the later figure-mosaics) of Hagia Sophia",
+        "date": "San Vitale consecrated 547; Hagia Sophia built 532-537",
+        "location": "San Vitale, Ravenna; Hagia Sophia, Istanbul",
+        "use": "This is the eastern wow: purple, gold ground, pearls, a hanging dome. Do not fill Justinian's church with the mid-Byzantine figurative mosaics of the ninth-eleventh centuries, or with Palaiologan work."
+      },
+      "anachronisms_to_avoid": [
+        "No double-headed eagle and no tetragrammatic cross with four betas — both are Palaiologan, centuries later.",
+        "No stirrups as standard on Belisarius's cavalry in the 530s; Avar-style stirrups belong at the end of this era and in the next.",
+        "No Varangian axes (the Guard is 988), no lorica segmentata, no Republican kit.",
+        "Do not attribute the Deesis, the Zoe panel, or the vestibule mosaic of Constantine and Justinian offering models to the Virgin, to Justinian's own decoration.",
+        "476 belongs in this file's date range as the surviving East, but it is not a Justinian event: he takes power in 527."
+      ]
+    },
+    {
+      "id": "middle-byzantine",
+      "name": "Middle Byzantine Empire",
+      "startYear": 610,
+      "endYear": 1204,
+      "mood": "The Macedonian glow: enamel, imperial purple silk, and a gold-ground Virgin in the Great Church — the Rome the Kievan envoys thought might be heaven.",
+      "palette": {
+        "primary": {
+          "hex": "#4E0D2A",
+          "note": "Byzantine imperial purple silk, still in the Tyrian family (murex remains a court monopoly in the legal sources), a slightly tighter, darker court purple than the San Vitale chlamys."
+        },
+        "secondary": {
+          "hex": "#C9A227",
+          "note": "Cloisonné gold, the cell-work gold of middle-Byzantine enamel (for example the Limburg staurotheke and related court enamels)."
+        },
+        "accent": {
+          "hex": "#1A3A6B",
+          "note": "Glass-enamel and painting blue, often standing in for lapis; a deep, enamel-hard blue used in Macedonian and Comnenian luxury arts."
+        },
+        "background": {
+          "hex": "#D4B45A",
+          "note": "The gold ground of middle-Byzantine mosaic, slightly softer than Justinian's raw tessera blaze, as in the apse of Hagia Sophia after 867."
+        },
+        "text": {
+          "hex": "#F8F2E0",
+          "note": "Ivory and parchment highlights, the colour of Macedonian renaissance book-painting (the Paris Psalter)."
+        }
+      },
+      "typography": {
+        "display": "GFS Didot for Greek titles (including ΒΑΣΙΛΕΙΑ and ΡΩΜΑΙΩΝ). Cinzel only if a Latin crusader or papal line must appear, and never as the house face of this court. No Uncial Antiqua for Greek.",
+        "body": "GFS Neohellenic for Greek body; Cardo for bilingual or Latin scholarly captions.",
+        "notes": "Cardo, with polytonic Greek for sources."
+      },
+      "motifs": [
+        {
+          "name": "Cross-on-steps",
+          "dates": "A solidus type from the late sixth century, standard through the middle period",
+          "source": "Byzantine gold coinage.",
+          "use": "The ordinary imperial badge of the era, safer than any eagle."
+        },
+        {
+          "name": "Christ Pantokrator and the Virgin (orans or Hodegetria types)",
+          "dates": "After the restoration of icons, 843; the Hagia Sophia apse Virgin is dedicated in 867",
+          "source": "Apse mosaic of the Virgin and Child, Hagia Sophia, Constantinople, 867, still in situ; Hosios Loukas (early eleventh century); Daphni (c. 1100).",
+          "use": "The sacred face of the empire after iconoclasm. During iconoclasm (c. 726-787 and 815-843) official church decoration should be crosses, geometry and trees, not figural icons."
+        },
+        {
+          "name": "Military saints (Theodore, George, Demetrios)",
+          "dates": "Especially tenth-twelfth centuries",
+          "source": "Ivory, icons and church programmes of the Macedonian and Comnenian periods.",
+          "use": "A standing armoured saint is a better army emblem than a double-headed eagle."
+        },
+        {
+          "name": "Single-headed eagle as occasional decoration",
+          "dates": "Appears in court contexts in the later twelfth century, including under the last Komnenoi, and at Nicaea",
+          "source": "Textile and ceremonial decoration, not a state flag.",
+          "use": "If an eagle appears at all before 1204, it has one head and is not the empire's banner."
+        }
+      ],
+      "banner_title_style": "GFS Didot Greek in gold on a purple-silk or gold-mosaic band, a cross-on-steps at one end. No four betas, no double-headed eagle.",
+      "era_card_ornament": "A gold-ground mosaic frame, a simple jewelled cross or cross-on-steps, enamel-blue fillets. After 988 a small axe may mark a Varangian beat, not the era as a whole.",
+      "map_treatment": {
+        "parchment_tint": "#E2CFA0",
+        "border_glow": "#C9A227",
+        "notes": "Gold-ground border glow, tighter after the seventh-century losses, fuller again under the Macedonians, then shrinking after Manzikert (1071) and breaking in 1204. Greek labels are now at home on the map. Do not fly a Palaiologan flag over tenth-century Anatolia."
+      },
+      "backdrop_reference": {
+        "work": "Apse mosaic of the Virgin and Child, Hagia Sophia, dedicated 867 — the Great Church as the Kievan envoys of 987 would have entered it; with the Paris Psalter as the book-painting of the Macedonian renaissance",
+        "date": "867 (apse); Paris Psalter c. 950",
+        "location": "Hagia Sophia (Ayasofya), Istanbul; Bibliotheque nationale de France, Paris, MS grec 139",
+        "use": "Gold ground, a monumental Virgin, the reported feeling of being unsure whether one was in heaven or on earth (Russian Primary Chronicle). The Paris Psalter supplies classical-revival drapery and a softer court palette. Hosios Loukas and the Harbaville Triptych (Louvre, tenth century) are supporting references."
+      },
+      "anachronisms_to_avoid": [
+        "No double-headed eagle as an imperial flag, and no tetragrammatic cross with four betas — not before the Palaiologoi, and not securely imperial before 1301 for the eagle.",
+        "No figural Christian icons as official church decoration during iconoclasm (c. 726-787 and 815-843); use the cross.",
+        "No Varangian Guard before 988.",
+        "No Republican or early-imperial kit (segmentata, gladii, caligae) on Byzantine units; kataphraktoi and skoutatoi as in the uniform_kit. Stirrups are now correct.",
+        "Do not use the Chora Church or the Hagia Sophia Deesis (both Palaiologan or late-thirteenth-century) as a middle-Byzantine backdrop."
+      ]
+    },
+    {
+      "id": "late-byzantine",
+      "name": "Late Byzantine Empire",
+      "startYear": 1204,
+      "endYear": 1453,
+      "mood": "A twilight court of extraordinary art: Chora's deep blues and gold, a two-headed eagle at last, and the last Romans inside the walls.",
+      "palette": {
+        "primary": {
+          "hex": "#8B1A1A",
+          "note": "Palaiologan ceremonial red — the field on which a gold double-headed eagle is shown in surviving late examples (a gold bird on red, as on the so-called flag of Andronikos at Vatopedi and in later Western armorials)."
+        },
+        "secondary": {
+          "hex": "#D4AF37",
+          "note": "Gold leaf and gold tesserae, still the metal of the court, now against a smaller, duskier field."
+        },
+        "accent": {
+          "hex": "#243868",
+          "note": "The deep garment and vault blues of Palaiologan mosaic and fresco at the Chora (Kariye), a cooler, more atmospheric blue than middle-Byzantine enamel."
+        },
+        "background": {
+          "hex": "#1A1614",
+          "note": "Dusk stone and shadowed marble, the colour of a shrunken capital in late afternoon."
+        },
+        "text": {
+          "hex": "#F3E6C8",
+          "note": "Ivory and candle-lit parchment for lettering, softer than the hard gold of Justinian's ground."
+        }
+      },
+      "typography": {
+        "display": "GFS Didot for Greek display, including the closing line ΒΑΣΙΛΕΙΑ ΤΩΝ ΡΩΜΑΙΩΝ. This is the face of the last card. Cinzel only for a Latin or Western visitor's line.",
+        "body": "GFS Neohellenic; Cardo for bilingual notes.",
+        "notes": "Cardo."
+      },
+      "motifs": [
+        {
+          "name": "Palaiologan double-headed eagle",
+          "dates": "Family and senior-court emblem of the Palaiologoi; first secure imperial use on the 1301 chrysobull of Andronikos II Palaiologos (emperor on a cushion patterned with the birds). Decorative two-headed eagles exist earlier, but not as a state flag of the middle empire.",
+          "source": "Andronikos II chrysobull of 1301, Byzantine and Christian Museum, Athens; mid-fourteenth-century ceremonial in pseudo-Kodinos; the ship-flag of John VIII on his voyage to the Council of Florence, also shown on Filarete's doors at St Peter's. Surviving examples are typically gold on red.",
+          "use": "Now, and only now, the eagle on title ornaments, late banners, and the closing card may have two heads. It remains more a Palaiologan and court emblem than a formal coat of arms in the Western sense."
+        },
+        {
+          "name": "Tetragrammatic cross (cross with four betas)",
+          "dates": "Palaiologan; the usual imperial banner (basilikon phlamoulon)",
+          "source": "Late Byzantine insignia and later copies of the imperial flag: a gold cross on red between four betas (often read as βασιλεὺς βασιλέων βασιλεύων βασιλευόντων, king of kings, ruling over those who rule).",
+          "use": "The safer official flag of this era, especially on ships and walls. Prefer it beside, or even above, the eagle for state uses."
+        },
+        {
+          "name": "Palaiologan monogram",
+          "dates": "Thirteenth-fifteenth centuries",
+          "source": "Brick monograms and court manuscripts.",
+          "use": "A compact corner badge."
+        },
+        {
+          "name": "Palaiologan narrative mosaic and fresco: tender, elongated, densely emotional",
+          "dates": "Especially c. 1315-1321 at the Chora; also the Deesis in Hagia Sophia",
+          "source": "Chora Church (Kariye) mosaics and parekklesion frescoes, commissioned by Theodore Metochites; Deesis mosaic in the south gallery of Hagia Sophia, often placed c. 1261 or later in the thirteenth century.",
+          "use": "The last wow: not a smaller copy of San Vitale, but a more intimate, dusk-lit, human grandeur."
+        }
+      ],
+      "banner_title_style": "Gold GFS Didot on Palaiologan red or on a dusk-gold mosaic band; a tetragrammatic cross or a gold double-headed eagle at the side.",
+      "era_card_ornament": "A gold double-headed eagle on red, or the tetragrammatic cross, in a narrow gold-and-blue Palaiologan frame. The closing card of the whole atlas should end on ΒΑΣΙΛΕΙΑ ΤΩΝ ΡΩΜΑΙΩΝ.",
+      "map_treatment": {
+        "parchment_tint": "#C4B090",
+        "border_glow": "#8B1A1A",
+        "notes": "A dusk parchment, the glow shrinking to Nicaea after 1204, returning to the City in 1261, then tightening to the walls by 1453. A Palaiologan red-gold edge is right from the restoration onward. Let the last light sit on Constantinople."
+      },
+      "backdrop_reference": {
+        "work": "Mosaics and frescoes of the Church of the Holy Saviour in Chora (Kariye), commissioned by Theodore Metochites; with the Deesis mosaic in Hagia Sophia as a second, more monumental close",
+        "date": "Chora c. 1315-1321; Hagia Sophia Deesis late thirteenth century (often associated with the 1261 restoration)",
+        "location": "Chora / Kariye, Istanbul; south gallery of Hagia Sophia, Istanbul",
+        "use": "The last grandeur: crowded narrative mosaics, deep blue, gold, an emotional Virgin and Christ. This, not a late copy of Trajanic Rome, is how the empire looks at the end."
+      },
+      "anachronisms_to_avoid": [
+        "Do not keep the middle-Byzantine ban on the double-headed eagle in this era — but do not back-date it into earlier chapters either.",
+        "No full Gothic plate as standard Roman army issue, though some Western mercenary plate is possible very late.",
+        "No Ottoman star-and-crescent as a Byzantine emblem, no Holy Roman Imperial eagle typologies, no Byzantium spelled over a court that called itself the Empire of the Romans.",
+        "No segmentata, no Republican kit, no horned helmets, no Roman salute.",
+        "The closing date is 29 May 1453; do not end the story in 476."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "title": "Cinematic arrival sequences",
+  "projection": "WGS84",
+  "notes": "Two camera-fly arrivals with monuments and materials accurate to the named year. Coordinates are approximate WGS84 positions of the ancient sites (not always the modern paving). Waypoints marked disputed=false may still be inferred rather than named in the source; see each note and uncertainty_note. Quotes are short, attested, and credited. Do not embellish the routes or skylines beyond what the notes allow.",
+  "arrivals": [
+    {
+      "id": "rome-357",
+      "year": 357,
+      "title": "Constantius II enters Rome",
+      "protagonist": "Constantius II",
+      "context": "On 28 April 357, Constantius II entered Rome for the first time, a month-long adventus after his victory over the usurper Magnentius (Consularia Constantinopolitana; Ammianus 16.10). He had been at Milan through mid-March and came south in military array, as if celebrating a triumph; Ammianus, who disliked the visit, calls it a triumph over Roman blood. He addressed the Senate in the Curia and the people from the tribunal, lodged in the Palatine palace, held equestrian games, toured the city’s monuments, and left on 29 May, the thirtieth day, for Illyricum by way of Tridentum.",
+      "route": {
+        "summary": "Ammianus 16.10.4 names only Ocriculum (Otricoli) on the approach. Ocriculum lies on the Via Flaminia, so the inbound road is the Flaminia from the north: across the Milvian Bridge (Pons Mulvius), through the Porta Flaminia in the Aurelian Walls, then south along the urban Via Flaminia (already or soon called the Via Lata) past the Mausoleum of Augustus to the Forum and the Rostra, where Ammianus 16.10.13 places the emperor’s first halt inside the city. Ammianus does not name the bridge, the gate, or the Mausoleum; those waypoints are the necessary path of that road, not an alternative attested route. The Senate met him while he was still ‘nearing the city’ (16.10.5); the exact reception point is not given and is usually placed on the Flaminia between the bridge and the gate. He had come from Milan (itinerary of T. D. Barnes, not named in 16.10); the usual road from Milan is the Via Aemilia to Ariminum, then the Flaminia, as Gibbon already stated, but only Ocriculum is explicit in Ammianus.",
+        "waypoints": [
+          {
+            "lat": 45.4642,
+            "lon": 9.1895,
+            "label": "Mediolanum (Milan)",
+            "note": "Constantius is last firmly attested at Milan on 19 March 357 (laws in the Theodosian Code, itinerary assembled by T. D. Barnes). Ammianus 16.10 does not name the starting city. Origin of the journey, not of the filmed approach down the Flaminia.",
+            "disputed": false
+          },
+          {
+            "lat": 42.4136,
+            "lon": 12.4663,
+            "label": "Ocriculum (Otricoli)",
+            "note": "The only approach town Ammianus names: in the second prefecture of Orfitus, ‘he passed through Ocriculi’ in military array (16.10.4, Rolfe). The Roman municipium stood on the Via Flaminia beside the Tiber, at today’s archaeological park south of the medieval village.",
+            "disputed": false
+          },
+          {
+            "lat": 41.9355,
+            "lon": 12.467,
+            "label": "Pons Mulvius (Milvian Bridge)",
+            "note": "Not named by Ammianus. The Via Flaminia crosses the Tiber here, about three kilometres north of the Aurelian Walls, and this is the only standard crossing for an inbound Flaminia adventus. Infer, do not present as a quoted detail.",
+            "disputed": false
+          },
+          {
+            "lat": 41.9236,
+            "lon": 12.4715,
+            "label": "Via Flaminia outside the walls (senatorial reception, approximate)",
+            "note": "Ammianus 16.10.5: when the emperor was ‘nearing the city’ he was met by the Senate. The precise spot is not given. A reception on the Flaminia between the Milvian Bridge and the Porta Flaminia is the usual inference for this road, not a fact in the text.",
+            "disputed": true
+          },
+          {
+            "lat": 41.9116,
+            "lon": 12.476,
+            "label": "Porta Flaminia (Aurelian Walls)",
+            "note": "Not named by Ammianus. This is the Flaminia gate in the Aurelian Walls (built 271–275 and standing in 357). Show the third-century brick-faced gate, not the Honorian rebuilding of c. 401–403 or the later Porta del Popolo. The Mausoleum of Augustus is inside the walls, after this gate, not before it.",
+            "disputed": false
+          },
+          {
+            "lat": 41.906,
+            "lon": 12.4764,
+            "label": "Via Lata at the Mausoleum of Augustus",
+            "note": "Inferred urban path, not named in 16.10. After the gate, the intramural Flaminia — called the Via Lata from the later fourth century — runs due south. The Mausoleum of Augustus (begun 28 BC) stands immediately west of that street, a landmark on the way to the Forum. Order is gate first, then mausoleum.",
+            "disputed": false
+          },
+          {
+            "lat": 41.8924,
+            "lon": 12.4849,
+            "label": "Rostra, Forum Romanum",
+            "note": "Ammianus 16.10.13: ‘he entered Rome… and when he had come to the Rostra, the most renowned forum of ancient dominion, he stood amazed.’ He then addressed the nobles in the senate-house (Curia, just east of the Rostra) and the people from the tribunal, and was welcomed to the Palatine palace.",
+            "disputed": false
+          }
+        ]
+      },
+      "monuments": [
+        {
+          "name": "Aurelian Walls and Porta Flaminia",
+          "lat": 41.9116,
+          "lon": 12.476,
+          "built": "AD 271–275",
+          "note": "Brick-faced concrete circuit of Aurelian and Probus, already standing in 357. Porta Flaminia is the north gate on this road. Do not use the Honorian or papal forms of the gate.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Mausoleum of Augustus",
+          "lat": 41.906,
+          "lon": 12.4764,
+          "built": "28 BC (first burial 23 BC)",
+          "note": "Circular dynastic tomb west of the Via Lata, inside the Aurelian Walls. A prominent landmark on the inbound street, though Ammianus does not mention it.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Temple of Jupiter Optimus Maximus (Tarpeian Jove)",
+          "lat": 41.8912,
+          "lon": 12.4824,
+          "built": "Dedicated 82 (Domitian’s fourth temple on the archaic site)",
+          "note": "Ammianus 16.10.14: ‘the sanctuaries of Tarpeian Jove so far surpassing as things divine excel those of earth.’ Domitianic hexastyle temple of Pentelic marble, gold-plated doors, roof of gilded bronze tiles. Still intact in 357. Ausonius, in the same century, calls them aurea Capitoli culmina. Stilicho later stripped the gold door-plates (c. 408); Gaiseric removed half the gilt roof-tiles in 455.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Baths of Diocletian",
+          "lat": 41.9032,
+          "lon": 12.4984,
+          "built": "Dedicated AD 306",
+          "note": "Ammianus speaks of the ‘baths built up to the measure of provinces’ (16.10.14) collectively, not of a single complex. This is the largest of those imperial thermae and should appear in a city panorama.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Baths of Caracalla",
+          "lat": 41.879,
+          "lon": 12.4923,
+          "built": "Dedicated AD 216",
+          "note": "The other great ‘provincial-scale’ bath complex implied by Ammianus’s lavacra. Still complete in 357, brick-faced concrete with marble veneer.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Flavian Amphitheatre (Colosseum)",
+          "lat": 41.8902,
+          "lon": 12.4922,
+          "built": "Dedicated AD 80",
+          "note": "Ammianus 16.10.14: ‘the huge bulk of the amphitheatre, strengthened by its framework of Tiburtine stone, to whose top human eyesight barely ascends.’ Travertine outer wall, still intact. The Arch of Constantine (dedicated 315) already stood beside it and may appear, but Ammianus does not list the arch.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Pantheon",
+          "lat": 41.8986,
+          "lon": 12.4768,
+          "built": "Present rotunda c. AD 118–125 (Hadrian, on Agrippa’s site; restored AD 202)",
+          "note": "Ammianus 16.10.14: ‘the Pantheon like a rounded city-district, vaulted over in lofty beauty.’ This is Hadrian’s domed building, not Agrippa’s earlier temple. In 357 the dome was still sheathed in gilt-bronze tiles; Constans II (not Constantius II) had those tiles stripped in 663 (Liber Pontificalis; Paul the Deacon, Historia Langobardorum 5.11). The portico’s bronze ceiling remained until the seventeenth century. The gilt-bronze ring at the oculus is original and still in place.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Trajan's Column",
+          "lat": 41.8958,
+          "lon": 12.4843,
+          "built": "Dedicated AD 113",
+          "note": "One of the ‘exalted heights which rise with platforms to which one may mount, and bear the likenesses of former emperors’ (16.10.14). In 357 the spiral reliefs were still painted and a statue of Trajan still stood on the top platform.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Column of Marcus Aurelius",
+          "lat": 41.9008,
+          "lon": 12.48,
+          "built": "Dedicated AD 193",
+          "note": "Another of the climbable honorific columns listed by Ammianus 16.10.14 (Rolfe’s note also includes the Column of Antoninus Pius in the Campus Martius). Stands just off the Via Lata.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Temple of Venus and Rome (Temple of the City)",
+          "lat": 41.8906,
+          "lon": 12.4904,
+          "built": "Dedicated AD 135 by Hadrian; rebuilt by Maxentius after the fire of 307",
+          "note": "Ammianus’s ‘Temple of the City’ (Urbis templum, 16.10.14). The back-to-back double temple between the Forum and the Colosseum, in its Maxentian rebuild, which was standing in 357.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Forum of Peace",
+          "lat": 41.8926,
+          "lon": 12.4872,
+          "built": "Dedicated AD 75",
+          "note": "Vespasian’s Templum Pacis, named by Ammianus 16.10.14 among the sights of the tour.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Theatre of Pompey",
+          "lat": 41.8952,
+          "lon": 12.4736,
+          "built": "Dedicated 55 BC",
+          "note": "Named at 16.10.14. The first stone theatre in Rome, in the Campus Martius, still a major monument in 357.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Odeum of Domitian",
+          "lat": 41.8978,
+          "lon": 12.4726,
+          "built": "Dedicated AD 86",
+          "note": "Named at 16.10.14. Domitian’s covered concert hall, immediately west of his Stadium.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Stadium of Domitian",
+          "lat": 41.8992,
+          "lon": 12.4731,
+          "built": "Dedicated AD 86",
+          "note": "Ammianus’s ‘Stadium’ (16.10.14). Still an athletic stadium in 357, not a later piazza. Its outline is today’s Piazza Navona; do not show the Pamphilj palaces or Sant’Agnese.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Forum of Trajan",
+          "lat": 41.8955,
+          "lon": 12.4857,
+          "built": "Dedicated AD 112",
+          "note": "The climax of the tour (16.10.15–16). Ammianus calls it a construction unique under the heavens and says the emperor stood fast in amazement at a complex ‘never again to be imitated by mortal men.’ Marble courts, Basilica Ulpia, libraries, and the column. Still complete in 357.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Equestrian statue of Trajan",
+          "lat": 41.8952,
+          "lon": 12.4848,
+          "built": "AD 112 (at the dedication of the forum)",
+          "note": "Ammianus 16.10.15: Trajan’s steed ‘which stands in the centre of the vestibule, carrying the emperor himself.’ Constantius said he would and could copy the horse alone; Hormisdas (Ammianus: Ormisda) told him first to command a like stable to be built (16.10.16).",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Rostra and Curia, Forum Romanum",
+          "lat": 41.8925,
+          "lon": 12.4852,
+          "built": "Rostra Augusti, late first century BC; Curia Julia dedicated 29 BC, rebuilt after later fires",
+          "note": "The first stopping-place inside the city (16.10.13). From here he spoke to the Senate in the Curia and to the people from the tribunal.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Palatine imperial palace",
+          "lat": 41.8878,
+          "lon": 12.4868,
+          "built": "Domus Augustana and related palaces, chiefly Domitianic (dedicated 92), still the imperial residence",
+          "note": "Ammianus 16.10.13: he was ‘welcomed to the palace with manifold attentions.’ This is the Palatine palatium, not a later Lateran or medieval palace.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Circus Maximus and the obelisk of Constantius",
+          "lat": 41.8861,
+          "lon": 12.4852,
+          "built": "Circus in monumental form by the early empire; this obelisk erected in the Circus in 357",
+          "note": "Constantius held equestrian games during the visit (16.10.13–14). At 16.10.17 he resolved to adorn the city by erecting an Egyptian obelisk in the Circus Maximus; Ammianus describes the monument itself at 17.4. It was set up in 357, in Orfitus’s second prefecture (CIL VI 1163). Ammianus’s wording allows the erection to have been completed after the emperor left on 29 May, but in the same year. Place the shaft on the spina of the Circus, never at the Lateran (it was moved there only in 1588). If the visit itself is being shown, the obelisk may still have been going up.",
+          "visible_in_backdrop": true
+        }
+      ],
+      "materials": {
+        "general": "Do not render a bleached, unpainted neoclassical Rome. In 357 the public monuments were intact and polychrome: colored marble revetment, painted reliefs, gilded bronze roofs and letters, and brick-faced concrete where the facing was meant to be seen or stuccoed.",
+        "items": [
+          {
+            "subject": "Temple of Jupiter Capitolinus",
+            "appearance": "Pentelic marble columns, gold-plated doors, roof of gilded bronze tiles that caught the sun (Ausonius’s aurea Capitoli culmina). Painted and sculpted pediment. All still in place in 357."
+          },
+          {
+            "subject": "Pantheon",
+            "appearance": "Gilt-bronze tiles still covering the dome (removed only in 663 by Constans II). Bronze portico ceiling still in place. Granite porch columns, colored marble interior, gilt-bronze oculus ring. The rotunda is brick-faced concrete; do not show a lead roof or Urban VIII’s stripped porch."
+          },
+          {
+            "subject": "Colosseum",
+            "appearance": "Fresh travertine (Ammianus’s lapis Tiburtinus) on the outer wall, concrete and tufa core, painted interiors. Not a ruin and not stripped of its outer stone."
+          },
+          {
+            "subject": "Forum of Trajan and equestrian statue",
+            "appearance": "Polychrome marble courts, bronze or gilded-bronze roofing on the Basilica Ulpia, painted reliefs on the column, and a bronze (likely gilded) equestrian Trajan in the central court."
+          },
+          {
+            "subject": "Imperial baths",
+            "appearance": "Brick-faced concrete masses, marble veneer, mosaic and stucco vaults, granite and porphyry shafts."
+          },
+          {
+            "subject": "Aurelian Walls and Porta Flaminia",
+            "appearance": "Opus latericium: brick-faced concrete with tile courses. A working third-century gate, not stone-clad Honorian towers and not the later Porta del Popolo."
+          }
+        ]
+      },
+      "lettering": {
+        "script": "Roman square capitals (capitalis monumentalis)",
+        "model": "The inscription on Trajan’s Column and contemporary honorific bases, including the 357 base of the Circus Maximus obelisk (CIL VI 1163).",
+        "note": "Incised, gilt-bronze, or minium-filled monumental capitals for titles, dates, and era banners. Not medieval uncial, not rustic capitals for display titles, not modern serifs."
+      },
+      "anachronisms_to_avoid": [
+        "Pantheon with a lead roof, a stripped portico, or as Agrippa’s pre-Hadrianic temple: in 357 this is Hadrian’s domed building with its gilt-bronze tiles still on the dome (Constans II removed them in 663).",
+        "Constantius’s obelisk standing at the Lateran: in 357 it was erected on the spina of the Circus Maximus; it was moved to the Lateran only in 1588.",
+        "Porta Flaminia in its Honorian (c. 401–403) or papal Porta del Popolo form, or the church of Santa Maria del Popolo (fifteenth century).",
+        "Stadium of Domitian shown as Piazza Navona with palaces and Sant’Agnese.",
+        "Column of Phocas (AD 608).",
+        "Santa Maria Maggiore (432–440) or any other post-357 basilica, baroque facade, or Michelangelo’s dome of St Peter’s. Constantinian St Peter’s and the Lateran already existed but Ammianus does not include churches in this tour; do not turn the adventus into a church itinerary.",
+        "Temple of Jupiter with stripped doors or a bare tiled roof: the gold door-plates and gilt roof-tiles were still there in 357 (stripped in the fifth century).",
+        "Aurelian Walls omitted, or Rome shown as an unwalled early-imperial city.",
+        "Bleached white ‘ruin-Rome’ or a bare-marble museum look: monuments were painted, veneered, and metal-roofed.",
+        "Arch of Constantine is not an anachronism here (dedicated 315) and may appear beside the Colosseum; it is an anachronism only in an AD 117 panorama.",
+        "Basilica of Maxentius (completed c. 312) also already existed; Ammianus does not list it, but it is not an anachronism if it appears in a wide shot."
+      ],
+      "quotes": [
+        {
+          "text": "when he had come to the Rostra, the most renowned forum of ancient dominion, he stood amazed",
+          "speaker": "Ammianus Marcellinus",
+          "source": "Ammianus Marcellinus, Res Gestae 16.10.13",
+          "translation": "John C. Rolfe, Loeb Classical Library, vol. 1, 1935, as printed on LacusCurtius (Bill Thayer)."
+        },
+        {
+          "text": "a construction unique under the heavens, as we believe, and admirable even in the unanimous opinion of the gods",
+          "speaker": "Ammianus Marcellinus",
+          "source": "Ammianus Marcellinus, Res Gestae 16.10.15 (on the Forum of Trajan)",
+          "translation": "John C. Rolfe, Loeb Classical Library, vol. 1, 1935, as printed on LacusCurtius (Bill Thayer)."
+        },
+        {
+          "text": "First, Sire, command a like stable to be built, if you can; let the steed which you propose to create range as widely as this which we see.",
+          "speaker": "Hormisdas (Ammianus’s Ormisda), a Persian prince in Constantius’s retinue",
+          "source": "Ammianus Marcellinus, Res Gestae 16.10.16",
+          "translation": "John C. Rolfe, Loeb Classical Library, vol. 1, 1935, as printed on LacusCurtius (Bill Thayer)."
+        },
+        {
+          "text": "he took comfort in this fact alone, that he had learned that even there men were mortal",
+          "speaker": "Hormisdas, when asked what he thought of Rome (reported by Ammianus)",
+          "source": "Ammianus Marcellinus, Res Gestae 16.10.16",
+          "translation": "John C. Rolfe, Loeb Classical Library, vol. 1, 1935, as printed on LacusCurtius (Bill Thayer)."
+        }
+      ],
+      "narration_seed": "In April 357 Constantius II came down the Flaminian Way from Milan and, for the first time in his life, entered Rome. Ammianus says he passed through Ocriculum in military array, and that when he reached the Rostra he stood amazed. Touring the city he judged each wonder the greatest — the temple of Tarpeian Jove, the baths like provinces, the amphitheatre of Tiburtine stone, the vaulted Pantheon — until he came to the Forum of Trajan, ‘a construction unique under the heavens.’ There he said he could copy only Trajan’s horse, and the Persian prince Hormisdas answered that he should first command a like stable to be built.",
+      "uncertainty_note": "Ammianus 16.10.4 names Ocriculum but not the Via Flaminia, the Milvian Bridge, or the Porta Flaminia. Because Ocriculum sits on the Flaminia, that road — and therefore the bridge and the Flaminia gate — is the most secure reconstruction; it is not a detail quoted from the text. The senatorial reception ‘near the city’ has no named landmark. The emperor’s presence at Milan just before the visit is from the law-code itinerary, not from Ammianus. The gilt-bronze tiles of the Pantheon were still on the dome in 357; they were removed in 663 by Constans II (a different emperor), as Paul the Deacon and the Liber Pontificalis record. Ammianus says Constantius decided, during the visit, to erect the Circus Maximus obelisk (16.10.17); 17.4 and the dedicatory inscription place the erection in 357 under Orfitus, possibly after the emperor’s departure on 29 May. Ammianus’s account is literary and hostile as well as topographical; the monument list is a rhetorical tour, but every building he names was standing in 357.",
+      "sources": [
+        "Ammianus Marcellinus, Res Gestae 16.10 and 17.4, trans. John C. Rolfe, Loeb Classical Library, vol. 1, 1935, as printed on LacusCurtius: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ammian/16*.html",
+        "Consularia Constantinopolitana (Chronica minora 1.239): entry of Constantius into Rome on 28 April 357; departure on 29 May from Ammianus 16.10.20.",
+        "T. D. Barnes, Athanasius and Constantius (1993), appendix itinerary: Milan, 10 November 356–19 March 357; Rome, 28 April–29 May 357.",
+        "Mark Humphries, ‘Roman Senators and Absent Emperors in Late Antiquity,’ Acta ad archaeologiam et artium historiam pertinentia (on the 28 April date and the senatorial adventus).",
+        "Edward Gibbon, Decline and Fall, ch. 19: already states the approach from Milan by the Aemilian and Flaminian ways (inference, not Ammianus).",
+        "S. B. Platner and Thomas Ashby, A Topographical Dictionary of Ancient Rome (1929), esp. Via Flaminia, Via Lata, Aedes Iovis Optimi Maximi Capitolini, Forum Traiani, Obeliscus Constantii, Pantheon.",
+        "Ausonius, Ordo urbium nobilium 19.17 (aurea Capitoli culmina), for the gilded Capitol roof in the fourth century.",
+        "Paul the Deacon, Historia Langobardorum 5.11; Liber Pontificalis (life of Vitalian): Constans II removed the bronze tiles of the Pantheon in 663. Frank Gardner Moore, ‘The Gilt-Bronze Tiles of the Pantheon,’ AJA 3 (1899), 40–43, corrects the often-repeated date 655 and the claim that the tiles reached Constantinople.",
+        "CIL VI 1163: dedicatory inscription of the Circus Maximus obelisk, under Orfitus, 357.",
+        "Zosimus 5.38 (Stilicho and the gold door-plates of the Capitol); Procopius, Vandalic War 1.5 (Gaiseric and the gilt roof-tiles), for later stripping, after 357."
+      ]
+    },
+    {
+      "id": "constantinople-987",
+      "year": 987,
+      "title": "Envoys of Vladimir of Kiev at Constantinople",
+      "protagonist": "Envoys of Vladimir of Kiev",
+      "context": "Under the year 6495 (AM), that is 987, the Primary Chronicle says that Vladimir of Kiev sent ten ‘good and wise men’ to examine how the Volga Bulgars, the Germans, and the Greeks worshipped, and that the envoys were received at Constantinople by the emperors Basil II and Constantine VIII and taken to the church of the Greeks. The tale belongs to a chronicle tradition compiled around 1113 and is likely embellished; Vladimir’s actual conversion is tied to the political events of 988–989. The familiar report, that the envoys could not tell whether they were in heaven or on earth, is still the right authentic text to hang a Byzantine arrival on, provided the date, the church, and the route are labelled as the sources allow.",
+      "route": {
+        "summary": "The Primary Chronicle does not describe the journey, only that the envoys ‘proceeded to Tsar’grad’ and appeared before the emperor. The camera path is therefore a reconstruction of the well-attested tenth-century Rus’ water road ‘from the Varangians to the Greeks,’ as Constantine VII describes it in De Administrando Imperio: down the Dnieper, past the rapids, out by the island of St Aitherios (Berezan), across the Black Sea (often along the western coast), and up the Bosporus to Constantinople. Rus’ ships typically made for the Golden Horn harbours (Prosphorion and Neorion), not for the Golden Gate, which is a land entrance from the west. The landing place of this particular embassy is not recorded. From the harbours it is a short walk up to the Augustaion and Hagia Sophia, where the state liturgy the story implies would have been staged.",
+        "waypoints": [
+          {
+            "lat": 50.464,
+            "lon": 30.516,
+            "label": "Kiev, Dnieper harbour (Podil)",
+            "note": "Reconstructed starting point: the chronicle has the envoys sent from Vladimir’s court at Kiev. The river port in the lower town is where Rus’ boats would have taken the Dnieper road south. Not described in the 987 entry.",
+            "disputed": true
+          },
+          {
+            "lat": 47.816,
+            "lon": 35.08,
+            "label": "Dnieper rapids (porohy)",
+            "note": "Reconstruction after Constantine VII, De Administrando Imperio, ch. 9, which describes the Rus’ portages around the Dnieper cataracts on the way to the Black Sea. Not in the Primary Chronicle’s 987 entry.",
+            "disputed": true
+          },
+          {
+            "lat": 46.5985,
+            "lon": 31.4115,
+            "label": "Island of St Aitherios (Berezan), Dnieper mouth",
+            "note": "Reconstruction after DAI 9: after the rapids the Rus’ re-equipped on this island before sailing into the Black Sea. Not in the chronicle entry.",
+            "disputed": true
+          },
+          {
+            "lat": 45.16,
+            "lon": 29.76,
+            "label": "Western Black Sea (Danube mouths)",
+            "note": "Reconstruction: DAI 9 says that in bad weather the Rus’ sheltered at the Danube mouth and then coasted south toward the empire. A plausible Black Sea leg, not a documented itinerary for these envoys.",
+            "disputed": true
+          },
+          {
+            "lat": 41.211,
+            "lon": 29.098,
+            "label": "Northern mouth of the Bosporus (Hieron)",
+            "note": "Reconstructed sea approach into the Bosporus from the Black Sea, the last water gate on the road to the city. From here the camera can look south toward the capital.",
+            "disputed": true
+          },
+          {
+            "lat": 41.05,
+            "lon": 29.034,
+            "label": "Bosporus, approaching the city",
+            "note": "Reconstructed. The Theodosian sea walls, Hagia Sophia’s lead dome, and the Column of Justinian would already be coming into view on the European shore. No minarets, no later Ottoman skyline.",
+            "disputed": true
+          },
+          {
+            "lat": 41.0186,
+            "lon": 28.9745,
+            "label": "Golden Horn harbours (Prosphorion / Neorion)",
+            "note": "Plausible landing for Rus’ ships, which customarily used the commercial harbours on the Golden Horn rather than a Marmara palace harbour or the landward Golden Gate. The chronicle says only that the envoys appeared before the emperor; the berth is a reconstruction and should be marked as such.",
+            "disputed": true
+          },
+          {
+            "lat": 41.0076,
+            "lon": 28.9795,
+            "label": "Augustaion, before Hagia Sophia",
+            "note": "The ceremonial square between the Great Palace, the Hippodrome, and Hagia Sophia, with Justinian’s equestrian column. From here the envoys in the story would have been led into the church. The chronicle does not name this square.",
+            "disputed": true
+          },
+          {
+            "lat": 41.0085,
+            "lon": 28.9799,
+            "label": "Hagia Sophia",
+            "note": "End of the arrival. The chronicle says the emperor had the patriarch prepare ‘the church’ and the clergy, and that the Greeks led the envoys to ‘the edifices where they worship their God.’ It does not name Hagia Sophia; the patriarchal cathedral is the standard and most likely identification for a staged imperial liturgy, but it remains an inference.",
+            "disputed": false
+          }
+        ]
+      },
+      "monuments": [
+        {
+          "name": "Hagia Sophia",
+          "lat": 41.0085,
+          "lon": 28.9799,
+          "built": "Dedicated 27 December 537; dome rebuilt after the collapse of 558 and rededicated 24 December 562",
+          "note": "In 987 the church still had the raised ribbed dome of 562. A later earthquake brought down the western arch and part of the dome in October 989 — after this visit — and Trdat rebuilt that section by 994. Do not show the collapse, the later western patch as a building site, Ottoman minarets, Fossati medallions, or a mihrab. Post-iconoclastic mosaics already in place include the apse Theotokos of 867. The thirteenth-century Deesis is not yet there.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Theodosian Walls",
+          "lat": 41.0183,
+          "lon": 28.936,
+          "built": "Land walls completed AD 412–414 under Theodosius II",
+          "note": "The great land circuit on the west of the city, limestone and banded brick, with its moat. Still the city’s shield in 987. A sea approach sees the sea walls first; the land walls belong in a wide establishing view of the whole capital. The Golden Gate is a land entrance from the west and is not the natural end of a Rus’ sea voyage.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Hippodrome, with the Obelisk of Theodosius, the Built Obelisk, and the Serpent Column",
+          "lat": 41.0064,
+          "lon": 28.9758,
+          "built": "Hippodrome monumentalized in the fourth century; Egyptian obelisk erected 390; Serpent Column brought from Delphi under Constantine; masonry (Built) Obelisk re-clad with bronze by Constantine VII in the mid-tenth century",
+          "note": "All three spina monuments were standing in 987. The Built Obelisk should still show Constantine VII’s gilt-bronze plaques, added earlier in the same century. The Serpent Column still had its three bronze heads (they were lost only in the Ottoman period).",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Great Palace",
+          "lat": 41.005,
+          "lon": 28.978,
+          "built": "Core from Constantine onward; ceremonial heart still in the tenth century",
+          "note": "A sprawling marble and mosaic palace between the Hippodrome and the Sea of Marmara, not a single block and not yet overshadowed by the later Blachernae residence. The chronicle’s emperors, Basil II and Constantine VIII, would have received the envoys here.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Column of Justinian",
+          "lat": 41.0076,
+          "lon": 28.9795,
+          "built": "AD 543, in the Augustaion",
+          "note": "A masonry column carrying a colossal gilded-bronze equestrian statue of Justinian, in military dress, holding a globus cruciger and facing east. Still standing in 987 (taken down only in the Ottoman sixteenth century). A skyline marker beside Hagia Sophia.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Mese",
+          "lat": 41.0072,
+          "lon": 28.978,
+          "built": "The city’s principal colonnaded avenue from the Constantinian period",
+          "note": "The processional street running west from the Augustaion through the Forum of Constantine and on toward the Golden Gate. Useful as a ground-level path once the envoys are inside the city; the chronicle does not describe their walk.",
+          "visible_in_backdrop": true
+        },
+        {
+          "name": "Forum of Constantine and the Column of Constantine",
+          "lat": 41.0085,
+          "lon": 28.9714,
+          "built": "Dedicated 11 May 330",
+          "note": "The porphyry column, with its colossal statue of Constantine still on top in 987 (the statue fell in 1106). Do not show the later ‘Burnt Column’ scarring as if it were already the monument’s character; a fire in 1106 and later fires produced that look.",
+          "visible_in_backdrop": true
+        }
+      ],
+      "materials": {
+        "general": "A tenth-century Byzantine, not Ottoman, city: brick and stone exteriors, lead roofs, gold mosaic interiors, and polished marble. No minarets, no blue-tiled mosque, no Arabic calligraphy discs.",
+        "items": [
+          {
+            "subject": "Hagia Sophia, exterior",
+            "appearance": "Banded brick and stone, relatively austere. Dome and vaults sheathed in grey lead, not gold. Justinianic massing with the raised 562 dome and semi-domes. Avoid the heavy later/Ottoman buttress silhouette where it can be helped; no minarets."
+          },
+          {
+            "subject": "Hagia Sophia, interior",
+            "appearance": "Gold-glass mosaics (including the 867 apse Theotokos); wall revetment and pavement of Proconnesian marble; verd antique bands and columns; porphyry shafts; carved white-marble capitals; opus sectile. Liturgical gold and silver, incense, silk hangings. This is what the ‘heaven or earth’ report is about."
+          },
+          {
+            "subject": "Theodosian Walls",
+            "appearance": "Limestone facing with bands of brick, towers and a moat on the land side."
+          },
+          {
+            "subject": "Column of Justinian and Forum of Constantine",
+            "appearance": "Gilded-bronze equestrian Justinian on a masonry shaft; polished porphyry column of Constantine with its statue still in place."
+          },
+          {
+            "subject": "Hippodrome spina",
+            "appearance": "Egyptian granite obelisk on Theodosius’s carved marble base; masonry obelisk with mid-tenth-century gilt-bronze cladding; bronze Serpent Column with its three heads intact."
+          },
+          {
+            "subject": "Great Palace and the Mese",
+            "appearance": "Marble facades, mosaic courtyards, bronze doors, colonnaded shops along the Mese."
+          }
+        ]
+      },
+      "lettering": {
+        "script": "Greek uncial (majuscule) mosaic and inscription lettering",
+        "model": "Tenth-century mosaic captions in Hagia Sophia and contemporary imperial inscriptions: gold or dark uncial letters, with nomina sacra such as IC XC and ΜΡ ΘΥ.",
+        "note": "Use Greek uncial/majuscule, not Byzantine minuscule, not Latin square capitals, and not Cyrillic (Cyrillic belongs to the envoys’ world, not to the monuments of the City in 987)."
+      },
+      "anachronisms_to_avoid": [
+        "Ottoman minarets on Hagia Sophia (fifteenth–sixteenth centuries), Fossati or other large calligraphic medallions, mihrab, minbar, or Islamic inscriptions.",
+        "The dome collapse of October 989 or Trdat’s repair (complete by 994): both are after this visit. In 987 the 562 dome was still intact.",
+        "The thirteenth-century Deesis mosaic in the south gallery.",
+        "Sultan Ahmed (Blue) Mosque (1609–1616) or any other Ottoman mosque on the Hippodrome/Atmeydanı skyline.",
+        "Galata Tower (1348) and the later Genoese or Ottoman Galata skyline.",
+        "Topkapı Palace on the old acropolis (fifteenth century). The Great Palace, not Topkapı, occupies the terrace by the Hippodrome and the Marmara.",
+        "Serpent Column without its three bronze heads.",
+        "Column of Justinian omitted or already taken down (it stood until the Ottoman sixteenth century).",
+        "Column of Constantine as the later ‘Burnt Column’ without its statue (the statue fell in 1106).",
+        "Latin-Empire or Crusader alterations after 1204.",
+        "A modern or Ottoman lead-grey city with a bare Hagia Sophia interior: the interior in 987 was gold mosaic and polychrome marble."
+      ],
+      "quotes": [
+        {
+          "text": "we knew not whether we were in heaven or on earth",
+          "speaker": "Envoys of Vladimir of Kiev, as reported by the Primary Chronicle",
+          "source": "Povest’ vremennykh let (Russian Primary Chronicle), Laurentian text, s.a. 6495 AM / AD 987",
+          "translation": "Wording of Samuel Hazzard Cross, The Russian Primary Chronicle, Harvard Studies and Notes in Philology and Literature 12 (1930). That 1930 US publication entered the public domain on 1 January 2026. The usual scholarly citation is the revised edition by Cross and Olgerd P. Sherbowitz-Wetzor (Mediaeval Academy of America, Cambridge, MA, 1953), p. 111, which is not quoted at length here because the 1953 revision may still be in copyright."
+        },
+        {
+          "text": "The envoys said, in substance, that the Greeks led them into the buildings where they worship their God; that on earth there is no such splendour or beauty, and they could not describe it; that God dwells there among men; and that they cannot forget that beauty.",
+          "speaker": "Envoys of Vladimir of Kiev, as reported by the Primary Chronicle (paraphrase)",
+          "source": "Povest’ vremennykh let, Laurentian text, s.a. 6495 / 987 (Cross 1930; cf. Cross and Sherbowitz-Wetzor 1953, p. 111)",
+          "translation": "Paraphrase of the sentences that follow the ‘heaven or on earth’ clause, given here in reported speech so as not to reproduce the 1953 wording. The 1953 revision may still be in copyright; the sense follows Cross 1930, now in the US public domain."
+        }
+      ],
+      "narration_seed": "In the year the Primary Chronicle calls 987, envoys of Vladimir of Kiev were led, the story goes, into the church of the Greeks at Constantinople. The account was written down only later, around 1113, and may be embellished, but it is built around a real liturgy in a real church. The natural identification is Hagia Sophia, whose Justinianic dome of 562 still stood — the partial collapse of 989 had not yet happened. The envoys later told their prince that they knew not whether they were in heaven or on earth, and that they could not forget that beauty.",
+      "uncertainty_note": "The 987 embassy and the ‘testing of the faiths’ are a chronicle tradition compiled around 1113 (the Povest’ vremennykh let), not a contemporary report; most historians treat the episode as at least partly a later literary justification of Vladimir’s conversion, which is more securely tied to the events of 988–989 (aid for Basil II, marriage to Anna, and the taking of Cherson). The chronicle does not name Hagia Sophia, only ‘the church’ and ‘the edifices where they worship their God’; the identification with the patriarchal cathedral is the usual inference, not a named fact. The sea approach from Kiev down the Dnieper and up the Bosporus is a reconstruction from the ordinary tenth-century Rus’ route (especially De Administrando Imperio 9); the 987 entry does not describe the journey, and the landing place in the city is unknown. The western arch and part of Hagia Sophia’s dome collapsed in October 989, after the date of this story; a 987 backdrop must show the intact 562 dome.",
+      "sources": [
+        "Povest’ vremennykh let (Primary Chronicle), Laurentian text, s.a. 6495 (AD 987). English: Samuel Hazzard Cross, The Russian Primary Chronicle, Harvard Studies and Notes in Philology and Literature 12 (1930), now in the US public domain; revised edition, Cross and Olgerd P. Sherbowitz-Wetzor, The Russian Primary Chronicle, Laurentian Text (Mediaeval Academy of America, 1953), p. 111 (usual scholarly pagination; 1953 text not quoted at length).",
+        "Constantine VII Porphyrogenitus, De Administrando Imperio, ch. 9 (mid-tenth-century description of the Rus’ Dnieper-to-Constantinople water road, used here only as a reconstruction of a typical approach).",
+        "Rowland J. Mainstone, Hagia Sophia: Architecture, Structure and Liturgy of Justinian’s Great Church (1988): dome of 558/562; western collapse in October 989 and repair under Trdat, reopened 994; Proconnesian marble, gold mosaic, lead weathershield.",
+        "John Malalas and Paul the Silentiary, for the 558 collapse and the rededication of 24 December 562.",
+        "Muriel Heppell, ‘The Baptism of Rus’,’ Religion in Communist Lands 15.3 (1987): the 987 entry is not to be taken wholly literally, though a liturgy in Hagia Sophia is historically plausible.",
+        "Standard monument dates: Theodosian land walls, 412–414; Hippodrome obelisk of Theodosius, 390; Serpent Column, Constantinian installation; Built Obelisk re-clad by Constantine VII; Column of Justinian in the Augustaion, 543; Forum and Column of Constantine, 330 (statue fell 1106)."
+      ]
+    }
+  ]
+}
