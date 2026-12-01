@@ -1,278 +1,279 @@
 {
   "_notes": "Voiceover scripts by Narration Bot. 'eras' is keyed by narrative.json era id; 'battles' is keyed by fact year (negative = BC). Each script runs about 25-40 seconds spoken. Draft v1; Militarily Historian please check the facts. Entries with legendary: true are traditional accounts, not recorded history. Each script has 'cues': the exact 'line' in the script an animation should hit, a suggested 'event' name, and 'seconds' from the start of the clip, measured from the recorded audio. Battle cue events prefixed phase_ are meant to map to battles.json phases. 'spotlights' holds featured sequences keyed by year that play in order inside an era (suggest slowing the timeline across them). Battle cues also carry 'cue_event' (phase_n) matching battle-tactics.json; the map should key on cue_event, 'event' is just a readable name. Spotlight beats and latin_lines carry 'event_title' matching transition-spotlight.json titles exactly; match on that, not year. Arrival cues carry 'monument' with the exact monument name from arrivals.json where one applies.",
+  "_note": "Spoken-register rewrite for re-recording. Cue 'seconds' values are carried over from the previous recordings and need retiming after the new audio is cut.",
   "eras": {
     "founding-legend": {
       "title": "The Twins",
-      "script": "Every story of Rome begins with two brothers. Romulus and Remus, the legend says, were twin sons of the war god Mars, cast into the Tiber as infants and left to die. The river set them down at the foot of the Palatine Hill, where a she-wolf found them and nursed them, and a shepherd raised them as his own. Grown men now, they came back to found a city of their own, and they could not agree on where it should stand.",
+      "script": "Every story of Rome begins with two brothers. Romulus and Remus, the legend says, were twin sons of the war god Mars, cast into the Tiber as infants and left to die. The river set them down at the foot of the Palatine Hill. There... a she-wolf found them and nursed them, and a shepherd raised them as his own. Grown men now, they came back to found a city of their own. And they couldn't agree on where it should stand.",
       "legendary": true,
       "cues": [
         {
           "line": "a she-wolf found them",
           "event": "she_wolf_reveal",
-          "seconds": 16.58
+          "seconds": 17.74
         }
       ],
       "audio": "audio/era_founding-legend.mp3",
-      "duration_seconds": 29.42,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 29.09,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "kingdom": {
       "title": "The Kingdom",
-      "script": "Legend says the brothers quarreled over the omens. Remus mocked his brother's new wall and leapt over it, and Romulus struck him dead. So in 753 BC, by tradition, the city took one brother's name: Rome. It began as huts on a hill above a river crossing, surrounded by Latins, Sabines and the powerful Etruscans. Seven kings ruled it. The last, Tarquin the Proud, was driven out in 509 BC, and the Romans swore never to be ruled by a king again.",
+      "script": "The story goes that the brothers quarreled over the omens. Remus mocked his brother's new wall and leapt over it... and Romulus struck him dead. By tradition it was 753 BC when the city took one brother's name: Rome. It began as huts on a hill above a river crossing, surrounded by Latins, Sabines and the powerful Etruscans. Seven kings ruled it. The last, Tarquin the Proud, was driven out in 509 BC, and the Romans swore never to be ruled by a king again.",
       "legendary": true,
       "cues": [
         {
           "line": "Romulus struck him dead",
           "event": "founding_rome_appears",
-          "seconds": 7.46
+          "seconds": 7.68
         },
         {
           "line": "Tarquin the Proud, was driven out",
           "event": "kingdom_ends",
-          "seconds": 28.89
+          "seconds": 26.72
         }
       ],
       "audio": "audio/era_kingdom.mp3",
-      "duration_seconds": 37.39,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 34.56,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "early-republic": {
       "title": "The Early Republic",
-      "script": "In place of a king, Rome elected two consuls each year and was steered by a Senate of its leading families. Commoners fought the patricians for a voice and slowly won it. Around 390 BC the Gauls smashed a Roman army at the Allia and sacked the city, and Rome never forgot the shame. It rebuilt, fought the Latins and the Samnites, and outlasted the invader Pyrrhus. By 270 BC almost all of Italy answered to Rome.",
+      "script": "In place of a king, Rome elected two consuls each year, and was steered by a Senate of its leading families. Commoners fought the patricians for a voice, and slowly won it. Then, around 390 BC, the Gauls smashed a Roman army at the Allia and sacked the city. Rome never forgot the shame. It rebuilt, fought the Latins and the Samnites, and outlasted the invader Pyrrhus. By 270 BC... almost all of Italy answered to Rome.",
       "cues": [
         {
           "line": "sacked the city",
           "event": "gallic_sack_flash",
-          "seconds": 16.45
+          "seconds": 17.47
         },
         {
           "line": "almost all of Italy answered to Rome",
           "event": "italy_border_sweep",
-          "seconds": 28.93
+          "seconds": 29.25
         }
       ],
       "audio": "audio/era_early-republic.mp3",
-      "duration_seconds": 32.38,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 31.9,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "mediterranean-expansion": {
       "title": "Conquest of the Mediterranean",
-      "script": "In 264 BC Rome crossed into Sicily and ran straight into Carthage, the great sea power of Africa. Three wars followed. In the second, Hannibal marched elephants over the Alps and spent fifteen years in Italy, yet Rome refused to break. In 146 BC Carthage was razed to the ground, and in that same year Corinth fell. The Mediterranean was becoming a Roman lake.",
+      "script": "Rome crossed into Sicily in 264 BC and ran straight into Carthage, the great sea power of Africa. Three wars followed. In the second, Hannibal marched elephants over the Alps and spent fifteen years in Italy... yet Rome refused to break. In 146 BC Carthage was razed to the ground. And in that same year Corinth fell. The Mediterranean was becoming a Roman lake.",
       "cues": [
         {
           "line": "crossed into Sicily",
           "event": "sicily_border_sweep",
-          "seconds": 2.19
+          "seconds": 0.47
         },
         {
           "line": "marched elephants over the Alps",
           "event": "hannibal_route_start",
-          "seconds": 12.45
+          "seconds": 11.37
         },
         {
           "line": "Carthage was razed to the ground",
           "event": "carthage_destroyed",
-          "seconds": 20.82
+          "seconds": 19.76
         }
       ],
       "audio": "audio/era_mediterranean-expansion.mp3",
-      "duration_seconds": 29.76,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 27.82,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "late-republic": {
       "title": "The Late Republic",
-      "script": "Empire brought wealth, and wealth brought rot. In 133 BC the reformer Tiberius Gracchus was clubbed to death by senators, and politics turned violent. Generals now commanded armies loyal to them, not to Rome. Marius, then Sulla, then Pompey and Caesar fought for power. In 49 BC Caesar crossed the Rubicon. Five years later he was stabbed to death in the Senate, and the Republic died with him.",
+      "script": "Empire brought wealth, and wealth brought rot. In 133 BC the reformer Tiberius Gracchus was clubbed to death by senators. Politics turned violent. Generals now commanded armies loyal to them, not to Rome. Marius, then Sulla, then Pompey and Caesar fought for power. Then, in 49 BC, Caesar crossed the Rubicon. Five years later he was stabbed to death in the Senate... and the Republic died with him.",
       "cues": [
         {
           "line": "Caesar crossed the Rubicon",
           "event": "rubicon_crossing",
-          "seconds": 24.43
+          "seconds": 24.07
         },
         {
           "line": "stabbed to death in the Senate",
           "event": "caesar_assassination",
-          "seconds": 28.81
+          "seconds": 27.32
         }
       ],
       "audio": "audio/era_late-republic.mp3",
-      "duration_seconds": 33.36,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 31.18,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "principate": {
       "title": "The Principate",
-      "script": "In 27 BC Caesar's heir Octavian took the name Augustus. He kept the forms of the Republic and quietly made himself its master. Two centuries of the Pax Romana followed, with roads, aqueducts and trade from Britain to the Euphrates. Under Trajan, in AD 117, the empire reached its greatest size. Rome was no longer just a city. It had become a world.",
+      "script": "Caesar's heir Octavian took the name Augustus in 27 BC. He kept the forms of the Republic, and quietly made himself its master. Two centuries of the Pax Romana followed, with roads, aqueducts and trade from Britain to the Euphrates. Under Trajan, in AD 117, the empire reached its greatest size. Rome was no longer just a city. It had become a world.",
       "cues": [
         {
           "line": "took the name Augustus",
           "event": "principate_begins",
-          "seconds": 3.08
+          "seconds": 1.93
         },
         {
           "line": "reached its greatest size",
           "event": "max_extent_pulse",
-          "seconds": 21.97
+          "seconds": 21.62
         }
       ],
       "audio": "audio/era_principate.mp3",
-      "duration_seconds": 30.48,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 27.43,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "crisis": {
       "title": "The Crisis of the Third Century",
-      "script": "In AD 235 soldiers murdered the emperor Severus Alexander, and the empire came apart. For fifty years emperors rose and fell, most of them killed by their own troops. Persians and Goths broke through the frontiers, plague struck and the coinage turned to almost nothing. A Gallic empire split off in the west and Palmyra in the east. Only the soldier-emperor Aurelian managed to stitch it back together.",
+      "script": "Soldiers murdered the emperor Severus Alexander in AD 235, and the empire came apart. For fifty years emperors rose and fell. Most of them were killed by their own troops. Persians and Goths broke through the frontiers, plague struck, and the coinage turned to almost nothing. A Gallic empire split off in the west and Palmyra in the east. Only the soldier-emperor Aurelian managed to stitch it back together.",
       "cues": [
         {
           "line": "the empire came apart",
           "event": "crisis_fracture",
-          "seconds": 4.97
+          "seconds": 5.5
         },
         {
           "line": "stitch it back together",
           "event": "aurelian_reunify",
-          "seconds": 27.61
+          "seconds": 27.18
         }
       ],
       "audio": "audio/era_crisis.mp3",
-      "duration_seconds": 30.05,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 28.97,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "tetrarchy-constantine": {
       "title": "Diocletian and Constantine",
-      "script": "Diocletian took power in AD 284 and decided one man could no longer rule it all. In 293 he divided rule among four men, the Tetrarchy. After him Constantine fought his way to the top and won at the Milvian Bridge in 312, under the sign of Christ, as Christian writers later told it. In 330 he dedicated a new capital on the Bosporus, Constantinople. Rome's center of gravity had moved east.",
+      "script": "Diocletian took power in AD 284. He decided one man could no longer rule it all. In 293 he divided rule among four men... the Tetrarchy. After him Constantine fought his way to the top, and won at the Milvian Bridge in 312, under the sign of Christ, as Christian writers later told it. In 330 he dedicated a new capital on the Bosporus... Constantinople. Rome's center of gravity had moved east.",
       "cues": [
         {
           "line": "among four men",
           "event": "tetrarchy_quadrants",
-          "seconds": 9.95
+          "seconds": 9.89
         },
         {
           "line": "Constantinople",
           "event": "constantinople_founded",
-          "seconds": 27.43
+          "seconds": 28.78
         }
       ],
       "audio": "audio/era_tetrarchy-constantine.mp3",
-      "duration_seconds": 33.36,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 33.12,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "western-fall": {
       "title": "The Fall of the West",
-      "script": "When Theodosius died in AD 395, rule passed to his two sons, one in the East and one in the West. It was still one empire, but now with two courts, and the two halves drifted apart. The West weakened year after year. In 410 the Visigoths sacked Rome itself, and in 455 the Vandals did it again. In 476 the Germanic general Odoacer deposed the boy emperor Romulus Augustulus and sent the imperial regalia to Constantinople. In the West, the empire was over.",
+      "script": "Theodosius died in AD 395. Rule passed to his two sons, one in the East and one in the West. It was still one empire, but now with two courts, and the two halves drifted apart. The West weakened year after year. In 410 the Visigoths sacked Rome itself, and in 455 the Vandals did it again. In 476 the Germanic general Odoacer deposed the boy emperor Romulus Augustulus and sent the imperial regalia to Constantinople. In the West... the empire was over.",
       "cues": [
         {
           "line": "one in the East and one in the West",
           "event": "split_line_395",
-          "seconds": 5.64
+          "seconds": 6.47
         },
         {
           "line": "sacked Rome itself",
           "event": "sack_410",
-          "seconds": 19.77
+          "seconds": 20.22
         },
         {
           "line": "the empire was over",
           "event": "western_end_476",
-          "seconds": 36.39
+          "seconds": 37.24
         }
       ],
       "audio": "audio/era_western-fall.mp3",
-      "duration_seconds": 38.86,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 39.02,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "justinian": {
       "title": "The East Endures",
-      "script": "In the East, Rome carried on, ruled from Constantinople and speaking more Greek every year. Then came Justinian. His general Belisarius won back North Africa and Italy, and in the capital the great dome of Hagia Sophia went up. Justinian's lawyers gathered Roman law into a single code that still shapes Europe. Then plague, the first great outbreak of its kind, tore through the empire in 541 and left the dream of restoring it all out of reach.",
+      "script": "In the East, Rome carried on, ruled from Constantinople and speaking more Greek every year. Then came Justinian. His general Belisarius won back North Africa and Italy. In the capital the great dome of Hagia Sophia went up. Justinian's lawyers gathered Roman law into a single code that still shapes Europe. Then... plague, the first great outbreak of its kind, tore through the empire in 541. It left the dream of restoring it all out of reach.",
       "cues": [
         {
           "line": "won back North Africa and Italy",
           "event": "belisarius_route_start",
-          "seconds": 10.95
+          "seconds": 10.21
         },
         {
           "line": "plague",
           "event": "plague_spread",
-          "seconds": 24.08
+          "seconds": 24.95
         }
       ],
       "audio": "audio/era_justinian.mp3",
-      "duration_seconds": 33.79,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 34.63,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "middle-byzantine": {
       "title": "The Middle Byzantine Empire",
-      "script": "Heraclius took the throne in 610 and beat Persia, only to watch new Arab armies take Syria, Egypt and the Holy Land. The empire shrank, hardened and survived. Emperors fought over icons, and Basil the Second brought it back to real power. But in 1071 the Turks broke the army at Manzikert, and in 1204 crusaders bound for the East turned on Constantinople and looted it instead.",
+      "script": "Heraclius took the throne in 610 and beat Persia... only to watch new Arab armies take Syria, Egypt and the Holy Land. The empire shrank, hardened and survived. Emperors fought over icons, and Basil the Second brought it back to real power. But in 1071 the Turks broke the army at Manzikert, and in 1204 crusaders bound for the East turned on Constantinople... and looted it instead.",
       "cues": [
         {
           "line": "take Syria, Egypt and the Holy Land",
           "event": "arab_conquest_sweep",
-          "seconds": 5.49
+          "seconds": 5.97
         },
         {
           "line": "Manzikert",
           "event": "manzikert_flash",
-          "seconds": 22.45
+          "seconds": 21.49
         },
         {
           "line": "looted it instead",
           "event": "sack_1204",
-          "seconds": 27.74
+          "seconds": 28.07
         }
       ],
       "audio": "audio/era_middle-byzantine.mp3",
-      "duration_seconds": 30.02,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 29.42,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "late-byzantine": {
       "title": "The Last Romans",
-      "script": "After 1204 the empire was in pieces, but Greek exiles held on at Nicaea, and in 1261 Michael the Eighth retook Constantinople. What came back was a shadow of the old empire, squeezed between Venice, the Serbs and the rising Ottoman Turks. By the end it was little more than a city and its walls. On the twenty-ninth of May, 1453, those walls fell. The empire Romulus founded had lasted more than two thousand years.",
+      "script": "After 1204 the empire was in pieces, but Greek exiles held on at Nicaea. And in 1261 Michael the Eighth retook Constantinople. What came back was a shadow of the old empire, squeezed between Venice, the Serbs and the rising Ottoman Turks. By the end it was little more than a city and its walls. On the twenty-ninth of May, 1453... those walls fell. The empire Romulus founded had lasted more than two thousand years.",
       "cues": [
         {
           "line": "retook Constantinople",
           "event": "recapture_1261",
-          "seconds": 7.92
+          "seconds": 9.26
         },
         {
           "line": "those walls fell",
           "event": "fall_1453_fade",
-          "seconds": 26.36
+          "seconds": 27.07
         }
       ],
       "audio": "audio/era_late-byzantine.mp3",
-      "duration_seconds": 33.84,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 33.22,
+      "voice": "en-US-AndrewMultilingualNeural"
     }
   },
   "battles": {
     "-216": {
       "name": "Cannae",
-      "script": "August, 216 BC. On the plain of Cannae, the largest army Rome had ever fielded pushed hard into Hannibal's center, and the center gave way, slowly and on purpose. Then Carthage's African infantry turned inward from both sides and its cavalry slammed shut the rear. Tens of thousands of Romans died before nightfall, packed so tight they could not swing their swords. It is still the model for a battle of encirclement.",
+      "script": "On the plain of Cannae, in August of 216 BC, the largest army Rome had ever fielded pushed hard into Hannibal's center. And the center gave way, slowly and on purpose. Then Carthage's African infantry turned inward from both sides, and its cavalry slammed shut the rear. Tens of thousands of Romans died before nightfall, packed so tight they couldn't swing their swords. It is still the model for a battle of encirclement.",
       "cues": [
         {
           "line": "the center gave way",
           "event": "phase_center_retreat",
           "cue_event": "phase_3",
-          "seconds": 9.58
+          "seconds": 9.3
         },
         {
           "line": "turned inward from both sides",
           "event": "phase_encirclement",
           "cue_event": "phase_4",
-          "seconds": 15.89
+          "seconds": 15.45
         },
         {
           "line": "slammed shut the rear",
           "event": "phase_cavalry_rear",
           "cue_event": "phase_5",
-          "seconds": 18.6
+          "seconds": 18.53
         }
       ],
       "audio": "audio/battle_-216.mp3",
-      "duration_seconds": 31.97,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 31.63,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "-202": {
       "name": "Zama",
-      "script": "202 BC, North Africa. Hannibal faced Scipio at last, and he opened with eighty war elephants. Scipio had drilled his men to open lanes through their lines, and the elephants thundered straight through the gaps. When Masinissa's Numidian horsemen and Laelius's Roman cavalry rode back into the fight and struck Hannibal's veterans from behind, the battle ended, and so did the Second Punic War.",
+      "script": "Hannibal faced Scipio at last, in North Africa, in 202 BC, and he opened with eighty war elephants. Scipio had drilled his men to open lanes through their lines, and the elephants thundered straight through the gaps. When Masinissa's Numidian horsemen and Laelius's Roman cavalry rode back into the fight and struck Hannibal's veterans from behind... the battle ended, and so did the Second Punic War.",
       "cues": [
         {
           "line": "eighty war elephants",
@@ -284,177 +285,177 @@
           "line": "rode back into the fight",
           "event": "phase_cavalry_return",
           "cue_event": "phase_5",
-          "seconds": 21.07
+          "seconds": 20.25
         }
       ],
       "audio": "audio/battle_-202.mp3",
-      "duration_seconds": 29.52,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 28.34,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "-52": {
       "name": "Alesia",
-      "script": "52 BC. Vercingetorix and his Gallic army held the hilltop fortress of Alesia. Caesar ringed it with walls, ditches and towers, and then built a second ring facing outward. When a huge relief army arrived, the Romans fought both ways at once, Gauls inside and Gauls outside. Caesar held. Vercingetorix rode out and laid his arms at Caesar's feet, and Gaul was Roman.",
+      "script": "Vercingetorix and his Gallic army held the hilltop fortress of Alesia, in 52 BC. Caesar ringed it with walls, ditches and towers, and then built a second ring facing outward. When a huge relief army arrived, the Romans fought both ways at once, Gauls inside and Gauls outside. Caesar held. Vercingetorix rode out and laid his arms at Caesar's feet... and Gaul was Roman.",
       "cues": [
         {
           "line": "a second ring facing outward",
           "event": "phase_double_wall",
           "cue_event": "phase_2",
-          "seconds": 12.14
+          "seconds": 11.64
         },
         {
           "line": "fought both ways at once",
           "event": "phase_relief_assault",
           "cue_event": "phase_3",
-          "seconds": 18.09
+          "seconds": 16.83
         },
         {
           "line": "laid his arms",
           "event": "phase_surrender",
           "cue_event": "phase_5",
-          "seconds": 27.49
+          "seconds": 24.33
         }
       ],
       "audio": "audio/battle_-52.mp3",
-      "duration_seconds": 31.94,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 27.94,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "-31": {
       "name": "Actium",
-      "script": "September, 31 BC, off the coast of Greece. Mark Antony and Cleopatra's fleet met Octavian's ships, commanded by Agrippa. As the battle hung in the balance, Cleopatra's squadron broke away and sailed for Egypt, and Antony followed her. His abandoned fleet was destroyed or surrendered. Within a year both were dead, and Octavian stood alone at the head of the Roman world.",
+      "script": "Off the coast of Greece, in September of 31 BC, Mark Antony and Cleopatra's fleet met Octavian's ships, commanded by Agrippa. As the battle hung in the balance, Cleopatra's squadron broke away and sailed for Egypt, and Antony followed her. His abandoned fleet was destroyed or surrendered. Within a year both were dead, and Octavian stood alone at the head of the Roman world.",
       "cues": [
         {
           "line": "sailed for Egypt",
           "event": "phase_cleopatra_breaks",
           "cue_event": "phase_3",
-          "seconds": 15.83
+          "seconds": 15.76
         },
         {
           "line": "destroyed or surrendered",
           "event": "phase_fleet_destroyed",
           "cue_event": "phase_5",
-          "seconds": 21.13
+          "seconds": 20.57
         }
       ],
       "audio": "audio/battle_-31.mp3",
-      "duration_seconds": 29.76,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 28.37,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "9": {
       "name": "Teutoburg Forest",
-      "script": "AD 9, Germania. Publius Quinctilius Varus led three legions into dense forest, trusting a German officer named Arminius. Arminius had betrayed him. In rain and mud, along a narrow track, the tribes attacked for days until the Seventeenth, Eighteenth and Nineteenth legions were wiped out. Augustus, it is said, beat his head against a door and cried, Varus, give me back my legions.",
+      "script": "Publius Quinctilius Varus led three legions into dense forest, in Germania, in AD 9, trusting a German officer named Arminius. Arminius had betrayed him. In rain and mud, along a narrow track, the tribes attacked for days, until the Seventeenth, Eighteenth and Nineteenth legions were wiped out. Augustus, it is said, beat his head against a door and cried, Varus, give me back my legions.",
       "cues": [
         {
           "line": "the tribes attacked",
           "event": "phase_ambush",
           "cue_event": "phase_2",
-          "seconds": 16.93
+          "seconds": 16.42
         },
         {
           "line": "wiped out",
           "event": "phase_legions_destroyed",
           "cue_event": "phase_4",
-          "seconds": 21.98
+          "seconds": 21.64
         }
       ],
       "audio": "audio/battle_9.mp3",
-      "duration_seconds": 31.99,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 29.98,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "378": {
       "name": "Adrianople",
-      "script": "August, 378. The emperor Valens would not wait for reinforcements from the West and marched his army against the Gothic camp under Fritigern, in the full heat of the day. Gothic cavalry came back from foraging and struck from the flank, and the Roman lines folded in on themselves. Two thirds of the army died, and the emperor's body was never found.",
+      "script": "The emperor Valens wouldn't wait for reinforcements from the West. In August of 378 he marched his army against the Gothic camp under Fritigern, in the full heat of the day. Gothic cavalry came back from foraging and struck from the flank, and the Roman lines folded in on themselves. Two thirds of the army died, and the emperor's body was never found.",
       "cues": [
         {
           "line": "struck from the flank",
           "event": "phase_cavalry_flank",
           "cue_event": "phase_3",
-          "seconds": 15.75
+          "seconds": 15.11
         },
         {
           "line": "folded in on themselves",
           "event": "phase_collapse",
           "cue_event": "phase_4",
-          "seconds": 18.19
+          "seconds": 17.72
         }
       ],
       "audio": "audio/battle_378.mp3",
-      "duration_seconds": 26.09,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 24.22,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "636": {
       "name": "Yarmouk",
-      "script": "636, by the Yarmouk River. A great Byzantine army faced the Arab forces of the new Islamic caliphate, under the command of Khalid ibn al-Walid. After days of fighting in dust and heat, the Byzantine cavalry was cut off and the infantry was driven toward the ravines. Syria was lost for good. Heraclius, the story goes, looked back and said, Farewell, Syria, my fair province.",
+      "script": "By the Yarmouk River, in 636, a great Byzantine army faced the Arab forces of the new Islamic caliphate, under the command of Khalid ibn al-Walid. After days of fighting in dust and heat, the Byzantine cavalry was cut off and the infantry was driven toward the ravines. Syria was lost for good. Heraclius, the story goes, looked back and said, Farewell, Syria, my fair province.",
       "cues": [
         {
           "line": "cavalry was cut off",
           "event": "phase_cavalry_cut_off",
           "cue_event": "phase_3",
-          "seconds": 15.85
+          "seconds": 15.24
         },
         {
           "line": "toward the ravines",
           "event": "phase_rout",
           "cue_event": "phase_5",
-          "seconds": 18.63
+          "seconds": 18.75
         }
       ],
       "audio": "audio/battle_636.mp3",
-      "duration_seconds": 31.54,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 28.27,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "1071": {
       "name": "Manzikert",
-      "script": "August, 1071, in eastern Anatolia. The emperor Romanos the Fourth Diogenes led his army against the Seljuk sultan Alp Arslan. As evening fell, a retreat order was misread, rivals in the rear walked away, and Romanos was surrounded and captured, the first emperor ever taken by the Turks. Within a few years Turkish settlers had spread across the Anatolian heartland.",
+      "script": "In eastern Anatolia, in August of 1071, the emperor Romanos the Fourth Diogenes led his army against the Seljuk sultan Alp Arslan. As evening fell, a retreat order was misread, rivals in the rear walked away, and Romanos was surrounded and captured... the first emperor ever taken by the Turks. Within a few years Turkish settlers had spread across the Anatolian heartland.",
       "cues": [
         {
           "line": "a retreat order was misread",
           "event": "phase_retreat_confusion",
           "cue_event": "phase_3",
-          "seconds": 13.1
+          "seconds": 12.37
         },
         {
           "line": "surrounded and captured",
           "event": "phase_emperor_captured",
           "cue_event": "phase_5",
-          "seconds": 18.28
+          "seconds": 18.09
         }
       ],
       "audio": "audio/battle_1071.mp3",
-      "duration_seconds": 29.26,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 27.89,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "1453": {
       "name": "The Fall of Constantinople",
-      "script": "Spring, 1453. Sultan Mehmed the Second brought giant cannon to walls that had stood for a thousand years, and had his ships hauled overland on greased logs into the Golden Horn. For seven weeks the defenders held. Before dawn on the twenty-ninth of May the Ottomans broke through. The last emperor, Constantine the Eleventh, accounts say, threw off his imperial insignia and disappeared into the fighting. Rome was gone.",
+      "script": "Sultan Mehmed the Second brought giant cannon to walls that had stood for a thousand years, in the spring of 1453, and had his ships hauled overland on greased logs into the Golden Horn. For seven weeks the defenders held. Before dawn on the twenty-ninth of May the Ottomans broke through. The last emperor, Constantine the Eleventh, accounts say, threw off his imperial insignia and disappeared into the fighting... Rome was gone.",
       "cues": [
         {
           "line": "giant cannon",
           "event": "phase_bombardment",
           "cue_event": "phase_1",
-          "seconds": 5.2
+          "seconds": 2.3
         },
         {
           "line": "hauled overland",
           "event": "phase_ships_overland",
           "cue_event": "phase_3",
-          "seconds": 9.54
+          "seconds": 9.78
         },
         {
           "line": "broke through",
           "event": "phase_breach",
           "cue_event": "phase_5",
-          "seconds": 19.69
+          "seconds": 18.5
         },
         {
           "line": "Rome was gone",
           "event": "fall_1453_fade",
           "cue_event": "phase_6",
-          "seconds": 30.38
+          "seconds": 28.7
         }
       ],
       "audio": "audio/battle_1453.mp3",
-      "duration_seconds": 32.69,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 29.76,
+      "voice": "en-US-AndrewMultilingualNeural"
     }
   },
   "spotlights": {
@@ -466,192 +467,192 @@
       "beats": {
         "-60": {
           "title": "The First Triumvirate",
-          "script": "60 BC. Three ambitious men made a private pact to get what the Senate kept refusing them. There was Pompey, Rome's greatest general, Crassus, its richest man, and Julius Caesar, a rising politician deep in debt. The deal won Caesar a consulship, and after it command in Gaul. Nobody yet saw that the alliance would end up destroying the Republic it was meant to work around.",
+          "script": "Three ambitious men made a private pact, in 60 BC, to get what the Senate kept refusing them. There was Pompey, Rome's greatest general. Crassus, its richest man. And Julius Caesar, a rising politician deep in debt. The deal won Caesar a consulship, and after it command in Gaul. Nobody yet saw that the alliance would end up destroying the Republic it was meant to work around.",
           "cues": [
             {
               "line": "Pompey, Rome's greatest general",
               "event": "triumvirate_three_figures",
-              "seconds": 8.65
+              "seconds": 8.33
             },
             {
               "line": "command in Gaul",
               "event": "gaul_command",
-              "seconds": 20.91
+              "seconds": 21.42
             }
           ],
           "audio": "audio/spotlight_caesar-augustus_-60.mp3",
-          "duration_seconds": 29.47,
-          "voice": "en-GB-RyanNeural",
+          "duration_seconds": 28.78,
+          "voice": "en-US-AndrewMultilingualNeural",
           "event_title": "The First Triumvirate"
         },
         "-49": {
           "title": "The Rubicon",
-          "script": "January, 49 BC. The Senate ordered Julius Caesar to give up his army. Instead he led a single legion to the Rubicon, the little river that marked the edge of his province. Bringing an army across it into Italy meant war on Rome itself. According to Suetonius, Caesar said, The die is cast, and crossed. Pompey and much of the Senate fled Italy ahead of him.",
+          "script": "The Senate ordered Julius Caesar to give up his army. Instead, in January of 49 BC, he led a single legion to the Rubicon, the little river that marked the edge of his province. Bringing an army across it into Italy meant war on Rome itself. According to Suetonius, Caesar said, The die is cast... and crossed. Pompey and much of the Senate fled Italy ahead of him.",
           "cues": [
             {
               "line": "led a single legion to the Rubicon",
               "event": "rubicon_approach",
-              "seconds": 8.45
+              "seconds": 7.37
             },
             {
               "line": "and crossed",
               "event": "rubicon_crossing",
-              "seconds": 23.84
+              "seconds": 22.43
             }
           ],
           "audio": "audio/spotlight_caesar-augustus_-49.mp3",
-          "duration_seconds": 29.88,
-          "voice": "en-GB-RyanNeural",
+          "duration_seconds": 27.38,
+          "voice": "en-US-AndrewMultilingualNeural",
           "event_title": "Caesar crosses the Rubicon"
         },
         "-48": {
           "title": "Pharsalus",
-          "script": "August, 48 BC, in the plains of Thessaly. Pompey had the bigger army, but Caesar had the veterans of Gaul. He hid a fourth line of infantry behind his cavalry, and when Pompey's horsemen charged, it broke them. Pompey fled to Egypt hoping for refuge, and was stabbed to death as he stepped ashore. Caesar now had no equal in the Roman world.",
+          "script": "On the plains of Thessaly, in August of 48 BC, Pompey had the bigger army, but Caesar had the veterans of Gaul. He hid a fourth line of infantry behind his cavalry, and when Pompey's horsemen charged, it broke them. Pompey fled to Egypt hoping for refuge, and was stabbed to death as he stepped ashore. Caesar now had no equal in the Roman world.",
           "cues": [
             {
               "line": "when Pompey's horsemen charged",
               "event": "pharsalus_cavalry_break",
-              "seconds": 13.35
+              "seconds": 11.66
             },
             {
               "line": "fled to Egypt",
               "event": "pompey_flight_route",
-              "seconds": 17.81
+              "seconds": 15.28
             }
           ],
           "audio": "audio/spotlight_caesar-augustus_-48.mp3",
-          "duration_seconds": 27.77,
-          "voice": "en-GB-RyanNeural",
+          "duration_seconds": 23.62,
+          "voice": "en-US-AndrewMultilingualNeural",
           "event_title": "Pharsalus"
         },
         "-44": {
           "title": "The Ides of March",
-          "script": "Early in 44 BC, Caesar was named dictator for life. To many senators that was a king in all but name. On the Ides of March, the fifteenth, a group of senators led by Brutus and Cassius closed in around him at a Senate meeting in the Theatre of Pompey and stabbed him twenty-three times. They believed they had saved the Republic. But Caesar's will named an heir, his eighteen-year-old great-nephew, Gaius Octavius.",
+          "script": "Early in 44 BC, Caesar was named dictator for life. To many senators that was a king in all but name. On the Ides of March, the fifteenth, a group of senators led by Brutus and Cassius closed in around him at a Senate meeting in the Theatre of Pompey. They stabbed him twenty-three times. They believed they had saved the Republic. But Caesar's will named an heir, his eighteen-year-old great-nephew... Gaius Octavius.",
           "cues": [
             {
               "line": "dictator for life",
               "event": "caesar_dictator_pulse",
-              "seconds": 3.38
+              "seconds": 3.14
             },
             {
               "line": "stabbed him twenty-three times",
               "event": "caesar_assassination",
-              "seconds": 18.86
+              "seconds": 18.5
             },
             {
               "line": "Gaius Octavius",
               "event": "octavian_reveal",
-              "seconds": 29.18
+              "seconds": 28.04
             }
           ],
           "audio": "audio/spotlight_caesar-augustus_-44.mp3",
-          "duration_seconds": 31.73,
-          "voice": "en-GB-RyanNeural",
+          "duration_seconds": 29.81,
+          "voice": "en-US-AndrewMultilingualNeural",
           "event_title": "The Ides of March"
         },
         "-43": {
           "title": "The Second Triumvirate",
-          "script": "The boy no one took seriously raised his own army. In 43 BC Octavian joined Mark Antony and Lepidus in a three-man dictatorship, the Second Triumvirate, with legal power to rule Rome. Their first act was to post lists of enemies who could be killed on sight. Hundreds of senators and some two thousand knights were marked for death. Among them was Cicero, the Republic's greatest voice, whose head and hands were nailed up in the Forum.",
+          "script": "The boy no one took seriously raised his own army. In 43 BC Octavian joined Mark Antony and Lepidus in a three-man dictatorship, the Second Triumvirate, with legal power to rule Rome. Their first act was to post lists of enemies who could be killed on sight. Hundreds of senators and some two thousand knights were marked for death. Among them was Cicero, the Republic's greatest voice... whose head and hands were nailed up in the Forum.",
           "cues": [
             {
               "line": "the Second Triumvirate",
               "event": "triumvirate_three_way_split",
-              "seconds": 10.17
+              "seconds": 9.18
             },
             {
               "line": "lists of enemies",
               "event": "proscriptions_flash",
-              "seconds": 16.34
+              "seconds": 14.61
             }
           ],
           "audio": "audio/spotlight_caesar-augustus_-43.mp3",
-          "duration_seconds": 32.28,
-          "voice": "en-GB-RyanNeural",
+          "duration_seconds": 29.4,
+          "voice": "en-US-AndrewMultilingualNeural",
           "event_title": "The Second Triumvirate and the proscriptions"
         },
         "-42": {
           "title": "Philippi",
-          "script": "October, 42 BC, in northern Greece. Antony and Octavian brought their legions against Caesar's killers. In two battles three weeks apart, Cassius and then Brutus were defeated, and each took his own life. The last great army of Caesar's killers was gone. Now the Roman world was split between Octavian in the West and Antony in the East.",
+          "script": "In northern Greece, in October of 42 BC, Antony and Octavian brought their legions against Caesar's killers. In two battles three weeks apart, Cassius and then Brutus were defeated, and each took his own life. The last great army of Caesar's killers was gone. Now the Roman world was split between Octavian in the West and Antony in the East.",
           "cues": [
             {
               "line": "Cassius and then Brutus were defeated",
               "event": "philippi_defeat",
-              "seconds": 12.38
+              "seconds": 11.17
             },
             {
               "line": "Octavian in the West and Antony in the East",
               "event": "octavian_antony_split",
-              "seconds": 23.79
+              "seconds": 21.61
             }
           ],
           "audio": "audio/spotlight_caesar-augustus_-42.mp3",
-          "duration_seconds": 27.6,
-          "voice": "en-GB-RyanNeural",
+          "duration_seconds": 25.58,
+          "voice": "en-US-AndrewMultilingualNeural",
           "event_title": "Philippi"
         },
         "-30": {
           "title": "Alexandria",
-          "script": "After the defeat at Actium, Octavian's legions closed in on Egypt. In August, 30 BC, Antony fell on his sword. Cleopatra, the last of the Ptolemies, killed herself rather than be paraded through Rome, by the bite of an asp as the story goes. Egypt, with its vast harvests of grain, became Octavian's personal province. He was thirty-two, and he had no rival left.",
+          "script": "After the defeat at Actium, Octavian's legions closed in on Egypt. In August of 30 BC, Antony fell on his sword. Cleopatra, the last of the Ptolemies, killed herself rather than be paraded through Rome. The story goes that it was by the bite of an asp. Egypt, with its vast harvests of grain, became Octavian's personal province. He was thirty-two, and he had no rival left.",
           "cues": [
             {
               "line": "Antony fell on his sword",
               "event": "antony_death",
-              "seconds": 8.1
+              "seconds": 7.76
             },
             {
               "line": "became Octavian's personal province",
               "event": "egypt_annexed",
-              "seconds": 23.13
+              "seconds": 23.12
             }
           ],
           "audio": "audio/spotlight_caesar-augustus_-30.mp3",
-          "duration_seconds": 31.1,
-          "voice": "en-GB-RyanNeural",
+          "duration_seconds": 29.06,
+          "voice": "en-US-AndrewMultilingualNeural",
           "event_title": "Deaths of Antony and Cleopatra"
         },
         "-27": {
           "title": "Augustus",
-          "script": "January, 27 BC. Octavian stood before the Senate and handed back his powers, announcing that the Republic was restored. The Senate gave most of it right back to him, and with it a new name, Augustus, the revered one. He called himself only the first citizen, the princeps. The consuls, the Senate and the elections all carried on. But from now on, one man ruled Rome. The Republic had ended, and the Empire had begun.",
+          "script": "Octavian stood before the Senate in January of 27 BC and handed back his powers, announcing that the Republic was restored. The Senate gave most of it right back to him, and with it a new name, Augustus, the revered one. He called himself only the first citizen, the princeps. The consuls, the Senate and the elections all carried on. But from now on, one man ruled Rome. The Republic had ended... and the Empire had begun.",
           "cues": [
             {
               "line": "handed back his powers",
               "event": "republic_restored_feint",
-              "seconds": 5.82
+              "seconds": 4.5
             },
             {
               "line": "a new name, Augustus",
               "event": "augustus_title",
-              "seconds": 13.83
+              "seconds": 12.14
             },
             {
               "line": "the Empire had begun",
               "event": "republic_to_empire_transition",
-              "seconds": 32.86
+              "seconds": 28.18
             }
           ],
           "audio": "audio/spotlight_caesar-augustus_-27.mp3",
-          "duration_seconds": 35.47,
-          "voice": "en-GB-RyanNeural",
+          "duration_seconds": 29.81,
+          "voice": "en-US-AndrewMultilingualNeural",
           "event_title": "The First Settlement and the name Augustus"
         },
         "14": {
           "title": "Death of Augustus",
-          "script": "August, AD 14, at Nola in southern Italy. Augustus had ruled for over forty years, and almost no one alive remembered the Republic. Suetonius says he boasted that he found Rome a city of brick and left it a city of marble. On his deathbed he asked his friends whether he had played his part well in the comedy of life, and if so, to applaud. Power passed smoothly to his stepson Tiberius. The Empire had outlived its founder.",
+          "script": "At Nola in southern Italy, in August of AD 14, Augustus had ruled for over forty years, and almost no one alive remembered the Republic. Suetonius says he boasted that he found Rome a city of brick and left it a city of marble. On his deathbed he asked his friends whether he had played his part well in the comedy of life, and if so, to applaud. Power passed smoothly to his stepson Tiberius. The Empire had outlived its founder.",
           "cues": [
             {
               "line": "found Rome a city of brick",
               "event": "marble_rome",
-              "seconds": 13.73
+              "seconds": 13.03
             },
             {
               "line": "passed smoothly to his stepson Tiberius",
               "event": "tiberius_succession",
-              "seconds": 26.59
+              "seconds": 25.79
             }
           ],
           "audio": "audio/spotlight_caesar-augustus_14.mp3",
-          "duration_seconds": 33.89,
-          "voice": "en-GB-RyanNeural",
+          "duration_seconds": 31.49,
+          "voice": "en-US-AndrewMultilingualNeural",
           "event_title": "Death of Augustus at Nola"
         }
       }
@@ -665,9 +666,10 @@
       "source": "Suetonius, Divus Julius 32",
       "play_after": "spotlights.caesar-augustus.beats.-49, cue 'and crossed'",
       "audio": "audio/latin_alea-iacta-est.mp3",
-      "duration_seconds": 3.96,
+      "duration_seconds": 2.42,
       "pronunciation": "restored classical, per Militarily Historian",
-      "event_title": "Caesar crosses the Rubicon"
+      "event_title": "Caesar crosses the Rubicon",
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "veni-vidi-vici": {
       "latin": "Vēnī, vīdī, vīcī",
@@ -676,8 +678,9 @@
       "source": "Suetonius, Divus Julius 37; Plutarch, Caesar 50",
       "play_after": "Historian's Zela event (47 BC) in transition-spotlight.json",
       "audio": "audio/latin_veni-vidi-vici.mp3",
-      "duration_seconds": 6.31,
-      "pronunciation": "restored classical, per Militarily Historian"
+      "duration_seconds": 2.23,
+      "pronunciation": "restored classical, per Militarily Historian",
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "quintili-vare": {
       "latin": "Quīntilī Vāre, legiōnēs redde!",
@@ -686,9 +689,10 @@
       "source": "Suetonius, Divus Augustus 23",
       "play_after": "battles.9, right after 'give me back my legions'",
       "audio": "audio/latin_quintili-vare.mp3",
-      "duration_seconds": 6.0,
+      "duration_seconds": 3.82,
       "pronunciation": "restored classical, per Militarily Historian",
-      "event_title": "The Teutoburg disaster"
+      "event_title": "The Teutoburg disaster",
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "kai-su-teknon": {
       "latin": "Kai su, teknon",
@@ -697,9 +701,10 @@
       "source": "Suetonius, Divus Julius 82 (reported as hearsay; disputed)",
       "play_after": "Historian's Ides of March event, optional, flagged disputed",
       "audio": "audio/latin_kai-su-teknon.mp3",
-      "duration_seconds": 3.36,
+      "duration_seconds": 2.06,
       "pronunciation": "restored classical, per Militarily Historian",
-      "event_title": "The Ides of March"
+      "event_title": "The Ides of March",
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "tu-regere": {
       "latin": "Tu regere imperio populos, Romane, memento",
@@ -709,51 +714,52 @@
       "play_after": "title_card, after 'This is the capital of the world', or over the carved title",
       "audio": "audio/latin_tu-regere.mp3",
       "pronunciation": "restored classical",
-      "duration_seconds": 6.79
+      "duration_seconds": 5.74,
+      "voice": "en-US-AndrewMultilingualNeural"
     }
   },
   "title_card": {
     "title": "Arrival in Rome, AD 357",
     "arrival_id": "rome-357",
-    "script": "Spring, AD 357. The emperor Constantius the Second has never seen Rome. He comes down the Via Flaminia from the north, past Ocriculum, and over the Milvian Bridge. Ahead stand the great brick walls of Aurelian, and he passes through the Flaminian Gate. Then Rome opens before you, as it opened before him. The Mausoleum of Augustus, the Pantheon under its roof of gilded bronze, temples crowding every hill. He reaches the Forum of Trajan, and stops, transfixed. The historian Ammianus wrote that there was nothing like it under heaven. This is the capital of the world. And this is how it came to be, from two brothers on the Tiber to the last stand at Constantinople.",
+    "script": "The emperor Constantius the Second has never seen Rome. It is spring, AD 357, and he comes down the Via Flaminia from the north, past Ocriculum, and over the Milvian Bridge. Ahead stand the great brick walls of Aurelian, and he passes through the Flaminian Gate. Then Rome opens before you, as it opened before him. The Mausoleum of Augustus, the Pantheon under its roof of gilded bronze. Temples crowding every hill. He reaches the Forum of Trajan, and stops, transfixed. The historian Ammianus wrote that there was nothing like it under heaven... This is the capital of the world. And this is how it came to be, from two brothers on the Tiber to the last stand at Constantinople.",
     "cues": [
       {
         "line": "over the Milvian Bridge",
         "event": "milvian_bridge",
-        "seconds": 12.17
+        "seconds": 11.91
       },
       {
         "line": "the great brick walls of Aurelian",
         "event": "walls_reveal",
-        "seconds": 15.46,
+        "seconds": 14.22,
         "monument": "Aurelian Walls and Porta Flaminia"
       },
       {
         "line": "Then Rome opens before you",
         "event": "rome_reveal",
-        "seconds": 20.78
+        "seconds": 19.46
       },
       {
         "line": "the Pantheon under its roof",
         "event": "pantheon_reveal",
-        "seconds": 27.45,
+        "seconds": 25.7,
         "monument": "Pantheon"
       },
       {
         "line": "He reaches the Forum of Trajan",
         "event": "trajans_forum_reveal",
-        "seconds": 33.15,
+        "seconds": 31.47,
         "monument": "Forum of Trajan"
       },
       {
         "line": "This is the capital of the world",
         "event": "title_roma_rise",
-        "seconds": 43.12
+        "seconds": 41.14
       },
       {
         "line": "from two brothers on the Tiber",
         "event": "begin_timeline",
-        "seconds": 47.67
+        "seconds": 45.39
       }
     ],
     "source": "Ammianus Marcellinus 16.10 (paraphrased, not quoted)",
@@ -761,107 +767,108 @@
     "previous_scripts": [
       "Imagine you are a traveler, coming up the Appian Way at dawn, in the reign of Hadrian. For miles, the tombs of great families line the road. Ahead, the arches of the aqueducts stride across the plain, carrying whole rivers into the city. Then Rome rises before you. A million people. Marble temples on every hill, the gilded roof of Jupiter's temple blazing on the Capitol, and the vast Colosseum, its arches filled with statues. This is the capital of the world. And this is how it came to be, from two brothers on the Tiber to the last stand at Constantinople."
     ],
-    "duration_seconds": 52.78,
+    "duration_seconds": 49.75,
     "audio": "audio/title_card.mp3",
-    "voice": "en-GB-RyanNeural"
+    "voice": "en-US-AndrewMultilingualNeural"
   },
   "arrivals": {
     "rome-357": {
       "title": "Arrival in Rome, AD 357",
       "arrival_id": "rome-357",
-      "script": "Spring, AD 357. The emperor Constantius the Second has never seen Rome. He comes down the Via Flaminia from the north, past Ocriculum, and over the Milvian Bridge. Ahead stand the great brick walls of Aurelian, and he passes through the Flaminian Gate. Then Rome opens before you, as it opened before him. The Mausoleum of Augustus, the Pantheon under its roof of gilded bronze, temples crowding every hill. He reaches the Forum of Trajan, and stops, transfixed. The historian Ammianus wrote that there was nothing like it under heaven. This is the capital of the world. And this is how it came to be, from two brothers on the Tiber to the last stand at Constantinople.",
+      "script": "The emperor Constantius the Second has never seen Rome. It is spring, AD 357, and he comes down the Via Flaminia from the north, past Ocriculum, and over the Milvian Bridge. Ahead stand the great brick walls of Aurelian, and he passes through the Flaminian Gate. Then Rome opens before you, as it opened before him. The Mausoleum of Augustus, the Pantheon under its roof of gilded bronze. Temples crowding every hill. He reaches the Forum of Trajan, and stops, transfixed. The historian Ammianus wrote that there was nothing like it under heaven... This is the capital of the world. And this is how it came to be, from two brothers on the Tiber to the last stand at Constantinople.",
       "cues": [
         {
           "line": "over the Milvian Bridge",
           "event": "milvian_bridge",
-          "seconds": 12.17
+          "seconds": 11.91
         },
         {
           "line": "the great brick walls of Aurelian",
           "event": "walls_reveal",
-          "seconds": 15.46,
+          "seconds": 14.22,
           "monument": "Aurelian Walls and Porta Flaminia"
         },
         {
           "line": "Then Rome opens before you",
           "event": "rome_reveal",
-          "seconds": 20.78
+          "seconds": 19.46
         },
         {
           "line": "the Pantheon under its roof",
           "event": "pantheon_reveal",
-          "seconds": 27.45,
+          "seconds": 25.7,
           "monument": "Pantheon"
         },
         {
           "line": "He reaches the Forum of Trajan",
           "event": "trajans_forum_reveal",
-          "seconds": 33.15,
+          "seconds": 31.47,
           "monument": "Forum of Trajan"
         },
         {
           "line": "This is the capital of the world",
           "event": "title_roma_rise",
-          "seconds": 43.12
+          "seconds": 41.14
         },
         {
           "line": "from two brothers on the Tiber",
           "event": "begin_timeline",
-          "seconds": 47.67
+          "seconds": 45.39
         }
       ],
       "source": "Ammianus Marcellinus 16.10 (paraphrased, not quoted)",
       "audio": "audio/arrival_rome-357.mp3",
-      "duration_seconds": 52.78,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 49.75,
+      "voice": "en-US-AndrewMultilingualNeural"
     },
     "constantinople-987": {
       "title": "Arrival at Constantinople, c. 987",
       "arrival_id": "constantinople-987",
-      "script": "Constantinople, around the year 987. Envoys from Prince Vladimir of Kiev have been sent out to find the true faith. They come down the Dnieper, across the Black Sea and through the Bosporus, past sea walls and palaces, into the harbours of the Golden Horn, and the greatest city in Christendom rises around them. Then they are led into the Great Church, Hagia Sophia. A dome that seems to hang from heaven on a golden chain. Light pouring through forty windows onto walls of gold mosaic. They reported home: We knew not whether we were in heaven or on earth. Soon after, Vladimir and his people were baptized, and the faith of the Romans had spread to the Rus.",
+      "script": "Envoys from Prince Vladimir of Kiev have been sent out to find the true faith. Around the year 987 they come down the Dnieper, across the Black Sea and through the Bosporus, past sea walls and palaces, into the harbours of the Golden Horn... and Constantinople, the greatest city in Christendom, rises around them. Then they are led into the Great Church, Hagia Sophia. A dome that seems to hang from heaven on a golden chain. Light pouring through forty windows onto walls of gold mosaic. They reported home: ... We knew not whether we were in heaven or on earth. Soon after, Vladimir and his people were baptized, and the faith of the Romans had spread to the Rus.",
       "cues": [
         {
           "line": "come down the Dnieper",
           "event": "dnieper_route",
-          "seconds": 10.56
+          "seconds": 8.07
         },
         {
           "line": "through the Bosporus",
           "event": "bosporus_reveal",
-          "seconds": 13.42
+          "seconds": 11.03
         },
         {
           "line": "into the harbours of the Golden Horn",
           "event": "golden_horn_reveal",
-          "seconds": 16.95
+          "seconds": 14.78
         },
         {
           "line": "the Great Church, Hagia Sophia",
           "event": "hagia_sophia_reveal",
           "monument": "Hagia Sophia",
-          "seconds": 24.47
+          "seconds": 22.8
         },
         {
           "line": "A dome that seems to hang",
           "event": "dome_reveal",
           "monument": "Hagia Sophia",
-          "seconds": 27.99
+          "seconds": 25.71
         },
         {
           "line": "We knew not whether",
           "event": "quote_card",
-          "seconds": 38.54
+          "seconds": 35.01
         },
         {
           "line": "Vladimir and his people were baptized",
           "event": "baptism_rus",
-          "seconds": 43.44
+          "seconds": 39.32
         }
       ],
       "source": "Russian Primary Chronicle (short quote); dome image after Procopius, Buildings 1.1",
       "audio": "audio/arrival_constantinople-987.mp3",
-      "duration_seconds": 49.7,
-      "voice": "en-GB-RyanNeural"
+      "duration_seconds": 45.17,
+      "voice": "en-US-AndrewMultilingualNeural"
     }
-  }
+  },
+  "_voice_note": "Re-recorded dry (no echo, no pitch shift) in en-US-AndrewMultilingualNeural at -5% from voice-scripts-spoken.json; cue seconds measured from the new audio."
 }

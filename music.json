@@ -1,0 +1,20 @@
+{
+  "tracks": {
+    "era_founding-legend": "music/era_founding-legend.mp3",
+    "era_kingdom": "music/era_kingdom.mp3",
+    "era_early-republic": "music/era_early-republic.mp3",
+    "era_mediterranean-expansion": "music/era_mediterranean-expansion.mp3",
+    "era_late-republic": "music/era_late-republic.mp3",
+    "era_principate": "music/era_principate.mp3",
+    "era_crisis": "music/era_crisis.mp3",
+    "era_tetrarchy-constantine": "music/era_tetrarchy-constantine.mp3",
+    "era_western-fall": "music/era_western-fall.mp3",
+    "era_justinian": "music/era_justinian.mp3",
+    "era_middle-byzantine": "music/era_middle-byzantine.mp3",
+    "era_late-byzantine": "music/era_late-byzantine.mp3",
+    "battle": "music/battle.mp3",
+    "title": "music/title.mp3",
+    "arrival_constantinople": "music/arrival_constantinople.mp3"
+  },
+  "volume": 0.33
+}

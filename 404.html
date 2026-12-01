@@ -226,6 +226,7 @@ input[type=range] {
 .nav-play { display: flex; gap: 6px; align-items: center; }
 .nav-play button { min-width: 56px; }
 #btnMute.active { color: var(--gold); border-color: var(--gold); }
+#btnMusic.active { color: var(--gold); border-color: var(--gold); }
 
 /* Imperial bookends, letterbox, marble, gold type — performant CSS only */
 :root {
@@ -702,6 +703,8 @@ body.title-mode { background: #66023C; }
   <button class="skip-btn" id="skipBtn" type="button">Skip scene</button>
   <div id="voiceLine"></div>
   <audio id="voiceAudio" preload="none"></audio>
+  <audio id="musicA" preload="none" loop playsinline></audio>
+  <audio id="musicB" preload="none" loop playsinline></audio>
 
   <div class="dock">
     <div class="ctrl">
@@ -717,6 +720,7 @@ body.title-mode { background: #66023C; }
         <button type="button" data-speed="10">10×</button>
       </div>
       <button type="button" id="btnMute">Mute</button>
+      <button type="button" id="btnMusic">Music</button>
       <button type="button" id="btnReplay">Replay</button>
       <div class="spacer"></div>
     </div>
@@ -17930,6 +17934,491 @@ body.title-mode { background: #66023C; }
     const rs = $("#btnRestart");
     if (rs) rs.addEventListener("click", restartAtlas);
   }
+
+  /* ---------- background music ---------- */
+  var ERA_MUSIC_IDS = ["founding-legend","kingdom","early-republic","mediterranean-expansion","late-republic","principate","crisis","tetrarchy-constantine","western-fall","justinian","middle-byzantine","late-byzantine"];
+  var MUSIC_XFADE_MS = 2500, MUSIC_BASE = 0.33, MUSIC_LS = "roma-atlas-music";
+
+  function defaultMusicManifest() {
+    var tracks = { battle: "music/battle.mp3", title: "music/title.mp3", arrival_constantinople: "music/arrival_constantinople.mp3" };
+    ERA_MUSIC_IDS.forEach(function (id) { tracks["era_" + id] = "music/era_" + id + ".mp3"; });
+    return { tracks: tracks, volume: MUSIC_BASE };
+  }
+  function readMusicPref() {
+    try {
+      var v = localStorage.getItem(MUSIC_LS);
+      if (v === "0" || v === "false") return false;
+      if (v === "1" || v === "true") return true;
+    } catch (e) {}
+    return true;
+  }
+  function saveMusicPref() {
+    try { localStorage.setItem(MUSIC_LS, state.musicOn ? "1" : "0"); } catch (e) {}
+  }
+
+  state.musicOn = readMusicPref();
+  state.musicVolume = MUSIC_BASE;
+  state.musicUnlocked = false;
+  state.musicManifest = defaultMusicManifest();
+  state.musicTrack = null;
+  state.voicePending = false;
+  state.musicDuckDb = -22;
+  state.musicDuckInMs = 600;
+  state.musicDuckOutMs = 1200;
+
+  function ensureMusicEls() {
+    var a = $("#musicA"), b = $("#musicB");
+    if (!a) { a = document.createElement("audio"); a.id = "musicA"; a.preload = "none"; a.loop = true; (document.body || document.documentElement).appendChild(a); }
+    if (!b) { b = document.createElement("audio"); b.id = "musicB"; b.preload = "none"; b.loop = true; (document.body || document.documentElement).appendChild(b); }
+    a.loop = true; b.loop = true;
+    a.setAttribute("playsinline", ""); b.setAttribute("playsinline", "");
+    return [a, b];
+  }
+  var _mEls = ensureMusicEls();
+  var musicCh = [{ el: _mEls[0], gain: 0 }, { el: _mEls[1], gain: 0 }];
+  var musicFront = 0, musicFade = null, musicDuck = { value: 0, from: 0, to: 0, t0: 0, dur: 600 }, musicMixRaf = 0;
+  var musicMissing = {}, musicLoadGen = 0;
+
+  function hintTrack(block) {
+    if (!block || typeof block !== "object") return null;
+    var t = block.track || block.file || block.src || block.audio || block.clip || block.path;
+    return (typeof t === "string" && t) ? t : null;
+  }
+  function hintVolume(block) {
+    if (!block || typeof block !== "object") return null;
+    var v = block.volume != null ? block.volume : block.gain;
+    if (v != null && isFinite(+v)) return Math.max(0, Math.min(1, +v));
+    return null;
+  }
+  function musicBlockFor(key) {
+    var g = (state.eraStyleGlobal && state.eraStyleGlobal.music) || {};
+    if (!key) return g;
+    if (key === "battle") return g.battle || null;
+    if (key === "title" || key === "arrival_constantinople") return g[key] || g.title || null;
+    if (key.indexOf("era_") === 0) {
+      var st = (state.eraStyles && state.eraStyles[key.slice(4)]) || {};
+      return st.music || null;
+    }
+    return null;
+  }
+  function applyMusicStyleHints() {
+    var g = (state.eraStyleGlobal && state.eraStyleGlobal.music) || {};
+    var d = g.ducking || {};
+    var db = d.level_under_narration_db;
+    if (Array.isArray(db) && db.length) {
+      var nums = db.map(Number).filter(isFinite);
+      if (nums.length) state.musicDuckDb = (Math.min.apply(null, nums) + Math.max.apply(null, nums)) / 2;
+    } else if (db != null && isFinite(+db)) state.musicDuckDb = +db;
+    if (d.fade_down_when_clip_starts_s != null && isFinite(+d.fade_down_when_clip_starts_s)) state.musicDuckInMs = Math.max(0, +d.fade_down_when_clip_starts_s * 1000);
+    if (d.fade_back_s != null && isFinite(+d.fade_back_s)) state.musicDuckOutMs = Math.max(0, +d.fade_back_s * 1000);
+  }
+  function baseMusicVol() {
+    var key = state.musicTrack || desiredMusicTrack();
+    var v = hintVolume(musicBlockFor(key));
+    if (v != null) return v;
+    return state.musicVolume;
+  }
+  function musicEffVol() {
+    var base = baseMusicVol();
+    var db = state.musicDuckDb != null ? state.musicDuckDb : -22;
+    // db is the music level relative to the narration (beds ~-18.4 LUFS, voice ~-16.6 LUFS)
+    var ducked = Math.min(base, Math.pow(10, (db + 1.8) / 20));
+    return base + (ducked - base) * musicDuck.value;
+  }
+  function applyMusicVol() {
+    var ev = state.musicUnlocked ? musicEffVol() : 0;
+    musicCh.forEach(function (ch) {
+      var v = ev * ch.gain;
+      if (v < 0) v = 0;
+      if (v > 1) v = 1;
+      try { ch.el.volume = v; } catch (e) {}
+      if (ch.gain <= 0.0001 && v <= 0.0001 && !ch.el.paused) {
+        try { ch.el.pause(); } catch (e2) {}
+      }
+    });
+  }
+  function tickMusicMix(now) {
+    var busy = false;
+    if (musicFade) {
+      var t = Math.min(1, (now - musicFade.t0) / musicFade.dur);
+      if (musicFade.toSilent) {
+        musicFade.out.gain = musicFade.out0 * (1 - t);
+        musicFade.in.gain = musicFade.in0 * (1 - t);
+        if (t >= 1) {
+          musicFade.out.gain = 0;
+          musicFade.in.gain = 0;
+          try { musicFade.out.el.pause(); } catch (e) {}
+          try { musicFade.in.el.pause(); } catch (e2) {}
+          musicFade = null;
+        } else busy = true;
+      } else {
+        var k = t;
+        musicFade.out.gain = musicFade.out0 * Math.cos(k * Math.PI / 2);
+        musicFade.in.gain = musicFade.in0 + (1 - musicFade.in0) * Math.sin(k * Math.PI / 2);
+        if (t >= 1) {
+          musicFade.out.gain = 0;
+          musicFade.in.gain = 1;
+          try { if (!musicFade.out.el.paused) musicFade.out.el.pause(); } catch (e) {}
+          musicFront = musicFade.inIdx;
+          musicFade = null;
+        } else busy = true;
+      }
+    }
+    if (musicDuck.to !== musicDuck.value) {
+      var td = Math.min(1, (now - musicDuck.t0) / Math.max(1, musicDuck.dur));
+      musicDuck.value = musicDuck.from + (musicDuck.to - musicDuck.from) * td;
+      if (td >= 1) musicDuck.value = musicDuck.to;
+      else busy = true;
+    }
+    applyMusicVol();
+    musicMixRaf = busy ? requestAnimationFrame(tickMusicMix) : 0;
+  }
+  function kickMusicMix() {
+    if (!musicMixRaf) musicMixRaf = requestAnimationFrame(tickMusicMix);
+  }
+  function setMusicDuck(on) {
+    var to = on ? 1 : 0;
+    if (musicDuck.to === to && Math.abs(musicDuck.value - to) < 0.001) return;
+    musicDuck.from = musicDuck.value;
+    musicDuck.to = to;
+    musicDuck.dur = on ? (state.musicDuckInMs || 600) : (state.musicDuckOutMs || 1200);
+    musicDuck.t0 = performance.now();
+    kickMusicMix();
+  }
+  function narrationPlaying() {
+    var a = $("#voiceAudio");
+    if (state.muted || !a) return false;
+    if (state.voicePending) return true;
+    return !a.paused && !a.ended && !!a.src;
+  }
+  function syncMusicDuck() { setMusicDuck(narrationPlaying()); }
+
+  function musicUrl(key) {
+    if (!key) return null;
+    var tracks = (state.musicManifest && state.musicManifest.tracks) || {};
+    var hint = hintTrack(musicBlockFor(key));
+    if (hint) return hint;
+    if (tracks[key]) return String(tracks[key]);
+    if (key.indexOf("era_") === 0 || key === "battle" || key === "title" || key === "arrival_constantinople") return "music/" + key + ".mp3";
+    return null;
+  }
+  function desiredMusicTrack() {
+    if (!state.musicOn) return null;
+    if (state.battleAnim) return "battle";
+    var arr = state.arrivalAnim && state.arrivalAnim.arr;
+    if (arr && arr.id === "constantinople-987") return "arrival_constantinople";
+    if (arr || state.titleActive || document.body.classList.contains("title-mode") || document.body.classList.contains("title-flying")) return "title";
+    var era = (typeof eraAt === "function" && eraAt(state.year)) || null;
+    if (era && era.id) return "era_" + era.id;
+    return null;
+  }
+  function activeMusicCh() {
+    return musicFade && !musicFade.toSilent ? musicFade.in : musicCh[musicFront];
+  }
+
+  function startMusicCrossfade(toCh, fromCh) {
+    if (toCh === fromCh) {
+      toCh.gain = Math.max(toCh.gain, 0.0001);
+      musicFade = { t0: performance.now(), dur: 700, out: musicCh[1 - musicCh.indexOf(toCh)], out0: 0, in: toCh, in0: toCh.gain, inIdx: musicCh.indexOf(toCh) };
+    } else {
+      musicFade = {
+        t0: performance.now(),
+        dur: (fromCh.gain <= 0.0001) ? 700 : MUSIC_XFADE_MS,
+        out: fromCh, out0: fromCh.gain,
+        in: toCh, in0: toCh.gain, inIdx: musicCh.indexOf(toCh)
+      };
+    }
+    kickMusicMix();
+    try {
+      toCh.el.volume = Math.max(0, musicEffVol() * toCh.gain);
+      var p = toCh.el.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function srcMatches(el, url) {
+    if (!el || !url) return false;
+    var s = el.getAttribute("src") || "";
+    if (s === url) return true;
+    try {
+      if (el.currentSrc === url) return true;
+      if (url.indexOf("://") < 0 && url.indexOf("data:") !== 0 && el.currentSrc && el.currentSrc.indexOf(url) !== -1) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function tryStartBed(key, url, gen) {
+    var cur = activeMusicCh();
+    if (cur.el.getAttribute("data-music-key") === key && cur.gain > 0.05) return;
+    var back = cur === musicCh[0] ? musicCh[1] : musicCh[0];
+    function fail() {
+      if (gen !== musicLoadGen) return;
+      if (!musicMissing[url]) { musicMissing[url] = true; console.warn("music missing", url); }
+      if (cur.gain <= 0.0001) {
+        state.musicTrack = null;
+        post("rome-atlas/music", { track: null });
+      }
+    }
+    function ok() {
+      if (gen !== musicLoadGen) return;
+      back.el.setAttribute("data-music-key", key);
+      startMusicCrossfade(back, cur);
+      if (state.musicTrack !== key) {
+        state.musicTrack = key;
+        post("rome-atlas/music", { track: key });
+      }
+    }
+    if (musicMissing[url]) { fail(); return; }
+    if (srcMatches(back.el, url) && back.el.readyState >= 2) { ok(); return; }
+    var settled = false;
+    var onOk = function () {
+      if (settled) return;
+      settled = true;
+      back.el.removeEventListener("canplay", onOk);
+      back.el.removeEventListener("error", onErr);
+      ok();
+    };
+    var onErr = function () {
+      if (settled) return;
+      settled = true;
+      back.el.removeEventListener("canplay", onOk);
+      back.el.removeEventListener("error", onErr);
+      fail();
+    };
+    back.el.addEventListener("canplay", onOk);
+    back.el.addEventListener("error", onErr);
+    try {
+      back.el.loop = true;
+      back.el.src = url;
+      back.el.load();
+    } catch (e) { onErr(); }
+  }
+
+  function fadeMusicOut() {
+    musicLoadGen += 1;
+    var cur = musicCh[musicFront];
+    var other = musicCh[1 - musicFront];
+    musicFade = {
+      t0: performance.now(), dur: 600, toSilent: true,
+      out: cur, out0: cur.gain,
+      in: other, in0: other.gain, inIdx: musicFront
+    };
+    kickMusicMix();
+    if (state.musicTrack != null) {
+      state.musicTrack = null;
+      post("rome-atlas/music", { track: null });
+    }
+  }
+
+  function syncMusicBed() {
+    if (!state.musicOn || !state.musicUnlocked) return;
+    var key = desiredMusicTrack();
+    if (!key) return;
+    var url = musicUrl(key);
+    if (!url) return;
+    var cur = activeMusicCh();
+    if (state.musicTrack === key && cur.gain > 0.05 && cur.el.getAttribute("data-music-key") === key) return;
+    musicLoadGen += 1;
+    tryStartBed(key, url, musicLoadGen);
+  }
+
+  function unlockMusic() {
+    if (state.musicUnlocked) { syncMusicBed(); return; }
+    state.musicUnlocked = true;
+    musicCh.forEach(function (ch) {
+      try {
+        var p = ch.el.play();
+        if (p && p.catch) p.catch(function () {});
+        if (ch.gain <= 0) ch.el.pause();
+      } catch (e) {}
+    });
+    syncMusicBed();
+  }
+
+  function syncMusicUI() {
+    var btn = $("#btnMusic");
+    if (!btn) return;
+    btn.classList.toggle("active", !state.musicOn);
+    btn.textContent = state.musicOn ? "Music" : "Music off";
+    btn.setAttribute("aria-pressed", state.musicOn ? "true" : "false");
+  }
+
+  function loadMusic(obj) {
+    if (!obj || typeof obj !== "object") return state.musicManifest;
+    if (!state.musicManifest) state.musicManifest = defaultMusicManifest();
+    if (obj.tracks && typeof obj.tracks === "object") {
+      Object.keys(obj.tracks).forEach(function (k) {
+        if (typeof obj.tracks[k] === "string") state.musicManifest.tracks[k] = obj.tracks[k];
+      });
+    }
+    Object.keys(obj).forEach(function (k) {
+      if (k === "tracks" || k === "volume") return;
+      if (typeof obj[k] === "string") state.musicManifest.tracks[k] = obj[k];
+    });
+    if (obj.volume != null && isFinite(+obj.volume)) {
+      state.musicVolume = Math.max(0, Math.min(1, +obj.volume));
+      state.musicManifest.volume = state.musicVolume;
+      applyMusicVol();
+    }
+    if (state.musicUnlocked && state.musicOn) {
+      var cur = activeMusicCh();
+      var key = state.musicTrack || desiredMusicTrack();
+      var url = musicUrl(key);
+      if (key && url && !srcMatches(cur.el, url)) {
+        state.musicTrack = null;
+        cur.el.removeAttribute("data-music-key");
+      }
+      syncMusicBed();
+    }
+    return state.musicManifest;
+  }
+
+  var _loadEraStylesM = loadEraStyles;
+  loadEraStyles = function (obj) {
+    var r = _loadEraStylesM(obj);
+    applyMusicStyleHints();
+    if (state.musicUnlocked && state.musicOn) syncMusicBed();
+    return r;
+  };
+
+  syncMusicUI();
+
+  var _getOptionsM = getOptions;
+  getOptions = function () {
+    var o = _getOptionsM();
+    o.music = !!state.musicOn;
+    o.musicVolume = state.musicVolume;
+    return o;
+  };
+  var _setOptionsM = setOptions;
+  setOptions = function (o) {
+    var musicTouched = false;
+    if (o && typeof o === "object") {
+      if (o.musicVolume != null && isFinite(+o.musicVolume)) {
+        state.musicVolume = Math.max(0, Math.min(1, +o.musicVolume));
+        state.musicManifest.volume = state.musicVolume;
+        musicTouched = true;
+      }
+      if (o.music != null) {
+        state.musicOn = !!o.music;
+        saveMusicPref();
+        musicTouched = true;
+      }
+    }
+    _setOptionsM(o);
+    syncMusicUI();
+    if (musicTouched) {
+      if (!state.musicOn) fadeMusicOut();
+      else { applyMusicVol(); syncMusicBed(); }
+    } else applyMusicVol();
+    return getOptions();
+  };
+  var _syncSettingsUIM = syncSettingsUI;
+  syncSettingsUI = function () { _syncSettingsUIM(); syncMusicUI(); };
+
+  var _beginTitleM = beginTitle;
+  beginTitle = function () { unlockMusic(); return _beginTitleM(); };
+  var _showTitleM = showTitleScreen;
+  showTitleScreen = function () { var r = _showTitleM(); if (state.musicUnlocked) syncMusicBed(); return r; };
+  var _finishTitleM = finishTitle;
+  finishTitle = function (startEra) { unlockMusic(); var r = _finishTitleM(startEra); syncMusicBed(); return r; };
+  var _restartM = restartAtlas;
+  restartAtlas = function () { var r = _restartM(); if (state.musicUnlocked) syncMusicBed(); return r; };
+  var _playArrivalM = playArrival;
+  playArrival = function (idOrYear, opts) { var r = _playArrivalM(idOrYear, opts); if (r && state.musicUnlocked) syncMusicBed(); return r; };
+  var _finishArrivalM = finishArrival;
+  finishArrival = function () { var r = _finishArrivalM(); syncMusicBed(); return r; };
+  var _playBattleM = playBattle;
+  playBattle = function (idOrYear, opts) { var r = _playBattleM(idOrYear, opts); if (r) syncMusicBed(); return r; };
+  var _skipBattleM = skipBattle;
+  skipBattle = function (silent) { var r = _skipBattleM(silent); syncMusicBed(); return r; };
+  var _updateBattleAnimM = updateBattleAnim;
+  updateBattleAnim = function (now) {
+    var had = !!state.battleAnim;
+    _updateBattleAnimM(now);
+    if (had !== !!state.battleAnim) syncMusicBed();
+  };
+  var _setYearM = setYear;
+  setYear = function (y, opts) {
+    var prev = ((typeof eraAt === "function" && eraAt(state.year)) || {}).id;
+    var r = _setYearM(y, opts);
+    var next = ((typeof eraAt === "function" && eraAt(state.year)) || {}).id;
+    if (prev !== next) syncMusicBed();
+    return r;
+  };
+  var _tryPlayClipM = tryPlayClip;
+  tryPlayClip = function (candidates, done) {
+    state.voicePending = !!(candidates && candidates.length && !state.muted);
+    if (state.voicePending) syncMusicDuck();
+    return _tryPlayClipM(candidates, function (ok) {
+      if (!ok) state.voicePending = false;
+      syncMusicDuck();
+      if (done) done(ok);
+    });
+  };
+
+  (function hookVoiceDuck() {
+    var audio = $("#voiceAudio");
+    if (!audio || audio.__musicDuckHooked) return;
+    audio.__musicDuckHooked = true;
+    ["play", "playing"].forEach(function (ev) {
+      audio.addEventListener(ev, function () { state.voicePending = false; syncMusicDuck(); });
+    });
+    ["pause", "ended", "error", "emptied"].forEach(function (ev) {
+      audio.addEventListener(ev, function () {
+        if (ev === "pause" && state.voicePending) return;
+        if (ev !== "pause") state.voicePending = false;
+        syncMusicDuck();
+      });
+    });
+  })();
+
+  var _loadAllM = loadAll;
+  loadAll = async function () {
+    await _loadAllM();
+    var inlineM = readInline("music");
+    if (inlineM) loadMusic(inlineM);
+    try {
+      var m = await tryFetch("music.json");
+      if (m) loadMusic(m);
+    } catch (err) {}
+  };
+
+  if ((function () {
+    try {
+      var q = parseQuery();
+      return !!(q.notitle || q.year || q.previewBattle || q.battle);
+    } catch (e) { return false; }
+  })()) document.body.classList.remove("title-mode", "title-flying");
+
+  function onFirstMusicGesture() {
+    var ts = $("#titleScreen");
+    var titleUp = document.body.classList.contains("title-mode") && !state.titlePlaying && ts && !ts.classList.contains("off") && !ts.classList.contains("hiding");
+    if (titleUp) return;
+    unlockMusic();
+  }
+  document.addEventListener("pointerdown", onFirstMusicGesture, true);
+  document.addEventListener("click", onFirstMusicGesture, true);
+  var musicBtn = $("#btnMusic");
+  if (musicBtn) {
+    musicBtn.addEventListener("click", function () {
+      var turnOn = !state.musicOn;
+      if (turnOn) unlockMusic();
+      setOptions({ music: turnOn });
+    });
+  }
+  window.addEventListener("message", function (e) {
+    var m = e && e.data;
+    if (!m || typeof m !== "object") return;
+    var t = String(m.type || m.action || "").replace(/^rome-atlas\//, "");
+    if (t === "loadMusic") loadMusic(m.data || m.music || m);
+  });
+
+  window.RomeAtlas.setOptions = setOptions;
+  window.RomeAtlas.getOptions = getOptions;
+  window.RomeAtlas.loadMusic = loadMusic;
+  window.RomeAtlas.playArrival = playArrival;
+  window.RomeAtlas.restart = restartAtlas;
 
   window.RomeAtlas.playArrival = playArrival;
   window.RomeAtlas.loadArrivals = loadArrivals;
