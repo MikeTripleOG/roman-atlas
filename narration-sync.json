@@ -1,0 +1,6882 @@
+{
+  "_notes": "Timed map actions for Roma: The Roman Atlas. Actions fire from audio.currentTime while a narration clip plays. Arrivals and the title keep their existing cue-sync camera; this file adds pulses/labels and (for eras and spotlights) camera moves, route drawing, border morph and battle pin flashes. Battles include interpolated phase times so units stay locked to the voice. Disputed sites use the engine's dashed/hatched style.",
+  "_method": "Primary timings: voice-timings.json (word starts measured from the Andrew recordings). Cross-check: faster-whisper base.en with word_timestamps, snapped onto the known script and cue lines. Places, dates and disputed flags come from narration-cues.json when present; otherwise from battles.json, routes.json, arrivals.json and a hand gazetteer.",
+  "_historian": "/workspace/rome-atlas/narration-cues.json",
+  "version": 1,
+  "clips": {
+    "era:founding-legend": {
+      "id": "era:founding-legend",
+      "kind": "era",
+      "audio": "audio/era_founding-legend.mp3",
+      "duration": 29.09,
+      "title": "The Twins",
+      "era": "founding-legend",
+      "year": null,
+      "actions": [
+        {
+          "t": 0.83,
+          "type": "pulse",
+          "lon": 12.48,
+          "lat": 41.89,
+          "label": "Rome",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "rome"
+        },
+        {
+          "t": 2.11,
+          "type": "fly_to",
+          "label": "Rome, the Palatine",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "two brothers",
+          "reanchored": true,
+          "lat": 41.8878,
+          "lon": 12.4868,
+          "scale": 78
+        },
+        {
+          "t": 2.11,
+          "type": "pulse",
+          "label": "Rome, the Palatine",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "two brothers",
+          "reanchored": true,
+          "lat": 41.8878,
+          "lon": 12.4868,
+          "scale": 78
+        },
+        {
+          "t": 3.57,
+          "type": "person",
+          "names": [
+            "Romulus",
+            "Remus"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 9.55,
+          "type": "fly_to",
+          "label": "the Tiber",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "cast into the Tiber",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 130
+        },
+        {
+          "t": 9.55,
+          "type": "pulse",
+          "label": "the Tiber",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "cast into the Tiber",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 130
+        },
+        {
+          "t": 15.3,
+          "type": "pin",
+          "label": "Palatine Hill",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Palatine Hill",
+          "reanchored": true,
+          "lat": 41.8878,
+          "lon": 12.4868,
+          "scale": 155
+        },
+        {
+          "t": 17.74,
+          "type": "pulse",
+          "label": "the she-wolf",
+          "ms": 4200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a she-wolf found them",
+          "reanchored": false,
+          "lat": 41.8878,
+          "lon": 12.4868,
+          "scale": 155
+        },
+        {
+          "t": 20.33,
+          "type": "label",
+          "label": "Faustulus, the shepherd",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a shepherd raised them",
+          "reanchored": true,
+          "lat": 41.8878,
+          "lon": 12.4868,
+          "scale": 130
+        },
+        {
+          "t": 24.72,
+          "type": "pulse",
+          "label": "a city of their own",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "found a city of their own",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 26.55,
+          "type": "label",
+          "label": "they could not agree",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "couldn't agree on where",
+          "reanchored": true,
+          "lat": 41.8878,
+          "lon": 12.4868,
+          "scale": 78
+        }
+      ],
+      "border": {
+        "startYear": -800,
+        "endYear": -753,
+        "cues": []
+      },
+      "phases": null,
+      "counts": {
+        "pulse": 5,
+        "fly_to": 2,
+        "person": 1,
+        "pin": 1,
+        "label": 2
+      },
+      "n_actions": 11,
+      "n_words": 83,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "era:kingdom": {
+      "id": "era:kingdom",
+      "kind": "era",
+      "audio": "audio/era_kingdom.mp3",
+      "duration": 34.56,
+      "title": "The Kingdom",
+      "era": "kingdom",
+      "year": null,
+      "actions": [
+        {
+          "t": 0.89,
+          "type": "fly_to",
+          "label": "the Palatine",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the brothers quarreled",
+          "reanchored": true,
+          "lat": 41.8878,
+          "lon": 12.4868,
+          "scale": 130
+        },
+        {
+          "t": 0.89,
+          "type": "pulse",
+          "label": "the Palatine",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the brothers quarreled",
+          "reanchored": true,
+          "lat": 41.8878,
+          "lon": 12.4868,
+          "scale": 130
+        },
+        {
+          "t": 3.78,
+          "type": "person",
+          "names": [
+            "Remus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 7.68,
+          "type": "person",
+          "names": [
+            "Romulus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 7.68,
+          "type": "pulse",
+          "label": "Rome is founded",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Romulus struck him dead",
+          "reanchored": false,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 12.28,
+          "type": "pin",
+          "label": "Rome, 753 BC",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the city took one brother's name: Rome",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 16.54,
+          "type": "pulse",
+          "label": "huts on the Palatine",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "huts on a hill",
+          "reanchored": true,
+          "lat": 41.8878,
+          "lon": 12.4868,
+          "scale": 155
+        },
+        {
+          "t": 20.03,
+          "type": "fly_to",
+          "label": "Latium and its neighbours",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Latins, Sabines and the powerful Etruscans",
+          "reanchored": true,
+          "lat": 41.833,
+          "lon": 12.481,
+          "scale": 60
+        },
+        {
+          "t": 20.03,
+          "type": "pulse",
+          "label": "Latium and its neighbours",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Latins, Sabines and the powerful Etruscans",
+          "reanchored": true,
+          "lat": 41.833,
+          "lon": 12.481,
+          "scale": 60
+        },
+        {
+          "t": 24.04,
+          "type": "label",
+          "label": "the seven kings",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Seven kings ruled it",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 26.72,
+          "type": "person",
+          "names": [
+            "Tarquin the Proud"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 26.72,
+          "type": "pulse",
+          "label": "509 BC: the last king is driven out",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Tarquin the Proud, was driven out",
+          "reanchored": false,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 130
+        },
+        {
+          "t": 32.36,
+          "type": "label",
+          "label": "no more kings",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "never to be ruled by a king again",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 78
+        }
+      ],
+      "border": {
+        "startYear": -753,
+        "endYear": -509,
+        "cues": []
+      },
+      "phases": null,
+      "counts": {
+        "fly_to": 2,
+        "pulse": 5,
+        "person": 3,
+        "pin": 1,
+        "label": 2
+      },
+      "n_actions": 13,
+      "n_words": 85,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "era:early-republic": {
+      "id": "era:early-republic",
+      "kind": "era",
+      "audio": "audio/era_early-republic.mp3",
+      "duration": 31.9,
+      "title": "The Early Republic",
+      "era": "early-republic",
+      "year": null,
+      "actions": [
+        {
+          "t": 1.57,
+          "type": "pulse",
+          "lon": 12.48,
+          "lat": 41.89,
+          "label": "Rome",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "rome"
+        },
+        {
+          "t": 2.43,
+          "type": "fly_to",
+          "label": "the Republic",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "two consuls each year",
+          "reanchored": true,
+          "lat": 41.8925,
+          "lon": 12.4852,
+          "scale": 130
+        },
+        {
+          "t": 2.43,
+          "type": "pulse",
+          "label": "the Republic",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "two consuls each year",
+          "reanchored": true,
+          "lat": 41.8925,
+          "lon": 12.4852,
+          "scale": 130
+        },
+        {
+          "t": 5.46,
+          "type": "fly_to",
+          "label": "the Senate",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a Senate of its leading families",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 155
+        },
+        {
+          "t": 5.46,
+          "type": "highlight_city",
+          "label": "the Senate",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a Senate of its leading families",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 155
+        },
+        {
+          "t": 14.79,
+          "type": "flyTo",
+          "lon": 3.2,
+          "lat": 46.6,
+          "scale": 95,
+          "ms": 1500,
+          "label": "Gaul",
+          "disputed": false
+        },
+        {
+          "t": 14.79,
+          "type": "pulse",
+          "lon": 3.2,
+          "lat": 46.6,
+          "label": "Gaul",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "gaul"
+        },
+        {
+          "t": 16.42,
+          "type": "flyTo",
+          "lon": 12.52,
+          "lat": 42.018,
+          "scale": 95,
+          "ms": 1500,
+          "label": "the Allia, c. 390 BC",
+          "disputed": false
+        },
+        {
+          "t": 16.42,
+          "type": "fly_to",
+          "label": "the Allia, c. 390 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Allia",
+          "reanchored": true,
+          "lat": 42.018,
+          "lon": 12.52,
+          "scale": 90
+        },
+        {
+          "t": 16.42,
+          "type": "pulse",
+          "label": "the Allia, c. 390 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Allia",
+          "reanchored": true,
+          "lat": 42.018,
+          "lon": 12.52,
+          "scale": 90
+        },
+        {
+          "t": 17.47,
+          "type": "pulse",
+          "label": "the Gallic sack",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "sacked the city",
+          "reanchored": false,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 22.2,
+          "type": "pin",
+          "label": "Latins and Samnites",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Latins and the Samnites",
+          "reanchored": true,
+          "lat": 43.416,
+          "lon": 12.854,
+          "scale": 60
+        },
+        {
+          "t": 25.64,
+          "type": "pin",
+          "label": "Pyrrhus at Heraclea",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the invader Pyrrhus",
+          "reanchored": true,
+          "lat": 40.22,
+          "lon": 16.67,
+          "scale": 60
+        },
+        {
+          "t": 26.26,
+          "type": "person",
+          "names": [
+            "Pyrrhus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 29.25,
+          "type": "territory_expand",
+          "label": "Italy, 270 BC",
+          "ms": 3000,
+          "disputed": false,
+          "note": "By 270 BC almost all of Italy answered to Rome (after the Pyrrhic War).",
+          "source": "historian",
+          "phrase": "almost all of Italy answered to Rome",
+          "reanchored": false,
+          "lat": 40.978,
+          "lon": 14.462,
+          "scale": 45,
+          "year": -270,
+          "territory": "peninsular Italy"
+        }
+      ],
+      "border": {
+        "startYear": -509,
+        "endYear": -264,
+        "cues": [
+          {
+            "t": 29.25,
+            "year": -270,
+            "label": "Italy, 270 BC",
+            "note": "By 270 BC almost all of Italy answered to Rome (after the Pyrrhic War).",
+            "source": "historian",
+            "mode": "expand"
+          }
+        ]
+      },
+      "phases": null,
+      "counts": {
+        "pulse": 5,
+        "fly_to": 3,
+        "highlight_city": 1,
+        "flyTo": 2,
+        "pin": 2,
+        "person": 1,
+        "territory_expand": 1
+      },
+      "n_actions": 15,
+      "n_words": 77,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 0.987,
+      "whisper_weak": false
+    },
+    "era:mediterranean-expansion": {
+      "id": "era:mediterranean-expansion",
+      "kind": "era",
+      "audio": "audio/era_mediterranean-expansion.mp3",
+      "duration": 27.82,
+      "title": "Conquest of the Mediterranean",
+      "era": "mediterranean-expansion",
+      "year": null,
+      "actions": [
+        {
+          "t": 0.11,
+          "type": "pulse",
+          "lon": 12.48,
+          "lat": 41.89,
+          "label": "Rome",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "rome"
+        },
+        {
+          "t": 0.47,
+          "type": "territory_expand",
+          "label": "Sicily, 264 BC",
+          "ms": 2500,
+          "disputed": false,
+          "note": "First Punic War begins, 264 BC: Rome crosses into Sicily.",
+          "source": "historian",
+          "phrase": "crossed into Sicily",
+          "reanchored": false,
+          "lat": 38.219,
+          "lon": 15.241,
+          "scale": 45,
+          "year": -264,
+          "territory": "Sicily"
+        },
+        {
+          "t": 4.95,
+          "type": "fly_to",
+          "label": "Carthage",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Carthage, the great sea power",
+          "reanchored": true,
+          "lat": 36.853,
+          "lon": 10.323,
+          "scale": 78
+        },
+        {
+          "t": 4.95,
+          "type": "highlight_city",
+          "label": "Carthage",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Carthage, the great sea power",
+          "reanchored": true,
+          "lat": 36.853,
+          "lon": 10.323,
+          "scale": 78
+        },
+        {
+          "t": 7.37,
+          "type": "pulse",
+          "lon": 9.8,
+          "lat": 35.6,
+          "label": "Africa",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "africa"
+        },
+        {
+          "t": 8.49,
+          "type": "label",
+          "label": "the Punic Wars",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Three wars followed",
+          "reanchored": true,
+          "lat": 36.853,
+          "lon": 10.323,
+          "scale": 28
+        },
+        {
+          "t": 10.99,
+          "type": "person",
+          "names": [
+            "Hannibal"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 11.37,
+          "type": "draw_route",
+          "label": "Hannibal over the Alps",
+          "ms": 4000,
+          "disputed": true,
+          "note": "Alpine pass reconstructed via Col du Clapier; Traversette, Mont Cenis and Montgenevre are alternatives.",
+          "source": "historian",
+          "phrase": "marched elephants over the Alps",
+          "reanchored": false,
+          "lat": 45.1675,
+          "lon": 6.9228,
+          "scale": 45,
+          "route": "hannibal-alps-218"
+        },
+        {
+          "t": 11.37,
+          "type": "fly_to",
+          "label": "Hannibal over the Alps",
+          "ms": 2200,
+          "disputed": true,
+          "note": "Alpine pass reconstructed via Col du Clapier; Traversette, Mont Cenis and Montgenevre are alternatives.",
+          "source": "historian",
+          "phrase": "marched elephants over the Alps",
+          "reanchored": false,
+          "lat": 45.1675,
+          "lon": 6.9228,
+          "scale": 45
+        },
+        {
+          "t": 14.17,
+          "type": "draw_route",
+          "label": "Hannibal in Italy",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "fifteen years in Italy",
+          "reanchored": true,
+          "route": "hannibal-italy-cannae"
+        },
+        {
+          "t": 19.76,
+          "type": "pulse",
+          "label": "Carthage destroyed, 146 BC",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Carthage was razed to the ground",
+          "reanchored": false,
+          "lat": 36.853,
+          "lon": 10.323,
+          "scale": 78
+        },
+        {
+          "t": 23.57,
+          "type": "pin",
+          "label": "Corinth, 146 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "Coordinates are the archaeological site at ancient Corinth (WGS84); the project data files name the sack but do not pin the city.",
+          "source": "historian",
+          "phrase": "Corinth fell",
+          "reanchored": true,
+          "lat": 37.906,
+          "lon": 22.88,
+          "scale": 78
+        },
+        {
+          "t": 24.84,
+          "type": "pulse",
+          "lon": 18.0,
+          "lat": 37.0,
+          "label": "the Mediterranean",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "mediterranean"
+        },
+        {
+          "t": 26.53,
+          "type": "territory_expand",
+          "label": "a Roman lake, 146 BC",
+          "ms": 3000,
+          "disputed": false,
+          "note": "In 146 BC Carthage and Corinth both fell; the Mediterranean was becoming a Roman lake.",
+          "source": "historian",
+          "phrase": "a Roman lake",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 28,
+          "year": -146,
+          "territory": "the Mediterranean"
+        }
+      ],
+      "border": {
+        "startYear": -264,
+        "endYear": -133,
+        "cues": [
+          {
+            "t": 0.47,
+            "year": -264,
+            "label": "Sicily, 264 BC",
+            "note": "First Punic War begins, 264 BC: Rome crosses into Sicily.",
+            "source": "historian",
+            "mode": "expand"
+          },
+          {
+            "t": 26.53,
+            "year": -146,
+            "label": "a Roman lake, 146 BC",
+            "note": "In 146 BC Carthage and Corinth both fell; the Mediterranean was becoming a Roman lake.",
+            "source": "historian",
+            "mode": "expand"
+          }
+        ]
+      },
+      "phases": null,
+      "counts": {
+        "pulse": 4,
+        "territory_expand": 2,
+        "fly_to": 2,
+        "highlight_city": 1,
+        "label": 1,
+        "person": 1,
+        "draw_route": 2,
+        "pin": 1
+      },
+      "n_actions": 14,
+      "n_words": 64,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "era:late-republic": {
+      "id": "era:late-republic",
+      "kind": "era",
+      "audio": "audio/era_late-republic.mp3",
+      "duration": 31.18,
+      "title": "The Late Republic",
+      "era": "late-republic",
+      "year": null,
+      "actions": [
+        {
+          "t": 6.22,
+          "type": "fly_to",
+          "label": "Rome, 133 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Tiberius Gracchus",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 130
+        },
+        {
+          "t": 6.22,
+          "type": "person",
+          "names": [
+            "Tiberius Gracchus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 6.22,
+          "type": "pulse",
+          "label": "Rome, 133 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Tiberius Gracchus",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 130
+        },
+        {
+          "t": 7.7,
+          "type": "pulse",
+          "label": "the death of Tiberius Gracchus",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "clubbed to death by senators",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 155
+        },
+        {
+          "t": 9.89,
+          "type": "label",
+          "label": "politics turned violent",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Politics turned violent",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 15.59,
+          "type": "pulse",
+          "lon": 12.48,
+          "lat": 41.89,
+          "label": "Rome",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "rome"
+        },
+        {
+          "t": 16.39,
+          "type": "person",
+          "names": [
+            "Marius",
+            "Sulla",
+            "Pompey",
+            "Caesar"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 18.64,
+          "type": "pin",
+          "label": "Pompey and Caesar",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Pompey and Caesar fought for power",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 78
+        },
+        {
+          "t": 24.07,
+          "type": "draw_route",
+          "label": "the Rubicon, 49 BC",
+          "ms": 3000,
+          "disputed": true,
+          "note": "The ancient Rubicon is disputed (Fiumicino/Rubicone vs the Pisciatello or Uso). Pin from transition-spotlight.json.",
+          "source": "historian",
+          "phrase": "Caesar crossed the Rubicon",
+          "reanchored": false,
+          "lat": 44.17,
+          "lon": 12.4,
+          "scale": 60,
+          "route": "caesar-pharsalus"
+        },
+        {
+          "t": 24.07,
+          "type": "fly_to",
+          "label": "the Rubicon, 49 BC",
+          "ms": 2200,
+          "disputed": true,
+          "note": "The ancient Rubicon is disputed (Fiumicino/Rubicone vs the Pisciatello or Uso). Pin from transition-spotlight.json.",
+          "source": "historian",
+          "phrase": "Caesar crossed the Rubicon",
+          "reanchored": false,
+          "lat": 44.17,
+          "lon": 12.4,
+          "scale": 60
+        },
+        {
+          "t": 24.07,
+          "type": "person",
+          "names": [
+            "Caesar"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 27.32,
+          "type": "pulse",
+          "label": "the Ides of March, Theatre of Pompey",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "stabbed to death in the Senate",
+          "reanchored": false,
+          "lat": 41.8952,
+          "lon": 12.4743,
+          "scale": 155
+        },
+        {
+          "t": 29.68,
+          "type": "flyTo",
+          "lon": 12.4852,
+          "lat": 41.8925,
+          "scale": 130,
+          "ms": 1500,
+          "label": "the Republic",
+          "disputed": false
+        },
+        {
+          "t": 29.68,
+          "type": "pulse",
+          "lon": 12.4852,
+          "lat": 41.8925,
+          "label": "the Republic",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-the republic"
+        }
+      ],
+      "border": {
+        "startYear": -133,
+        "endYear": -27,
+        "cues": []
+      },
+      "phases": null,
+      "counts": {
+        "fly_to": 2,
+        "person": 3,
+        "pulse": 5,
+        "label": 1,
+        "pin": 1,
+        "draw_route": 1,
+        "flyTo": 1
+      },
+      "n_actions": 14,
+      "n_words": 68,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 0.985,
+      "whisper_weak": false
+    },
+    "era:principate": {
+      "id": "era:principate",
+      "kind": "era",
+      "audio": "audio/era_principate.mp3",
+      "duration": 27.43,
+      "title": "The Principate",
+      "era": "principate",
+      "year": null,
+      "actions": [
+        {
+          "t": 0.97,
+          "type": "person",
+          "names": [
+            "Octavian",
+            "Augustus"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 1.93,
+          "type": "fly_to",
+          "label": "Augustus, 27 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "took the name Augustus",
+          "reanchored": false,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 130
+        },
+        {
+          "t": 1.93,
+          "type": "pulse",
+          "label": "Augustus, 27 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "took the name Augustus",
+          "reanchored": false,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 130
+        },
+        {
+          "t": 5.49,
+          "type": "label",
+          "label": "the forms of the Republic",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the forms of the Republic",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 78
+        },
+        {
+          "t": 10.24,
+          "type": "fly_to",
+          "label": "Pax Romana",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Two centuries of the Pax Romana",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 10.24,
+          "type": "pulse",
+          "label": "Pax Romana",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Two centuries of the Pax Romana",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 15.5,
+          "type": "fly_to",
+          "label": "Britain to the Euphrates",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "from Britain to the Euphrates",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 15.5,
+          "type": "pulse",
+          "label": "Britain to the Euphrates",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "from Britain to the Euphrates",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 17.58,
+          "type": "pin",
+          "label": "Trajan (Dacia, 106)",
+          "ms": 2000,
+          "disputed": false,
+          "note": "Dacia annexed in 106, from battles.json (Sarmizegetusa). The spoken peak is AD 117.",
+          "source": "historian",
+          "phrase": "Under Trajan",
+          "reanchored": true,
+          "lat": 45.623,
+          "lon": 23.31,
+          "scale": 45,
+          "year": 106
+        },
+        {
+          "t": 17.79,
+          "type": "person",
+          "names": [
+            "Trajan"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 21.62,
+          "type": "territory_expand",
+          "label": "greatest extent, AD 117",
+          "ms": 3000,
+          "disputed": false,
+          "note": "Dacia was annexed in 106. The empire reached its greatest size under Trajan in AD 117.",
+          "source": "historian",
+          "phrase": "reached its greatest size",
+          "reanchored": false,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20,
+          "year": 117,
+          "territory": "Roman Empire (greatest extent)"
+        },
+        {
+          "t": 23.72,
+          "type": "pulse",
+          "lon": 12.48,
+          "lat": 41.89,
+          "label": "Rome",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "rome"
+        },
+        {
+          "t": 26.0,
+          "type": "fly_to",
+          "label": "a world",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "It had become a world",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 28
+        },
+        {
+          "t": 26.0,
+          "type": "pulse",
+          "label": "a world",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "It had become a world",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 28
+        }
+      ],
+      "border": {
+        "startYear": -27,
+        "endYear": 117,
+        "cues": [
+          {
+            "t": 21.62,
+            "year": 117,
+            "label": "greatest extent, AD 117",
+            "note": "Dacia was annexed in 106. The empire reached its greatest size under Trajan in AD 117.",
+            "source": "historian",
+            "mode": "expand"
+          }
+        ]
+      },
+      "phases": null,
+      "counts": {
+        "person": 2,
+        "fly_to": 4,
+        "pulse": 5,
+        "label": 1,
+        "pin": 1,
+        "territory_expand": 1
+      },
+      "n_actions": 14,
+      "n_words": 63,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "era:crisis": {
+      "id": "era:crisis",
+      "kind": "era",
+      "audio": "audio/era_crisis.mp3",
+      "duration": 28.97,
+      "title": "The Crisis of the Third Century",
+      "era": "crisis",
+      "year": null,
+      "actions": [
+        {
+          "t": 0.11,
+          "type": "fly_to",
+          "label": "AD 235",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Soldiers murdered the emperor Severus Alexander",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 0.11,
+          "type": "pulse",
+          "label": "AD 235",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Soldiers murdered the emperor Severus Alexander",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 1.68,
+          "type": "person",
+          "names": [
+            "Severus Alexander"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 3.43,
+          "type": "flyTo",
+          "lon": 19.0,
+          "lat": 41.0,
+          "scale": 20,
+          "ms": 1500,
+          "label": "AD 235",
+          "disputed": false
+        },
+        {
+          "t": 3.43,
+          "type": "pulse",
+          "lon": 19.0,
+          "lat": 41.0,
+          "label": "AD 235",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-ad 235"
+        },
+        {
+          "t": 5.5,
+          "type": "territory_shrink",
+          "label": "the empire came apart",
+          "ms": 3000,
+          "disputed": false,
+          "note": "The mid-third-century crisis: frontiers broken, breakaway courts forming.",
+          "source": "historian",
+          "phrase": "the empire came apart",
+          "reanchored": false,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20,
+          "year": 260,
+          "territory": "the central empire under pressure"
+        },
+        {
+          "t": 12.87,
+          "type": "pin",
+          "label": "the eastern frontier (Edessa, 260)",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Persians and Goths broke through the frontiers",
+          "reanchored": true,
+          "lat": 37.15,
+          "lon": 38.795,
+          "scale": 60
+        },
+        {
+          "t": 19.91,
+          "type": "territory_shrink",
+          "label": "the Gallic Empire",
+          "ms": 2500,
+          "disputed": false,
+          "note": "A breakaway Roman court in the west (c. 260-274). Target is the borders-data AD 270 Gallic region centroid, not a named capital.",
+          "source": "historian",
+          "phrase": "A Gallic empire split off in the west",
+          "reanchored": true,
+          "lat": 47.144,
+          "lon": 2.526,
+          "scale": 45,
+          "year": 260,
+          "territory": "Gallic Empire"
+        },
+        {
+          "t": 22.75,
+          "type": "territory_shrink",
+          "label": "Palmyra",
+          "ms": 2500,
+          "disputed": false,
+          "note": "A breakaway Roman court in the east. Target is the borders-data AD 270 Palmyrene region centroid, not the city of Palmyra (which is not pinned in the project files).",
+          "source": "historian",
+          "phrase": "Palmyra in the east",
+          "reanchored": true,
+          "lat": 28.028,
+          "lon": 30.839,
+          "scale": 45,
+          "year": 260,
+          "territory": "Palmyrene Empire"
+        },
+        {
+          "t": 25.79,
+          "type": "person",
+          "names": [
+            "Aurelian"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 27.18,
+          "type": "territory_expand",
+          "label": "Aurelian reunites the empire",
+          "ms": 3000,
+          "disputed": false,
+          "note": "Aurelian suppressed Palmyra in 272-273 and the Gallic Empire in 274; the borders-data reunited keyframe is AD 285.",
+          "source": "historian",
+          "phrase": "stitch it back together",
+          "reanchored": false,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20,
+          "year": 274,
+          "territory": "Roman Empire (reunited)"
+        }
+      ],
+      "border": {
+        "startYear": 235,
+        "endYear": 284,
+        "cues": [
+          {
+            "t": 5.5,
+            "year": 260,
+            "label": "the empire came apart",
+            "note": "The mid-third-century crisis: frontiers broken, breakaway courts forming.",
+            "source": "historian",
+            "mode": "shrink"
+          },
+          {
+            "t": 19.91,
+            "year": 260,
+            "label": "the Gallic Empire",
+            "note": "A breakaway Roman court in the west (c. 260-274). Target is the borders-data AD 270 Gallic region centroid, not a named capital.",
+            "source": "historian",
+            "mode": "shrink"
+          },
+          {
+            "t": 22.75,
+            "year": 260,
+            "label": "Palmyra",
+            "note": "A breakaway Roman court in the east. Target is the borders-data AD 270 Palmyrene region centroid, not the city of Palmyra (which is not pinned in the project files).",
+            "source": "historian",
+            "mode": "shrink"
+          },
+          {
+            "t": 27.18,
+            "year": 274,
+            "label": "Aurelian reunites the empire",
+            "note": "Aurelian suppressed Palmyra in 272-273 and the Gallic Empire in 274; the borders-data reunited keyframe is AD 285.",
+            "source": "historian",
+            "mode": "expand"
+          }
+        ]
+      },
+      "phases": null,
+      "counts": {
+        "fly_to": 1,
+        "pulse": 2,
+        "person": 2,
+        "flyTo": 1,
+        "territory_shrink": 3,
+        "pin": 1,
+        "territory_expand": 1
+      },
+      "n_actions": 11,
+      "n_words": 70,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "era:tetrarchy-constantine": {
+      "id": "era:tetrarchy-constantine",
+      "kind": "era",
+      "audio": "audio/era_tetrarchy-constantine.mp3",
+      "duration": 33.12,
+      "title": "Diocletian and Constantine",
+      "era": "tetrarchy-constantine",
+      "year": null,
+      "actions": [
+        {
+          "t": 0.09,
+          "type": "fly_to",
+          "label": "Diocletian, AD 284",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Diocletian took power",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 0.09,
+          "type": "person",
+          "names": [
+            "Diocletian"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 0.09,
+          "type": "pulse",
+          "label": "Diocletian, AD 284",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Diocletian took power",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 9.89,
+          "type": "label",
+          "label": "the Tetrarchy, AD 293",
+          "ms": 2500,
+          "disputed": false,
+          "note": "Four-fold rule. The project files do not pin all four tetrarchic capitals, so this is a label on the empire overview, not four invented pins.",
+          "source": "historian",
+          "phrase": "among four men",
+          "reanchored": false,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 11.5,
+          "type": "pulse",
+          "label": "the Tetrarchy",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Tetrarchy",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 13.58,
+          "type": "person",
+          "names": [
+            "Constantine"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 16.89,
+          "type": "fly_to",
+          "label": "the Milvian Bridge, AD 312",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Milvian Bridge",
+          "reanchored": true,
+          "lat": 41.9355,
+          "lon": 12.467,
+          "scale": 130
+        },
+        {
+          "t": 16.89,
+          "type": "pulse",
+          "label": "the Milvian Bridge, AD 312",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Milvian Bridge",
+          "reanchored": true,
+          "lat": 41.9355,
+          "lon": 12.467,
+          "scale": 130
+        },
+        {
+          "t": 19.96,
+          "type": "pulse",
+          "label": "as Christian writers later told it",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "under the sign of Christ",
+          "reanchored": true,
+          "lat": 41.9355,
+          "lon": 12.467,
+          "scale": 155
+        },
+        {
+          "t": 21.5,
+          "type": "flyTo",
+          "lon": 12.467,
+          "lat": 41.9355,
+          "scale": 155,
+          "ms": 1500,
+          "label": "as Christian writers later told it",
+          "disputed": false
+        },
+        {
+          "t": 21.5,
+          "type": "pulse",
+          "lon": 12.467,
+          "lat": 41.9355,
+          "label": "as Christian writers later told it",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-as christian writers later told it"
+        },
+        {
+          "t": 27.41,
+          "type": "flyTo",
+          "lon": 29.07,
+          "lat": 41.12,
+          "scale": 95,
+          "ms": 1500,
+          "label": "the Bosporus",
+          "disputed": false
+        },
+        {
+          "t": 27.41,
+          "type": "pulse",
+          "lon": 29.07,
+          "lat": 41.12,
+          "label": "the Bosporus",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "bosporus"
+        },
+        {
+          "t": 28.78,
+          "type": "fly_to",
+          "label": "Constantinople, AD 330",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Constantinople",
+          "reanchored": false,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78
+        },
+        {
+          "t": 28.78,
+          "type": "highlight_city",
+          "label": "Constantinople, AD 330",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Constantinople",
+          "reanchored": false,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78
+        },
+        {
+          "t": 31.64,
+          "type": "fly_to",
+          "label": "the center of gravity moves east",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "moved east",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 28
+        },
+        {
+          "t": 31.64,
+          "type": "pulse",
+          "label": "the center of gravity moves east",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "moved east",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 28
+        }
+      ],
+      "border": {
+        "startYear": 284,
+        "endYear": 337,
+        "cues": []
+      },
+      "phases": null,
+      "counts": {
+        "fly_to": 4,
+        "person": 2,
+        "pulse": 7,
+        "label": 1,
+        "flyTo": 2,
+        "highlight_city": 1
+      },
+      "n_actions": 17,
+      "n_words": 72,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "era:western-fall": {
+      "id": "era:western-fall",
+      "kind": "era",
+      "audio": "audio/era_western-fall.mp3",
+      "duration": 39.02,
+      "title": "The Fall of the West",
+      "era": "western-fall",
+      "year": null,
+      "actions": [
+        {
+          "t": 0.14,
+          "type": "fly_to",
+          "label": "AD 395",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Theodosius died in AD 395",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 0.14,
+          "type": "person",
+          "names": [
+            "Theodosius"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 0.14,
+          "type": "pulse",
+          "label": "AD 395",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Theodosius died in AD 395",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 6.47,
+          "type": "split_line",
+          "label": "two courts, one empire",
+          "ms": 3000,
+          "disputed": false,
+          "note": "The 395 succession is an administrative division into two courts of still one empire. Draw it as a line along the border-data divide (about 19E), not as a territorial tear.",
+          "source": "historian",
+          "phrase": "one in the East and one in the West",
+          "reanchored": false,
+          "year": 395,
+          "line": [
+            {
+              "lat": 46.0,
+              "lon": 19.1
+            },
+            {
+              "lat": 40.5,
+              "lon": 19.1
+            },
+            {
+              "lat": 30.8,
+              "lon": 19.1
+            }
+          ]
+        },
+        {
+          "t": 11.84,
+          "type": "label",
+          "label": "two courts",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "two courts",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 20
+        },
+        {
+          "t": 13.47,
+          "type": "fly_to",
+          "label": "the halves drift apart",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the two halves drifted apart",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 28
+        },
+        {
+          "t": 13.47,
+          "type": "pulse",
+          "label": "the halves drift apart",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the two halves drifted apart",
+          "reanchored": true,
+          "lat": 41.0,
+          "lon": 19.0,
+          "scale": 28
+        },
+        {
+          "t": 19.29,
+          "type": "person",
+          "names": [
+            "Alaric"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 20.22,
+          "type": "pulse",
+          "label": "Alaric's sack, AD 410",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "sacked Rome itself",
+          "reanchored": false,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 23.63,
+          "type": "pulse",
+          "label": "the Vandal sack, AD 455",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Vandals did it again",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 27.91,
+          "type": "person",
+          "names": [
+            "Odoacer"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 27.91,
+          "type": "pin",
+          "label": "AD 476: Romulus Augustulus deposed",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Odoacer deposed the boy emperor",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 30.79,
+          "type": "person",
+          "names": [
+            "Romulus Augustulus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 34.74,
+          "type": "flyTo",
+          "lon": 28.98,
+          "lat": 41.01,
+          "scale": 70,
+          "ms": 1500,
+          "label": "Constantinople",
+          "disputed": false
+        },
+        {
+          "t": 34.74,
+          "type": "pulse",
+          "lon": 28.98,
+          "lat": 41.01,
+          "label": "Constantinople",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "constantinople"
+        },
+        {
+          "t": 37.24,
+          "type": "territory_shrink",
+          "label": "the West is over",
+          "ms": 3000,
+          "disputed": false,
+          "note": "In 476 the western imperial office ends; the eastern empire continues. Fade the western territory; do not erase the east.",
+          "source": "historian",
+          "phrase": "the empire was over",
+          "reanchored": false,
+          "lat": 40.884,
+          "lon": 23.448,
+          "scale": 28,
+          "year": 476,
+          "territory": "Eastern Roman Empire"
+        }
+      ],
+      "border": {
+        "startYear": 395,
+        "endYear": 476,
+        "cues": [
+          {
+            "t": 6.47,
+            "year": 395,
+            "label": "two courts, one empire",
+            "note": "The 395 succession is an administrative division into two courts of still one empire. Draw it as a line along the border-data divide (about 19E), not as a territorial tear.",
+            "source": "historian"
+          },
+          {
+            "t": 37.24,
+            "year": 476,
+            "label": "the West is over",
+            "note": "In 476 the western imperial office ends; the eastern empire continues. Fade the western territory; do not erase the east.",
+            "source": "historian",
+            "mode": "shrink"
+          }
+        ]
+      },
+      "phases": null,
+      "counts": {
+        "fly_to": 2,
+        "person": 4,
+        "pulse": 5,
+        "split_line": 1,
+        "label": 1,
+        "pin": 1,
+        "flyTo": 1,
+        "territory_shrink": 1
+      },
+      "n_actions": 16,
+      "n_words": 83,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "era:justinian": {
+      "id": "era:justinian",
+      "kind": "era",
+      "audio": "audio/era_justinian.mp3",
+      "duration": 34.63,
+      "title": "The East Endures",
+      "era": "justinian",
+      "year": null,
+      "actions": [
+        {
+          "t": 1.05,
+          "type": "pulse",
+          "lon": 12.48,
+          "lat": 41.89,
+          "label": "Rome",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "rome"
+        },
+        {
+          "t": 2.68,
+          "type": "fly_to",
+          "label": "Constantinople",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "ruled from Constantinople",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78
+        },
+        {
+          "t": 2.68,
+          "type": "highlight_city",
+          "label": "Constantinople",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "ruled from Constantinople",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78
+        },
+        {
+          "t": 6.96,
+          "type": "fly_to",
+          "label": "Justinian",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Then came Justinian",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78
+        },
+        {
+          "t": 6.96,
+          "type": "pulse",
+          "label": "Justinian",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Then came Justinian",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78
+        },
+        {
+          "t": 7.71,
+          "type": "person",
+          "names": [
+            "Justinian",
+            "Belisarius"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 10.21,
+          "type": "draw_route",
+          "label": "Belisarius: Africa and Italy",
+          "ms": 4000,
+          "disputed": false,
+          "note": "Play belisarius-africa (533) then belisarius-italy (535-540).",
+          "source": "historian",
+          "phrase": "won back North Africa and Italy",
+          "reanchored": false,
+          "year": 533,
+          "route": "belisarius-africa",
+          "also_route": "belisarius-italy"
+        },
+        {
+          "t": 14.18,
+          "type": "fly_to",
+          "label": "Hagia Sophia",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the great dome of Hagia Sophia",
+          "reanchored": true,
+          "lat": 41.0085,
+          "lon": 28.9799,
+          "scale": 200
+        },
+        {
+          "t": 14.18,
+          "type": "pulse",
+          "label": "Hagia Sophia",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the great dome of Hagia Sophia",
+          "reanchored": true,
+          "lat": 41.0085,
+          "lon": 28.9799,
+          "scale": 200
+        },
+        {
+          "t": 20.99,
+          "type": "label",
+          "label": "Justinian's code",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a single code",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78
+        },
+        {
+          "t": 24.95,
+          "type": "pulse",
+          "label": "the plague of 541",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "plague",
+          "reanchored": false,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 28
+        },
+        {
+          "t": 33.46,
+          "type": "fade_era",
+          "label": "the dream out of reach",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "out of reach",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 28
+        }
+      ],
+      "border": {
+        "startYear": 527,
+        "endYear": 555,
+        "cues": []
+      },
+      "phases": null,
+      "counts": {
+        "pulse": 4,
+        "fly_to": 3,
+        "highlight_city": 1,
+        "person": 1,
+        "draw_route": 1,
+        "label": 1,
+        "fade_era": 1
+      },
+      "n_actions": 12,
+      "n_words": 77,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "era:middle-byzantine": {
+      "id": "era:middle-byzantine",
+      "kind": "era",
+      "audio": "audio/era_middle-byzantine.mp3",
+      "duration": 29.42,
+      "title": "The Middle Byzantine Empire",
+      "era": "middle-byzantine",
+      "year": null,
+      "actions": [
+        {
+          "t": 0.11,
+          "type": "fly_to",
+          "label": "Heraclius, AD 610",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Heraclius took the throne",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78
+        },
+        {
+          "t": 0.11,
+          "type": "person",
+          "names": [
+            "Heraclius"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 0.11,
+          "type": "pulse",
+          "label": "Heraclius, AD 610",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Heraclius took the throne",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78
+        },
+        {
+          "t": 2.66,
+          "type": "draw_route",
+          "label": "Heraclius against Persia",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "beat Persia",
+          "reanchored": true,
+          "route": "heraclius-persia"
+        },
+        {
+          "t": 5.97,
+          "type": "territory_shrink",
+          "label": "Syria, Egypt, the Holy Land",
+          "ms": 3000,
+          "disputed": false,
+          "note": "After Yarmouk (636) the empire loses Syria, then Egypt and the Holy Land, to the new Arab armies.",
+          "source": "historian",
+          "phrase": "take Syria, Egypt and the Holy Land",
+          "reanchored": false,
+          "lat": 31.778,
+          "lon": 35.235,
+          "scale": 28,
+          "year": 636,
+          "territory": "Syria, Egypt and the Holy Land"
+        },
+        {
+          "t": 15.49,
+          "type": "person",
+          "names": [
+            "Basil the Second"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 15.49,
+          "type": "territory_expand",
+          "label": "Basil II",
+          "ms": 2500,
+          "disputed": false,
+          "note": "Borders-data keyframe c. AD 1025.",
+          "source": "historian",
+          "phrase": "Basil the Second brought it back",
+          "reanchored": true,
+          "lat": 40.884,
+          "lon": 23.448,
+          "scale": 28,
+          "year": 1025,
+          "territory": "Byzantine Empire under Basil II"
+        },
+        {
+          "t": 21.49,
+          "type": "fly_to",
+          "label": "Manzikert, 1071",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Manzikert",
+          "reanchored": false,
+          "lat": 39.148,
+          "lon": 42.535,
+          "scale": 90
+        },
+        {
+          "t": 21.49,
+          "type": "pulse",
+          "label": "Manzikert, 1071",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Manzikert",
+          "reanchored": false,
+          "lat": 39.148,
+          "lon": 42.535,
+          "scale": 90
+        },
+        {
+          "t": 22.86,
+          "type": "draw_route",
+          "label": "the Fourth Crusade",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "in 1204 crusaders",
+          "reanchored": true,
+          "route": "fourth-crusade"
+        },
+        {
+          "t": 26.36,
+          "type": "flyTo",
+          "lon": 28.98,
+          "lat": 41.01,
+          "scale": 70,
+          "ms": 1500,
+          "label": "Constantinople",
+          "disputed": false
+        },
+        {
+          "t": 26.36,
+          "type": "pulse",
+          "lon": 28.98,
+          "lat": 41.01,
+          "label": "Constantinople",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "constantinople"
+        },
+        {
+          "t": 28.07,
+          "type": "territory_shrink",
+          "label": "the sack of 1204",
+          "ms": 3000,
+          "disputed": false,
+          "note": "The 1204 sack fragments Roman rule: Nicaea, Epirus, Trebizond, and a Latin occupation of the City. This is fragmentation, not a clean territorial hand-off.",
+          "source": "historian",
+          "phrase": "looted it instead",
+          "reanchored": false,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 45,
+          "year": 1204,
+          "territory": "fragmentation after 1204"
+        }
+      ],
+      "border": {
+        "startYear": 610,
+        "endYear": 1204,
+        "cues": [
+          {
+            "t": 5.97,
+            "year": 636,
+            "label": "Syria, Egypt, the Holy Land",
+            "note": "After Yarmouk (636) the empire loses Syria, then Egypt and the Holy Land, to the new Arab armies.",
+            "source": "historian",
+            "mode": "shrink"
+          },
+          {
+            "t": 15.49,
+            "year": 1025,
+            "label": "Basil II",
+            "note": "Borders-data keyframe c. AD 1025.",
+            "source": "historian",
+            "mode": "expand"
+          },
+          {
+            "t": 28.07,
+            "year": 1204,
+            "label": "the sack of 1204",
+            "note": "The 1204 sack fragments Roman rule: Nicaea, Epirus, Trebizond, and a Latin occupation of the City. This is fragmentation, not a clean territorial hand-off.",
+            "source": "historian",
+            "mode": "shrink"
+          }
+        ]
+      },
+      "phases": null,
+      "counts": {
+        "fly_to": 2,
+        "person": 2,
+        "pulse": 3,
+        "draw_route": 2,
+        "territory_shrink": 2,
+        "territory_expand": 1,
+        "flyTo": 1
+      },
+      "n_actions": 13,
+      "n_words": 67,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "era:late-byzantine": {
+      "id": "era:late-byzantine",
+      "kind": "era",
+      "audio": "audio/era_late-byzantine.mp3",
+      "duration": 33.22,
+      "title": "The Last Romans",
+      "era": "late-byzantine",
+      "year": null,
+      "actions": [
+        {
+          "t": 1.29,
+          "type": "territory_shrink",
+          "label": "in pieces, after 1204",
+          "ms": 3000,
+          "disputed": false,
+          "note": "Fragmentation: Empire of Nicaea, Despotate of Epirus, Empire of Trebizond; Latin occupation of Constantinople.",
+          "source": "historian",
+          "phrase": "the empire was in pieces",
+          "reanchored": true,
+          "lat": 39.345,
+          "lon": 28.555,
+          "scale": 45,
+          "year": 1204,
+          "territory": "successor states after 1204"
+        },
+        {
+          "t": 4.58,
+          "type": "fly_to",
+          "label": "Nicaea",
+          "ms": 2000,
+          "disputed": false,
+          "note": "Target is the borders-data 'after 1204' Nicaea region centroid; the city itself is not pinned in the project files.",
+          "source": "historian",
+          "phrase": "held on at Nicaea",
+          "reanchored": true,
+          "lat": 39.345,
+          "lon": 28.555,
+          "scale": 60
+        },
+        {
+          "t": 4.58,
+          "type": "pulse",
+          "label": "Nicaea",
+          "ms": 2000,
+          "disputed": false,
+          "note": "Target is the borders-data 'after 1204' Nicaea region centroid; the city itself is not pinned in the project files.",
+          "source": "historian",
+          "phrase": "held on at Nicaea",
+          "reanchored": true,
+          "lat": 39.345,
+          "lon": 28.555,
+          "scale": 60
+        },
+        {
+          "t": 7.79,
+          "type": "person",
+          "names": [
+            "Michael the Eighth"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 9.26,
+          "type": "territory_expand",
+          "label": "1261: the City retaken",
+          "ms": 3000,
+          "disputed": false,
+          "note": "In 1261 Michael VIII retakes Constantinople. Recovery of the City, not of the pre-1204 empire.",
+          "source": "historian",
+          "phrase": "retook Constantinople",
+          "reanchored": false,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78,
+          "year": 1261,
+          "territory": "restored empire, 1261"
+        },
+        {
+          "t": 12.29,
+          "type": "fly_to",
+          "label": "a shadow",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a shadow of the old empire",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 45
+        },
+        {
+          "t": 12.29,
+          "type": "pulse",
+          "label": "a shadow",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a shadow of the old empire",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 45
+        },
+        {
+          "t": 15.59,
+          "type": "flyTo",
+          "lon": 12.316,
+          "lat": 45.44,
+          "scale": 70,
+          "ms": 1500,
+          "label": "Venice",
+          "disputed": false
+        },
+        {
+          "t": 15.59,
+          "type": "pulse",
+          "lon": 12.316,
+          "lat": 45.44,
+          "label": "Venice",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "venice"
+        },
+        {
+          "t": 17.55,
+          "type": "label",
+          "label": "the Ottomans",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the rising Ottoman Turks",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 45
+        },
+        {
+          "t": 21.24,
+          "type": "fly_to",
+          "label": "the Theodosian Walls",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a city and its walls",
+          "reanchored": true,
+          "lat": 41.0183,
+          "lon": 28.936,
+          "scale": 130
+        },
+        {
+          "t": 21.24,
+          "type": "pulse",
+          "label": "the Theodosian Walls",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a city and its walls",
+          "reanchored": true,
+          "lat": 41.0183,
+          "lon": 28.936,
+          "scale": 130
+        },
+        {
+          "t": 27.07,
+          "type": "fade_era",
+          "label": "29 May 1453",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "those walls fell",
+          "reanchored": false,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78
+        },
+        {
+          "t": 29.2,
+          "type": "person",
+          "names": [
+            "Romulus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 30.95,
+          "type": "label",
+          "label": "more than two thousand years",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "more than two thousand years",
+          "reanchored": true,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78
+        }
+      ],
+      "border": {
+        "startYear": 1204,
+        "endYear": 1453,
+        "cues": [
+          {
+            "t": 1.29,
+            "year": 1204,
+            "label": "in pieces, after 1204",
+            "note": "Fragmentation: Empire of Nicaea, Despotate of Epirus, Empire of Trebizond; Latin occupation of Constantinople.",
+            "source": "historian",
+            "mode": "shrink"
+          },
+          {
+            "t": 9.26,
+            "year": 1261,
+            "label": "1261: the City retaken",
+            "note": "In 1261 Michael VIII retakes Constantinople. Recovery of the City, not of the pre-1204 empire.",
+            "source": "historian",
+            "mode": "expand"
+          }
+        ]
+      },
+      "phases": null,
+      "counts": {
+        "territory_shrink": 1,
+        "fly_to": 3,
+        "pulse": 4,
+        "person": 2,
+        "territory_expand": 1,
+        "flyTo": 1,
+        "label": 2,
+        "fade_era": 1
+      },
+      "n_actions": 15,
+      "n_words": 76,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 0.974,
+      "whisper_weak": false
+    },
+    "battle:-216": {
+      "id": "battle:-216",
+      "kind": "battle",
+      "audio": "audio/battle_-216.mp3",
+      "duration": 31.63,
+      "title": "Cannae",
+      "era": null,
+      "year": -216,
+      "actions": [
+        {
+          "t": 0.17,
+          "type": "pulse",
+          "label": "Cannae, 216 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the plain of Cannae",
+          "reanchored": true,
+          "lat": 41.296,
+          "lon": 16.151,
+          "scale": 90
+        },
+        {
+          "t": 4.46,
+          "type": "play_battle",
+          "label": "Cannae",
+          "ms": 25000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the largest army Rome had ever fielded",
+          "reanchored": true,
+          "lat": 41.296,
+          "lon": 16.151,
+          "scale": 90,
+          "battle": -216,
+          "cue_event": null
+        },
+        {
+          "t": 9.3,
+          "type": "play_battle",
+          "label": "the center gives way",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the center gave way",
+          "reanchored": false,
+          "battle": -216,
+          "cue_event": "phase_3"
+        },
+        {
+          "t": 15.45,
+          "type": "play_battle",
+          "label": "encirclement",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "turned inward from both sides",
+          "reanchored": false,
+          "battle": -216,
+          "cue_event": "phase_4"
+        },
+        {
+          "t": 18.53,
+          "type": "play_battle",
+          "label": "the cavalry shuts the rear",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "slammed shut the rear",
+          "reanchored": false,
+          "battle": -216,
+          "cue_event": "phase_5"
+        },
+        {
+          "t": 20.74,
+          "type": "pulse",
+          "label": "the Roman dead",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Tens of thousands of Romans died",
+          "reanchored": true,
+          "lat": 41.296,
+          "lon": 16.151,
+          "scale": 90
+        },
+        {
+          "t": 29.39,
+          "type": "label",
+          "label": "the model of encirclement",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a battle of encirclement",
+          "reanchored": true,
+          "lat": 41.296,
+          "lon": 16.151,
+          "scale": 90
+        }
+      ],
+      "border": null,
+      "phases": [
+        {
+          "id": "phase_1",
+          "label": "Deep Roman line meets a bowed front",
+          "effects": "clash",
+          "frac": 0.0,
+          "t": 0.05,
+          "interpolated": true
+        },
+        {
+          "id": "phase_2",
+          "label": "Cavalry fight by the river",
+          "effects": "clash",
+          "frac": 0.176,
+          "t": 4.662,
+          "interpolated": true
+        },
+        {
+          "id": "phase_3",
+          "label": "The Roman center pushes in",
+          "effects": "clash",
+          "frac": 0.353,
+          "t": 9.3,
+          "interpolated": false
+        },
+        {
+          "id": "phase_4",
+          "label": "Africans wheel in; cavalry swings behind",
+          "effects": "clash",
+          "frac": 0.559,
+          "t": 15.45,
+          "interpolated": false
+        },
+        {
+          "id": "phase_5",
+          "label": "Double envelopment",
+          "effects": "rout",
+          "frac": 0.765,
+          "t": 18.53,
+          "interpolated": false
+        }
+      ],
+      "counts": {
+        "pulse": 2,
+        "play_battle": 4,
+        "label": 1
+      },
+      "n_actions": 7,
+      "n_words": 73,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "battle:-202": {
+      "id": "battle:-202",
+      "kind": "battle",
+      "audio": "audio/battle_-202.mp3",
+      "duration": 28.34,
+      "title": "Zama",
+      "era": null,
+      "year": -202,
+      "actions": [
+        {
+          "t": 0.12,
+          "type": "person",
+          "names": [
+            "Hannibal",
+            "Scipio"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 0.12,
+          "type": "pulse",
+          "label": "Zama, 202 BC",
+          "ms": 2000,
+          "disputed": true,
+          "note": "The exact site of Zama is unknown. Pin is the battles.json conventional location near Siliana.",
+          "source": "historian",
+          "phrase": "Hannibal faced Scipio at last",
+          "reanchored": true,
+          "lat": 36.299,
+          "lon": 9.449,
+          "scale": 90
+        },
+        {
+          "t": 2.72,
+          "type": "pulse",
+          "lon": 9.8,
+          "lat": 35.6,
+          "label": "North Africa",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "north-africa"
+        },
+        {
+          "t": 6.38,
+          "type": "play_battle",
+          "label": "Zama",
+          "ms": 22000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "he opened with",
+          "reanchored": true,
+          "lat": 36.299,
+          "lon": 9.449,
+          "scale": 90,
+          "battle": -202,
+          "cue_event": null
+        },
+        {
+          "t": 7.2,
+          "type": "play_battle",
+          "label": "the elephant charge",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "eighty war elephants",
+          "reanchored": false,
+          "battle": -202,
+          "cue_event": "phase_1"
+        },
+        {
+          "t": 8.87,
+          "type": "person",
+          "names": [
+            "Scipio"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 10.79,
+          "type": "label",
+          "label": "Scipio's lanes",
+          "ms": 2000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "open lanes through their lines",
+          "reanchored": true,
+          "lat": 36.299,
+          "lon": 9.449,
+          "scale": 90
+        },
+        {
+          "t": 20.25,
+          "type": "play_battle",
+          "label": "the cavalry returns",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "rode back into the fight",
+          "reanchored": false,
+          "battle": -202,
+          "cue_event": "phase_5"
+        },
+        {
+          "t": 26.57,
+          "type": "label",
+          "label": "the Second Punic War ends",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Second Punic War",
+          "reanchored": true,
+          "lat": 36.299,
+          "lon": 9.449,
+          "scale": 60
+        }
+      ],
+      "border": null,
+      "phases": [
+        {
+          "id": "phase_1",
+          "label": "The elephants are channeled or panicked",
+          "effects": "clash",
+          "frac": 0.0,
+          "t": 7.2,
+          "interpolated": false
+        },
+        {
+          "id": "phase_2",
+          "label": "Masinissa and Laelius drive off the horse",
+          "effects": "rout",
+          "frac": 0.188,
+          "t": 10.341,
+          "interpolated": true
+        },
+        {
+          "id": "phase_3",
+          "label": "The first two Carthaginian lines give way",
+          "effects": "clash",
+          "frac": 0.344,
+          "t": 12.948,
+          "interpolated": true
+        },
+        {
+          "id": "phase_4",
+          "label": "Scipio reforms against the veterans",
+          "effects": "clash",
+          "frac": 0.562,
+          "t": 16.591,
+          "interpolated": true
+        },
+        {
+          "id": "phase_5",
+          "label": "The cavalry returns and strikes the rear",
+          "effects": "rout",
+          "frac": 0.781,
+          "t": 20.25,
+          "interpolated": false
+        }
+      ],
+      "counts": {
+        "person": 2,
+        "pulse": 2,
+        "play_battle": 3,
+        "label": 2
+      },
+      "n_actions": 9,
+      "n_words": 66,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "battle:-52": {
+      "id": "battle:-52",
+      "kind": "battle",
+      "audio": "audio/battle_-52.mp3",
+      "duration": 27.94,
+      "title": "Alesia",
+      "era": null,
+      "year": -52,
+      "actions": [
+        {
+          "t": 0.11,
+          "type": "person",
+          "names": [
+            "Vercingetorix"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 0.11,
+          "type": "play_battle",
+          "label": "Alesia",
+          "ms": 22000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Vercingetorix and his Gallic army",
+          "reanchored": true,
+          "lat": 47.537,
+          "lon": 4.5,
+          "scale": 90,
+          "battle": -52,
+          "cue_event": null
+        },
+        {
+          "t": 2.42,
+          "type": "pulse",
+          "label": "Alesia, 52 BC",
+          "ms": 2000,
+          "disputed": true,
+          "note": "Alise-Sainte-Reine is the majority identification; a minority prefers other sites.",
+          "source": "historian",
+          "phrase": "the hilltop fortress of Alesia",
+          "reanchored": true,
+          "lat": 47.537,
+          "lon": 4.5,
+          "scale": 90
+        },
+        {
+          "t": 7.36,
+          "type": "person",
+          "names": [
+            "Caesar"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 7.36,
+          "type": "pulse",
+          "lon": 12.485,
+          "lat": 41.8929,
+          "label": "Caesar",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-caesar"
+        },
+        {
+          "t": 7.87,
+          "type": "label",
+          "label": "Caesar's circumvallation",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "ringed it with walls",
+          "reanchored": true,
+          "lat": 47.537,
+          "lon": 4.5,
+          "scale": 90
+        },
+        {
+          "t": 11.64,
+          "type": "play_battle",
+          "label": "the double wall",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a second ring facing outward",
+          "reanchored": false,
+          "battle": -52,
+          "cue_event": "phase_2"
+        },
+        {
+          "t": 16.83,
+          "type": "play_battle",
+          "label": "the relief assault",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "fought both ways at once",
+          "reanchored": false,
+          "battle": -52,
+          "cue_event": "phase_3"
+        },
+        {
+          "t": 18.75,
+          "type": "pulse",
+          "lon": 3.2,
+          "lat": 46.6,
+          "label": "Gaul",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "gaul"
+        },
+        {
+          "t": 21.32,
+          "type": "person",
+          "names": [
+            "Caesar",
+            "Vercingetorix"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 24.33,
+          "type": "play_battle",
+          "label": "Vercingetorix surrenders",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "laid his arms",
+          "reanchored": false,
+          "battle": -52,
+          "cue_event": "phase_5"
+        },
+        {
+          "t": 26.66,
+          "type": "territory_expand",
+          "label": "Gaul, 52 BC",
+          "ms": 3000,
+          "disputed": false,
+          "note": "Gaul becomes Roman after Alesia, 52 BC, not during the earlier campaigns of 58-53.",
+          "source": "historian",
+          "phrase": "Gaul was Roman",
+          "reanchored": true,
+          "lat": 47.537,
+          "lon": 4.5,
+          "scale": 45,
+          "year": -52,
+          "territory": "Gaul"
+        }
+      ],
+      "border": {
+        "startYear": null,
+        "endYear": null,
+        "cues": [
+          {
+            "t": 26.66,
+            "year": -52,
+            "label": "Gaul, 52 BC",
+            "note": "Gaul becomes Roman after Alesia, 52 BC, not during the earlier campaigns of 58-53.",
+            "source": "historian",
+            "mode": "expand"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "id": "phase_1",
+          "label": "Caesar rings the hill",
+          "effects": "clash",
+          "frac": 0.0,
+          "t": 0.05,
+          "interpolated": true
+        },
+        {
+          "id": "phase_2",
+          "label": "A second ring faces outward",
+          "effects": null,
+          "frac": 0.188,
+          "t": 11.64,
+          "interpolated": false
+        },
+        {
+          "id": "phase_3",
+          "label": "Attacks from inside and out",
+          "effects": "clash",
+          "frac": 0.344,
+          "t": 16.83,
+          "interpolated": false
+        },
+        {
+          "id": "phase_4",
+          "label": "The assault on Mont Réa",
+          "effects": "breach",
+          "frac": 0.562,
+          "t": 20.571,
+          "interpolated": true
+        },
+        {
+          "id": "phase_5",
+          "label": "Caesar's counterstroke and surrender",
+          "effects": "rout",
+          "frac": 0.781,
+          "t": 24.33,
+          "interpolated": false
+        }
+      ],
+      "counts": {
+        "person": 3,
+        "play_battle": 4,
+        "pulse": 3,
+        "label": 1,
+        "territory_expand": 1
+      },
+      "n_actions": 12,
+      "n_words": 64,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "battle:-31": {
+      "id": "battle:-31",
+      "kind": "battle",
+      "audio": "audio/battle_-31.mp3",
+      "duration": 28.37,
+      "title": "Actium",
+      "era": null,
+      "year": -31,
+      "actions": [
+        {
+          "t": 0.09,
+          "type": "pulse",
+          "label": "Actium, 31 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Off the coast of Greece",
+          "reanchored": true,
+          "lat": 38.925,
+          "lon": 20.725,
+          "scale": 90
+        },
+        {
+          "t": 4.41,
+          "type": "person",
+          "names": [
+            "Mark Antony"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 4.41,
+          "type": "play_battle",
+          "label": "Actium",
+          "ms": 22000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Mark Antony and Cleopatra's fleet",
+          "reanchored": true,
+          "lat": 38.925,
+          "lon": 20.725,
+          "scale": 90,
+          "battle": -31,
+          "cue_event": null
+        },
+        {
+          "t": 15.76,
+          "type": "play_battle",
+          "label": "Cleopatra breaks away",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "sailed for Egypt",
+          "reanchored": false,
+          "battle": -31,
+          "cue_event": "phase_3"
+        },
+        {
+          "t": 17.71,
+          "type": "person",
+          "names": [
+            "Mark Antony"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 20.57,
+          "type": "play_battle",
+          "label": "Antony's fleet is lost",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "destroyed or surrendered",
+          "reanchored": false,
+          "battle": -31,
+          "cue_event": "phase_5"
+        },
+        {
+          "t": 23.59,
+          "type": "pulse",
+          "label": "Egypt, 30 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "both were dead",
+          "reanchored": true,
+          "lat": 31.213,
+          "lon": 29.895,
+          "scale": 78
+        },
+        {
+          "t": 25.2,
+          "type": "label",
+          "label": "Octavian stands alone",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Octavian stood alone",
+          "reanchored": true,
+          "lat": 31.213,
+          "lon": 29.895,
+          "scale": 28
+        },
+        {
+          "t": 25.2,
+          "type": "person",
+          "names": [
+            "Octavian"
+          ],
+          "ms": 3000
+        }
+      ],
+      "border": null,
+      "phases": [
+        {
+          "id": "phase_1",
+          "label": "Antony issues from the gulf",
+          "effects": null,
+          "frac": 0.0,
+          "t": 0.05,
+          "interpolated": true
+        },
+        {
+          "id": "phase_2",
+          "label": "Agrippa extends and the lines engage",
+          "effects": "clash",
+          "frac": 0.194,
+          "t": 7.324,
+          "interpolated": true
+        },
+        {
+          "id": "phase_3",
+          "label": "Cleopatra's squadron breaks out south",
+          "effects": null,
+          "frac": 0.419,
+          "t": 15.76,
+          "interpolated": false
+        },
+        {
+          "id": "phase_4",
+          "label": "Antony follows Cleopatra",
+          "effects": null,
+          "frac": 0.613,
+          "t": 18.389,
+          "interpolated": true
+        },
+        {
+          "id": "phase_5",
+          "label": "The leaderless fleet is broken",
+          "effects": "rout",
+          "frac": 0.774,
+          "t": 20.57,
+          "interpolated": false
+        }
+      ],
+      "counts": {
+        "pulse": 2,
+        "person": 3,
+        "play_battle": 3,
+        "label": 1
+      },
+      "n_actions": 9,
+      "n_words": 64,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "battle:9": {
+      "id": "battle:9",
+      "kind": "battle",
+      "audio": "audio/battle_9.mp3",
+      "duration": 29.98,
+      "title": "Teutoburg Forest",
+      "era": null,
+      "year": 9,
+      "actions": [
+        {
+          "t": 1.37,
+          "type": "person",
+          "names": [
+            "Varus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 2.29,
+          "type": "pulse",
+          "label": "Teutoburg, AD 9",
+          "ms": 2000,
+          "disputed": true,
+          "note": "Kalkriese is the principal archaeological site; the ambush was a running fight over days, not a single field.",
+          "source": "historian",
+          "phrase": "three legions into dense forest",
+          "reanchored": true,
+          "lat": 52.408,
+          "lon": 8.129,
+          "scale": 90
+        },
+        {
+          "t": 5.34,
+          "type": "draw_route",
+          "label": "Varus's march",
+          "ms": 3000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "in Germania",
+          "reanchored": true,
+          "route": "varus-teutoburg"
+        },
+        {
+          "t": 7.84,
+          "type": "play_battle",
+          "label": "Teutoburg Forest",
+          "ms": 22000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "trusting a German officer named Arminius",
+          "reanchored": true,
+          "lat": 52.408,
+          "lon": 8.129,
+          "scale": 90,
+          "battle": 9,
+          "cue_event": null
+        },
+        {
+          "t": 16.42,
+          "type": "play_battle",
+          "label": "the ambush",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the tribes attacked",
+          "reanchored": false,
+          "battle": 9,
+          "cue_event": "phase_2"
+        },
+        {
+          "t": 21.64,
+          "type": "play_battle",
+          "label": "three legions destroyed",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "wiped out",
+          "reanchored": false,
+          "battle": 9,
+          "cue_event": "phase_4"
+        },
+        {
+          "t": 22.74,
+          "type": "person",
+          "names": [
+            "Augustus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 22.74,
+          "type": "pulse",
+          "lon": 12.485,
+          "lat": 41.8929,
+          "label": "Augustus",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-augustus"
+        },
+        {
+          "t": 27.17,
+          "type": "person",
+          "names": [
+            "Varus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 28.12,
+          "type": "label",
+          "label": "Varus, give me back my legions",
+          "ms": 3000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "give me back my legions",
+          "reanchored": true,
+          "lat": 52.408,
+          "lon": 8.129,
+          "scale": 60
+        }
+      ],
+      "border": null,
+      "phases": [
+        {
+          "id": "phase_1",
+          "label": "The column is lured into the woods",
+          "effects": null,
+          "frac": 0.0,
+          "t": 0.05,
+          "interpolated": true
+        },
+        {
+          "id": "phase_2",
+          "label": "Ambush along the marching line",
+          "effects": "clash",
+          "frac": 0.194,
+          "t": 16.42,
+          "interpolated": false
+        },
+        {
+          "id": "phase_3",
+          "label": "Into the Kalkriese defile",
+          "effects": "clash",
+          "frac": 0.387,
+          "t": 19.023,
+          "interpolated": true
+        },
+        {
+          "id": "phase_4",
+          "label": "The column is cut to pieces",
+          "effects": "clash",
+          "frac": 0.581,
+          "t": 21.64,
+          "interpolated": false
+        },
+        {
+          "id": "phase_5",
+          "label": "Varus falls; the eagles are lost",
+          "effects": "rout",
+          "frac": 0.806,
+          "t": 25.904,
+          "interpolated": true
+        }
+      ],
+      "counts": {
+        "person": 3,
+        "pulse": 2,
+        "draw_route": 1,
+        "play_battle": 3,
+        "label": 1
+      },
+      "n_actions": 10,
+      "n_words": 65,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "battle:378": {
+      "id": "battle:378",
+      "kind": "battle",
+      "audio": "audio/battle_378.mp3",
+      "duration": 24.22,
+      "title": "Adrianople",
+      "era": null,
+      "year": 378,
+      "actions": [
+        {
+          "t": 0.11,
+          "type": "pulse",
+          "label": "Adrianople, AD 378",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "The emperor Valens",
+          "reanchored": true,
+          "lat": 41.81,
+          "lon": 26.5,
+          "scale": 90
+        },
+        {
+          "t": 0.51,
+          "type": "person",
+          "names": [
+            "Valens"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 8.09,
+          "type": "play_battle",
+          "label": "Adrianople",
+          "ms": 18000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Gothic camp under Fritigern",
+          "reanchored": true,
+          "lat": 41.81,
+          "lon": 26.5,
+          "scale": 90,
+          "battle": 378,
+          "cue_event": null
+        },
+        {
+          "t": 10.38,
+          "type": "label",
+          "label": "the heat of the day",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "in the full heat of the day",
+          "reanchored": true,
+          "lat": 41.81,
+          "lon": 26.5,
+          "scale": 90
+        },
+        {
+          "t": 15.11,
+          "type": "play_battle",
+          "label": "Gothic cavalry from the flank",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "struck from the flank",
+          "reanchored": false,
+          "battle": 378,
+          "cue_event": "phase_3"
+        },
+        {
+          "t": 17.72,
+          "type": "play_battle",
+          "label": "the lines collapse",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "folded in on themselves",
+          "reanchored": false,
+          "battle": 378,
+          "cue_event": "phase_4"
+        },
+        {
+          "t": 22.04,
+          "type": "pulse",
+          "label": "Valens is lost",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the emperor's body was never found",
+          "reanchored": true,
+          "lat": 41.81,
+          "lon": 26.5,
+          "scale": 90
+        }
+      ],
+      "border": null,
+      "phases": [
+        {
+          "id": "phase_1",
+          "label": "A hot march to the wagon circle",
+          "effects": null,
+          "frac": 0.0,
+          "t": 0.05,
+          "interpolated": true
+        },
+        {
+          "id": "phase_2",
+          "label": "A premature Roman attack is thrown back",
+          "effects": "clash",
+          "frac": 0.2,
+          "t": 8.257,
+          "interpolated": true
+        },
+        {
+          "id": "phase_3",
+          "label": "The Gothic cavalry returns like a thunderbolt",
+          "effects": "clash",
+          "frac": 0.367,
+          "t": 15.11,
+          "interpolated": false
+        },
+        {
+          "id": "phase_4",
+          "label": "The infantry is crushed together",
+          "effects": "clash",
+          "frac": 0.567,
+          "t": 17.72,
+          "interpolated": false
+        },
+        {
+          "id": "phase_5",
+          "label": "The eastern army collapses",
+          "effects": "rout",
+          "frac": 0.767,
+          "t": 20.538,
+          "interpolated": true
+        }
+      ],
+      "counts": {
+        "pulse": 2,
+        "person": 1,
+        "play_battle": 3,
+        "label": 1
+      },
+      "n_actions": 7,
+      "n_words": 63,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "battle:636": {
+      "id": "battle:636",
+      "kind": "battle",
+      "audio": "audio/battle_636.mp3",
+      "duration": 28.27,
+      "title": "Yarmouk",
+      "era": null,
+      "year": 636,
+      "actions": [
+        {
+          "t": 0.12,
+          "type": "pulse",
+          "label": "Yarmouk, 636",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "By the Yarmouk River",
+          "reanchored": true,
+          "lat": 32.658,
+          "lon": 35.868,
+          "scale": 90
+        },
+        {
+          "t": 3.07,
+          "type": "play_battle",
+          "label": "Yarmouk",
+          "ms": 22000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a great Byzantine army",
+          "reanchored": true,
+          "lat": 32.658,
+          "lon": 35.868,
+          "scale": 90,
+          "battle": 636,
+          "cue_event": null
+        },
+        {
+          "t": 9.0,
+          "type": "label",
+          "label": "Khalid ibn al-Walid",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Khalid ibn al-Walid",
+          "reanchored": true,
+          "lat": 32.658,
+          "lon": 35.868,
+          "scale": 90
+        },
+        {
+          "t": 11.18,
+          "type": "pulse",
+          "label": "days of fighting",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "After days of fighting in dust and heat",
+          "reanchored": true,
+          "lat": 32.658,
+          "lon": 35.868,
+          "scale": 90
+        },
+        {
+          "t": 15.24,
+          "type": "play_battle",
+          "label": "the cavalry is cut off",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "cavalry was cut off",
+          "reanchored": false,
+          "battle": 636,
+          "cue_event": "phase_3"
+        },
+        {
+          "t": 18.75,
+          "type": "play_battle",
+          "label": "the rout",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "toward the ravines",
+          "reanchored": false,
+          "battle": 636,
+          "cue_event": "phase_5"
+        },
+        {
+          "t": 20.24,
+          "type": "territory_shrink",
+          "label": "Syria lost",
+          "ms": 2500,
+          "disputed": false,
+          "note": "After Yarmouk, Syria is lost for good.",
+          "source": "historian",
+          "phrase": "Syria was lost for good",
+          "reanchored": true,
+          "lat": 36.16,
+          "lon": 36.2,
+          "scale": 45,
+          "year": 636,
+          "territory": "Syria"
+        },
+        {
+          "t": 22.08,
+          "type": "person",
+          "names": [
+            "Heraclius"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 24.93,
+          "type": "label",
+          "label": "Farewell, Syria",
+          "ms": 2500,
+          "disputed": false,
+          "note": "The farewell attributed to Heraclius is a later story.",
+          "source": "historian",
+          "phrase": "Farewell, Syria",
+          "reanchored": true,
+          "lat": 36.16,
+          "lon": 36.2,
+          "scale": 45
+        }
+      ],
+      "border": {
+        "startYear": null,
+        "endYear": null,
+        "cues": [
+          {
+            "t": 20.24,
+            "year": 636,
+            "label": "Syria lost",
+            "note": "After Yarmouk, Syria is lost for good.",
+            "source": "historian",
+            "mode": "shrink"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "id": "phase_1",
+          "label": "Byzantine assaults, Muslim line restored",
+          "effects": "clash",
+          "frac": 0.0,
+          "t": 0.05,
+          "interpolated": true
+        },
+        {
+          "id": "phase_2",
+          "label": "The Muslim right is hard pressed",
+          "effects": "clash",
+          "frac": 0.2,
+          "t": 7.645,
+          "interpolated": true
+        },
+        {
+          "id": "phase_3",
+          "label": "Khalid splits cavalry from infantry",
+          "effects": "clash",
+          "frac": 0.4,
+          "t": 15.24,
+          "interpolated": false
+        },
+        {
+          "id": "phase_4",
+          "label": "The Ruqqad crossing is seized",
+          "effects": null,
+          "frac": 0.6,
+          "t": 17.153,
+          "interpolated": true
+        },
+        {
+          "id": "phase_5",
+          "label": "Retreat into the gorges",
+          "effects": "rout",
+          "frac": 0.767,
+          "t": 18.75,
+          "interpolated": false
+        }
+      ],
+      "counts": {
+        "pulse": 2,
+        "play_battle": 3,
+        "label": 2,
+        "territory_shrink": 1,
+        "person": 1
+      },
+      "n_actions": 9,
+      "n_words": 67,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "battle:1071": {
+      "id": "battle:1071",
+      "kind": "battle",
+      "audio": "audio/battle_1071.mp3",
+      "duration": 27.89,
+      "title": "Manzikert",
+      "era": null,
+      "year": 1071,
+      "actions": [
+        {
+          "t": 0.09,
+          "type": "pulse",
+          "label": "eastern Anatolia, 1071",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "In eastern Anatolia",
+          "reanchored": true,
+          "lat": 39.148,
+          "lon": 42.535,
+          "scale": 60
+        },
+        {
+          "t": 4.03,
+          "type": "draw_route",
+          "label": "Romanos marches east",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the emperor Romanos the Fourth Diogenes",
+          "reanchored": true,
+          "route": "romanos-manzikert"
+        },
+        {
+          "t": 4.51,
+          "type": "person",
+          "names": [
+            "Romanos"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 7.64,
+          "type": "play_battle",
+          "label": "Manzikert",
+          "ms": 20000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "against the Seljuk sultan Alp Arslan",
+          "reanchored": true,
+          "lat": 39.148,
+          "lon": 42.535,
+          "scale": 90,
+          "battle": 1071,
+          "cue_event": null
+        },
+        {
+          "t": 12.37,
+          "type": "play_battle",
+          "label": "the retreat is misread",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a retreat order was misread",
+          "reanchored": false,
+          "battle": 1071,
+          "cue_event": "phase_3"
+        },
+        {
+          "t": 17.36,
+          "type": "person",
+          "names": [
+            "Romanos"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 18.09,
+          "type": "play_battle",
+          "label": "Romanos is captured",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "surrounded and captured",
+          "reanchored": false,
+          "battle": 1071,
+          "cue_event": "phase_5"
+        },
+        {
+          "t": 23.75,
+          "type": "territory_shrink",
+          "label": "Anatolia after Manzikert",
+          "ms": 3000,
+          "disputed": false,
+          "note": "The script places the Turkish settlement of the Anatolian heartland in the years after Manzikert, not on the day of the battle.",
+          "source": "historian",
+          "phrase": "Turkish settlers had spread across the Anatolian heartland",
+          "reanchored": true,
+          "lat": 39.148,
+          "lon": 42.535,
+          "scale": 28,
+          "year": 1071,
+          "territory": "the Anatolian heartland"
+        }
+      ],
+      "border": {
+        "startYear": null,
+        "endYear": null,
+        "cues": [
+          {
+            "t": 23.75,
+            "year": 1071,
+            "label": "Anatolia after Manzikert",
+            "note": "The script places the Turkish settlement of the Anatolian heartland in the years after Manzikert, not on the day of the battle.",
+            "source": "historian",
+            "mode": "shrink"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "id": "phase_1",
+          "label": "Romanos advances on the crescent",
+          "effects": null,
+          "frac": 0.0,
+          "t": 0.05,
+          "interpolated": true
+        },
+        {
+          "id": "phase_2",
+          "label": "Horse-archers pull the line forward",
+          "effects": "clash",
+          "frac": 0.194,
+          "t": 5.754,
+          "interpolated": true
+        },
+        {
+          "id": "phase_3",
+          "label": "The withdrawal is misunderstood",
+          "effects": "clash",
+          "frac": 0.419,
+          "t": 12.37,
+          "interpolated": false
+        },
+        {
+          "id": "phase_4",
+          "label": "The reserve walks away",
+          "effects": null,
+          "frac": 0.613,
+          "t": 15.496,
+          "interpolated": true
+        },
+        {
+          "id": "phase_5",
+          "label": "The emperor is surrounded and taken",
+          "effects": "rout",
+          "frac": 0.774,
+          "t": 18.09,
+          "interpolated": false
+        }
+      ],
+      "counts": {
+        "pulse": 1,
+        "draw_route": 1,
+        "person": 2,
+        "play_battle": 3,
+        "territory_shrink": 1
+      },
+      "n_actions": 8,
+      "n_words": 62,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "battle:1453": {
+      "id": "battle:1453",
+      "kind": "battle",
+      "audio": "audio/battle_1453.mp3",
+      "duration": 29.76,
+      "title": "The Fall of Constantinople",
+      "era": null,
+      "year": 1453,
+      "actions": [
+        {
+          "t": 0.59,
+          "type": "person",
+          "names": [
+            "Mehmed"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 2.3,
+          "type": "play_battle",
+          "label": "the bombardment",
+          "ms": 25000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "giant cannon",
+          "reanchored": false,
+          "lat": 41.0183,
+          "lon": 28.936,
+          "scale": 130,
+          "battle": 1453,
+          "cue_event": "phase_1"
+        },
+        {
+          "t": 3.3,
+          "type": "pulse",
+          "label": "the Theodosian Walls",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "walls that had stood for a thousand years",
+          "reanchored": true,
+          "lat": 41.0183,
+          "lon": 28.936,
+          "scale": 130
+        },
+        {
+          "t": 9.78,
+          "type": "draw_route",
+          "label": "ships over the ridge",
+          "ms": 3000,
+          "disputed": true,
+          "note": "The portage of 22 April is attested; the exact Bosporus start, the track over the Galata ridge, and the launch point into the Horn are disputed.",
+          "source": "historian",
+          "phrase": "hauled overland",
+          "reanchored": false,
+          "lat": 41.035,
+          "lon": 28.978,
+          "scale": 130,
+          "route": "mehmed-1453"
+        },
+        {
+          "t": 12.25,
+          "type": "pulse",
+          "lon": 28.962,
+          "lat": 41.029,
+          "label": "the Golden Horn",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "golden-horn"
+        },
+        {
+          "t": 13.47,
+          "type": "pulse",
+          "label": "seven weeks",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "For seven weeks the defenders held",
+          "reanchored": true,
+          "lat": 41.0183,
+          "lon": 28.936,
+          "scale": 130
+        },
+        {
+          "t": 17.7,
+          "type": "pulse",
+          "lon": 28.978,
+          "lat": 41.008,
+          "label": "the Ottomans",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-the ottomans"
+        },
+        {
+          "t": 18.5,
+          "type": "play_battle",
+          "label": "the St Romanus Gate",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "broke through",
+          "reanchored": false,
+          "lat": 41.024,
+          "lon": 28.926,
+          "scale": 155,
+          "battle": 1453,
+          "cue_event": "phase_5"
+        },
+        {
+          "t": 21.08,
+          "type": "person",
+          "names": [
+            "Constantine"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 24.51,
+          "type": "pulse",
+          "label": "Constantine XI",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "threw off his imperial insignia",
+          "reanchored": true,
+          "lat": 41.024,
+          "lon": 28.926,
+          "scale": 155
+        },
+        {
+          "t": 28.7,
+          "type": "fade_era",
+          "label": "Rome was gone",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Rome was gone",
+          "reanchored": false,
+          "lat": 41.008,
+          "lon": 28.978,
+          "scale": 78
+        }
+      ],
+      "border": null,
+      "phases": [
+        {
+          "id": "phase_1",
+          "label": "The guns open on the Lycus walls",
+          "effects": "fire",
+          "frac": 0.0,
+          "t": 2.3,
+          "interpolated": false
+        },
+        {
+          "id": "phase_2",
+          "label": "Four ships fight into the Horn",
+          "effects": "clash",
+          "frac": 0.167,
+          "t": 6.382,
+          "interpolated": true
+        },
+        {
+          "id": "phase_3",
+          "label": "Ships are hauled over the hill",
+          "effects": null,
+          "frac": 0.306,
+          "t": 9.78,
+          "interpolated": false
+        },
+        {
+          "id": "phase_4",
+          "label": "Weeks of bombardment, mining and failed assaults",
+          "effects": "fire",
+          "frac": 0.472,
+          "t": 14.526,
+          "interpolated": true
+        },
+        {
+          "id": "phase_5",
+          "label": "The final assault, 29 May",
+          "effects": "breach",
+          "frac": 0.611,
+          "t": 18.5,
+          "interpolated": false
+        },
+        {
+          "id": "phase_6",
+          "label": "The city is taken",
+          "effects": "rout",
+          "frac": 0.833,
+          "t": 28.7,
+          "interpolated": false
+        }
+      ],
+      "counts": {
+        "person": 2,
+        "play_battle": 2,
+        "pulse": 5,
+        "draw_route": 1,
+        "fade_era": 1
+      },
+      "n_actions": 11,
+      "n_words": 73,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "spotlight:caesar-augustus_-60": {
+      "id": "spotlight:caesar-augustus_-60",
+      "kind": "spotlight",
+      "audio": "audio/spotlight_caesar-augustus_-60.mp3",
+      "duration": 28.78,
+      "title": "The First Triumvirate",
+      "era": null,
+      "year": -60,
+      "actions": [
+        {
+          "t": 2.14,
+          "type": "fly_to",
+          "label": "Rome, 60 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a private pact",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 130
+        },
+        {
+          "t": 2.14,
+          "type": "pulse",
+          "label": "Rome, 60 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a private pact",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 130
+        },
+        {
+          "t": 5.91,
+          "type": "pulse",
+          "lon": 12.4853,
+          "lat": 41.8926,
+          "label": "the Senate",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "senate"
+        },
+        {
+          "t": 8.33,
+          "type": "person",
+          "names": [
+            "Pompey"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 8.33,
+          "type": "pin",
+          "label": "Pompey, Crassus, Caesar",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Pompey, Rome's greatest general",
+          "reanchored": false,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 155
+        },
+        {
+          "t": 11.58,
+          "type": "person",
+          "names": [
+            "Crassus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 11.58,
+          "type": "pulse",
+          "label": "Crassus",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Crassus, its richest man",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 155
+        },
+        {
+          "t": 14.07,
+          "type": "person",
+          "names": [
+            "Julius Caesar"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 14.07,
+          "type": "pulse",
+          "label": "Caesar",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Julius Caesar, a rising politician",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 155
+        },
+        {
+          "t": 18.91,
+          "type": "flyTo",
+          "lon": 12.485,
+          "lat": 41.8929,
+          "scale": 155,
+          "ms": 1500,
+          "label": "Caesar",
+          "disputed": false
+        },
+        {
+          "t": 18.91,
+          "type": "person",
+          "names": [
+            "Caesar"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 18.91,
+          "type": "pulse",
+          "lon": 12.485,
+          "lat": 41.8929,
+          "label": "Caesar",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-caesar"
+        },
+        {
+          "t": 21.42,
+          "type": "fly_to",
+          "label": "command in Gaul",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "command in Gaul",
+          "reanchored": false,
+          "lat": 46.204,
+          "lon": 6.143,
+          "scale": 45
+        },
+        {
+          "t": 21.42,
+          "type": "pulse",
+          "label": "command in Gaul",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "command in Gaul",
+          "reanchored": false,
+          "lat": 46.204,
+          "lon": 6.143,
+          "scale": 45
+        },
+        {
+          "t": 25.3,
+          "type": "label",
+          "label": "the Republic in danger",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "destroying the Republic",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 78
+        }
+      ],
+      "border": null,
+      "phases": null,
+      "counts": {
+        "fly_to": 2,
+        "pulse": 6,
+        "person": 4,
+        "pin": 1,
+        "flyTo": 1,
+        "label": 1
+      },
+      "n_actions": 15,
+      "n_words": 67,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 0.448,
+      "whisper_weak": true,
+      "whisper_note": "Whisper alignment was weak (partial transcript); official recorded word timings were used instead."
+    },
+    "spotlight:caesar-augustus_-49": {
+      "id": "spotlight:caesar-augustus_-49",
+      "kind": "spotlight",
+      "audio": "audio/spotlight_caesar-augustus_-49.mp3",
+      "duration": 27.38,
+      "title": "The Rubicon",
+      "era": null,
+      "year": -49,
+      "actions": [
+        {
+          "t": 0.11,
+          "type": "pulse",
+          "lon": 12.4853,
+          "lat": 41.8926,
+          "label": "the Senate",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "senate"
+        },
+        {
+          "t": 1.12,
+          "type": "person",
+          "names": [
+            "Julius Caesar"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 1.7,
+          "type": "flyTo",
+          "lon": 12.485,
+          "lat": 41.8929,
+          "scale": 155,
+          "ms": 1500,
+          "label": "Caesar",
+          "disputed": false
+        },
+        {
+          "t": 1.7,
+          "type": "pulse",
+          "lon": 12.485,
+          "lat": 41.8929,
+          "label": "Caesar",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-caesar"
+        },
+        {
+          "t": 2.45,
+          "type": "fly_to",
+          "label": "the edge of Caesar's province",
+          "ms": 2000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "give up his army",
+          "reanchored": true,
+          "lat": 44.17,
+          "lon": 12.4,
+          "scale": 60
+        },
+        {
+          "t": 2.45,
+          "type": "pulse",
+          "label": "the edge of Caesar's province",
+          "ms": 2000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "give up his army",
+          "reanchored": true,
+          "lat": 44.17,
+          "lon": 12.4,
+          "scale": 60
+        },
+        {
+          "t": 7.37,
+          "type": "pin",
+          "label": "the Rubicon",
+          "ms": 2500,
+          "disputed": true,
+          "note": "The identity of the ancient Rubicon is disputed.",
+          "source": "historian",
+          "phrase": "led a single legion to the Rubicon",
+          "reanchored": false,
+          "lat": 44.17,
+          "lon": 12.4,
+          "scale": 130
+        },
+        {
+          "t": 10.0,
+          "type": "label",
+          "label": "the edge of his province",
+          "ms": 2000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "the little river that marked the edge",
+          "reanchored": true,
+          "lat": 44.17,
+          "lon": 12.4,
+          "scale": 130
+        },
+        {
+          "t": 15.08,
+          "type": "pulse",
+          "lon": 12.8,
+          "lat": 42.5,
+          "label": "Italy",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "italy"
+        },
+        {
+          "t": 16.58,
+          "type": "flyTo",
+          "lon": 12.48,
+          "lat": 41.89,
+          "scale": 70,
+          "ms": 1500,
+          "label": "Rome",
+          "disputed": false
+        },
+        {
+          "t": 16.58,
+          "type": "pulse",
+          "lon": 12.48,
+          "lat": 41.89,
+          "label": "Rome",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "rome"
+        },
+        {
+          "t": 18.39,
+          "type": "person",
+          "names": [
+            "Suetonius",
+            "Caesar"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 20.62,
+          "type": "pulse",
+          "label": "Alea iacta est",
+          "ms": 2000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "The die is cast",
+          "reanchored": true,
+          "lat": 44.17,
+          "lon": 12.4,
+          "scale": 130
+        },
+        {
+          "t": 22.43,
+          "type": "draw_route",
+          "label": "Caesar crosses, 49 BC",
+          "ms": 3000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "and crossed",
+          "reanchored": false,
+          "lat": 44.17,
+          "lon": 12.4,
+          "scale": 60,
+          "route": "caesar-pharsalus"
+        },
+        {
+          "t": 22.43,
+          "type": "fly_to",
+          "label": "Caesar crosses, 49 BC",
+          "ms": 2200,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "and crossed",
+          "reanchored": false,
+          "lat": 44.17,
+          "lon": 12.4,
+          "scale": 60
+        },
+        {
+          "t": 23.62,
+          "type": "person",
+          "names": [
+            "Pompey"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 25.18,
+          "type": "fly_to",
+          "label": "Pompey and the Senate flee Italy",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "fled Italy ahead of him",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 45
+        },
+        {
+          "t": 25.18,
+          "type": "pulse",
+          "label": "Pompey and the Senate flee Italy",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "fled Italy ahead of him",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 45
+        }
+      ],
+      "border": null,
+      "phases": null,
+      "counts": {
+        "pulse": 7,
+        "person": 3,
+        "flyTo": 2,
+        "fly_to": 3,
+        "pin": 1,
+        "label": 1,
+        "draw_route": 1
+      },
+      "n_actions": 18,
+      "n_words": 68,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "spotlight:caesar-augustus_-48": {
+      "id": "spotlight:caesar-augustus_-48",
+      "kind": "spotlight",
+      "audio": "audio/spotlight_caesar-augustus_-48.mp3",
+      "duration": 23.62,
+      "title": "Pharsalus",
+      "era": null,
+      "year": -48,
+      "actions": [
+        {
+          "t": 0.17,
+          "type": "fly_to",
+          "label": "Pharsalus, 48 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the plains of Thessaly",
+          "reanchored": true,
+          "lat": 39.297,
+          "lon": 22.384,
+          "scale": 90
+        },
+        {
+          "t": 0.17,
+          "type": "pulse",
+          "label": "Pharsalus, 48 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the plains of Thessaly",
+          "reanchored": true,
+          "lat": 39.297,
+          "lon": 22.384,
+          "scale": 90
+        },
+        {
+          "t": 4.26,
+          "type": "person",
+          "names": [
+            "Pompey",
+            "Caesar"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 6.3,
+          "type": "flyTo",
+          "lon": 12.485,
+          "lat": 41.8929,
+          "scale": 155,
+          "ms": 1500,
+          "label": "Caesar",
+          "disputed": false
+        },
+        {
+          "t": 6.3,
+          "type": "pulse",
+          "lon": 12.485,
+          "lat": 41.8929,
+          "label": "Caesar",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-caesar"
+        },
+        {
+          "t": 6.89,
+          "type": "pin",
+          "label": "Caesar's veterans",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the veterans of Gaul",
+          "reanchored": true,
+          "lat": 39.297,
+          "lon": 22.384,
+          "scale": 90
+        },
+        {
+          "t": 11.66,
+          "type": "pulse",
+          "label": "Pompey's cavalry is broken",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "when Pompey's horsemen charged",
+          "reanchored": false,
+          "lat": 39.297,
+          "lon": 22.384,
+          "scale": 90
+        },
+        {
+          "t": 14.95,
+          "type": "person",
+          "names": [
+            "Pompey"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 15.28,
+          "type": "draw_route",
+          "label": "Pompey flees to Egypt",
+          "ms": 3000,
+          "disputed": false,
+          "note": "No project route file covers Pompey's flight from Pharsalus to Pelusium; fly and mark the path from Pharsalus to Pelusium.",
+          "source": "historian",
+          "phrase": "fled to Egypt",
+          "reanchored": false,
+          "lat": 31.0428,
+          "lon": 32.5473,
+          "scale": 28,
+          "route": null
+        },
+        {
+          "t": 15.28,
+          "type": "fly_to",
+          "label": "Pompey flees to Egypt",
+          "ms": 2200,
+          "disputed": false,
+          "note": "No project route file covers Pompey's flight from Pharsalus to Pelusium; fly and mark the path from Pharsalus to Pelusium.",
+          "source": "historian",
+          "phrase": "fled to Egypt",
+          "reanchored": false,
+          "lat": 31.0428,
+          "lon": 32.5473,
+          "scale": 28
+        },
+        {
+          "t": 18.01,
+          "type": "pulse",
+          "label": "Pelusium",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "stabbed to death as he stepped ashore",
+          "reanchored": true,
+          "lat": 31.0428,
+          "lon": 32.5473,
+          "scale": 78
+        },
+        {
+          "t": 20.34,
+          "type": "person",
+          "names": [
+            "Caesar"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 21.37,
+          "type": "label",
+          "label": "Caesar has no equal",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "no equal in the Roman world",
+          "reanchored": true,
+          "lat": 31.213,
+          "lon": 29.895,
+          "scale": 28
+        }
+      ],
+      "border": null,
+      "phases": null,
+      "counts": {
+        "fly_to": 2,
+        "pulse": 4,
+        "person": 3,
+        "flyTo": 1,
+        "pin": 1,
+        "draw_route": 1,
+        "label": 1
+      },
+      "n_actions": 13,
+      "n_words": 65,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 0.985,
+      "whisper_weak": false
+    },
+    "spotlight:caesar-augustus_-44": {
+      "id": "spotlight:caesar-augustus_-44",
+      "kind": "spotlight",
+      "audio": "audio/spotlight_caesar-augustus_-44.mp3",
+      "duration": 29.81,
+      "title": "The Ides of March",
+      "era": null,
+      "year": -44,
+      "actions": [
+        {
+          "t": 2.21,
+          "type": "flyTo",
+          "lon": 12.485,
+          "lat": 41.8929,
+          "scale": 155,
+          "ms": 1500,
+          "label": "Caesar",
+          "disputed": false
+        },
+        {
+          "t": 2.21,
+          "type": "person",
+          "names": [
+            "Caesar"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 2.21,
+          "type": "pulse",
+          "lon": 12.485,
+          "lat": 41.8929,
+          "label": "Caesar",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-caesar"
+        },
+        {
+          "t": 3.14,
+          "type": "pulse",
+          "label": "dictator perpetuo",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "dictator for life",
+          "reanchored": false,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 130
+        },
+        {
+          "t": 6.13,
+          "type": "label",
+          "label": "a king in all but name",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a king in all but name",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 78
+        },
+        {
+          "t": 8.26,
+          "type": "label",
+          "label": "the Ides of March",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "On the Ides of March",
+          "reanchored": true,
+          "lat": 41.8952,
+          "lon": 12.4743,
+          "scale": 130
+        },
+        {
+          "t": 12.5,
+          "type": "person",
+          "names": [
+            "Brutus",
+            "Cassius"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 12.5,
+          "type": "pin",
+          "label": "Brutus and Cassius",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Brutus and Cassius",
+          "reanchored": true,
+          "lat": 41.8952,
+          "lon": 12.4743,
+          "scale": 155
+        },
+        {
+          "t": 15.84,
+          "type": "pulse",
+          "lon": 12.4853,
+          "lat": 41.8926,
+          "label": "the Senate",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "senate"
+        },
+        {
+          "t": 16.89,
+          "type": "fly_to",
+          "label": "Theatre of Pompey",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Theatre of Pompey",
+          "reanchored": true,
+          "lat": 41.8952,
+          "lon": 12.4743,
+          "scale": 155
+        },
+        {
+          "t": 16.89,
+          "type": "pulse",
+          "label": "Theatre of Pompey",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Theatre of Pompey",
+          "reanchored": true,
+          "lat": 41.8952,
+          "lon": 12.4743,
+          "scale": 155
+        },
+        {
+          "t": 17.46,
+          "type": "person",
+          "names": [
+            "Pompey"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 18.5,
+          "type": "pulse",
+          "label": "the Ides of March",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "stabbed him twenty-three times",
+          "reanchored": false,
+          "lat": 41.8952,
+          "lon": 12.4743,
+          "scale": 155
+        },
+        {
+          "t": 21.39,
+          "type": "label",
+          "label": "they believed they had saved the Republic",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "they had saved the Republic",
+          "reanchored": true,
+          "lat": 41.8952,
+          "lon": 12.4743,
+          "scale": 130
+        },
+        {
+          "t": 28.04,
+          "type": "pin",
+          "label": "Gaius Octavius",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Gaius Octavius",
+          "reanchored": false,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 78
+        }
+      ],
+      "border": null,
+      "phases": null,
+      "counts": {
+        "flyTo": 1,
+        "person": 3,
+        "pulse": 5,
+        "label": 3,
+        "pin": 2,
+        "fly_to": 1
+      },
+      "n_actions": 15,
+      "n_words": 77,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "spotlight:caesar-augustus_-43": {
+      "id": "spotlight:caesar-augustus_-43",
+      "kind": "spotlight",
+      "audio": "audio/spotlight_caesar-augustus_-43.mp3",
+      "duration": 29.4,
+      "title": "The Second Triumvirate",
+      "era": null,
+      "year": -43,
+      "actions": [
+        {
+          "t": 1.61,
+          "type": "fly_to",
+          "label": "Octavian raises an army",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "raised his own army",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 45
+        },
+        {
+          "t": 1.61,
+          "type": "pulse",
+          "label": "Octavian raises an army",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "raised his own army",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 45
+        },
+        {
+          "t": 4.54,
+          "type": "person",
+          "names": [
+            "Octavian",
+            "Mark Antony",
+            "Lepidus"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 9.18,
+          "type": "fly_to",
+          "label": "Bononia, 43 BC",
+          "ms": 2200,
+          "disputed": false,
+          "note": "The compact was made at Bononia (Bologna), then used in Rome.",
+          "source": "historian",
+          "phrase": "the Second Triumvirate",
+          "reanchored": false,
+          "lat": 44.4938,
+          "lon": 11.3426,
+          "scale": 78
+        },
+        {
+          "t": 9.18,
+          "type": "pulse",
+          "label": "Bononia, 43 BC",
+          "ms": 2500,
+          "disputed": false,
+          "note": "The compact was made at Bononia (Bologna), then used in Rome.",
+          "source": "historian",
+          "phrase": "the Second Triumvirate",
+          "reanchored": false,
+          "lat": 44.4938,
+          "lon": 11.3426,
+          "scale": 78
+        },
+        {
+          "t": 12.13,
+          "type": "flyTo",
+          "lon": 12.48,
+          "lat": 41.89,
+          "scale": 70,
+          "ms": 1500,
+          "label": "Rome",
+          "disputed": false
+        },
+        {
+          "t": 12.13,
+          "type": "pulse",
+          "lon": 12.48,
+          "lat": 41.89,
+          "label": "Rome",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "rome"
+        },
+        {
+          "t": 14.61,
+          "type": "pulse",
+          "label": "the proscriptions",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "lists of enemies",
+          "reanchored": false,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 130
+        },
+        {
+          "t": 17.41,
+          "type": "label",
+          "label": "the proscribed",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Hundreds of senators",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 22.58,
+          "type": "pin",
+          "label": "Cicero",
+          "ms": 2000,
+          "disputed": false,
+          "note": "Cicero was killed near Formiae; the project files pin this beat at Bononia and mention Formiae without a separate coordinate, so the pin stays on the Forum where his head and hands were displayed.",
+          "source": "historian",
+          "phrase": "Cicero, the Republic's greatest voice",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 78
+        },
+        {
+          "t": 27.59,
+          "type": "pulse",
+          "label": "the Forum",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "nailed up in the Forum",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 155
+        }
+      ],
+      "border": null,
+      "phases": null,
+      "counts": {
+        "fly_to": 2,
+        "pulse": 5,
+        "person": 1,
+        "flyTo": 1,
+        "label": 1,
+        "pin": 1
+      },
+      "n_actions": 11,
+      "n_words": 78,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "spotlight:caesar-augustus_-42": {
+      "id": "spotlight:caesar-augustus_-42",
+      "kind": "spotlight",
+      "audio": "audio/spotlight_caesar-augustus_-42.mp3",
+      "duration": 25.58,
+      "title": "Philippi",
+      "era": null,
+      "year": -42,
+      "actions": [
+        {
+          "t": 0.09,
+          "type": "fly_to",
+          "label": "Philippi, 42 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "In northern Greece",
+          "reanchored": true,
+          "lat": 41.013,
+          "lon": 24.286,
+          "scale": 90
+        },
+        {
+          "t": 0.09,
+          "type": "pulse",
+          "label": "Philippi, 42 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "In northern Greece",
+          "reanchored": true,
+          "lat": 41.013,
+          "lon": 24.286,
+          "scale": 90
+        },
+        {
+          "t": 4.2,
+          "type": "person",
+          "names": [
+            "Mark Antony",
+            "Octavian"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 6.72,
+          "type": "pin",
+          "label": "Philippi",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "against Caesar's killers",
+          "reanchored": true,
+          "lat": 41.013,
+          "lon": 24.286,
+          "scale": 90
+        },
+        {
+          "t": 8.83,
+          "type": "flyTo",
+          "lon": 24.286,
+          "lat": 41.013,
+          "scale": 90,
+          "ms": 1500,
+          "label": "two battles, three weeks apart",
+          "disputed": false
+        },
+        {
+          "t": 8.83,
+          "type": "pulse",
+          "lon": 24.286,
+          "lat": 41.013,
+          "label": "two battles, three weeks apart",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-two battles three weeks apart"
+        },
+        {
+          "t": 11.17,
+          "type": "person",
+          "names": [
+            "Cassius",
+            "Brutus"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 11.17,
+          "type": "pulse",
+          "label": "two battles, three weeks apart",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Cassius and then Brutus were defeated",
+          "reanchored": false,
+          "lat": 41.013,
+          "lon": 24.286,
+          "scale": 90
+        },
+        {
+          "t": 14.46,
+          "type": "label",
+          "label": "Cassius and Brutus are dead",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "each took his own life",
+          "reanchored": true,
+          "lat": 41.013,
+          "lon": 24.286,
+          "scale": 90
+        },
+        {
+          "t": 21.61,
+          "type": "person",
+          "names": [
+            "Octavian",
+            "Mark Antony"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 21.61,
+          "type": "split_line",
+          "label": "West and East",
+          "ms": 3000,
+          "disputed": false,
+          "note": "A political division of the Roman world between Octavian in the West and Antony in the East after Philippi -- a split of command, not the 395 imperial partition, and not a territorial tear.",
+          "source": "historian",
+          "phrase": "Octavian in the West and Antony in the East",
+          "reanchored": false,
+          "year": -42,
+          "line": [
+            {
+              "lat": 46.0,
+              "lon": 19.1
+            },
+            {
+              "lat": 40.5,
+              "lon": 19.1
+            },
+            {
+              "lat": 30.8,
+              "lon": 19.1
+            }
+          ]
+        }
+      ],
+      "border": {
+        "startYear": null,
+        "endYear": null,
+        "cues": [
+          {
+            "t": 21.61,
+            "year": -42,
+            "label": "West and East",
+            "note": "A political division of the Roman world between Octavian in the West and Antony in the East after Philippi -- a split of command, not the 395 imperial partition, and not a territorial tear.",
+            "source": "historian"
+          }
+        ]
+      },
+      "phases": null,
+      "counts": {
+        "fly_to": 1,
+        "pulse": 3,
+        "person": 3,
+        "pin": 1,
+        "flyTo": 1,
+        "label": 1,
+        "split_line": 1
+      },
+      "n_actions": 11,
+      "n_words": 60,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "spotlight:caesar-augustus_-30": {
+      "id": "spotlight:caesar-augustus_-30",
+      "kind": "spotlight",
+      "audio": "audio/spotlight_caesar-augustus_-30.mp3",
+      "duration": 29.06,
+      "title": "Alexandria",
+      "era": null,
+      "year": -30,
+      "actions": [
+        {
+          "t": 0.3,
+          "type": "fly_to",
+          "label": "after Actium",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the defeat at Actium",
+          "reanchored": true,
+          "lat": 38.925,
+          "lon": 20.725,
+          "scale": 60
+        },
+        {
+          "t": 0.3,
+          "type": "pulse",
+          "label": "after Actium",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the defeat at Actium",
+          "reanchored": true,
+          "lat": 38.925,
+          "lon": 20.725,
+          "scale": 60
+        },
+        {
+          "t": 3.99,
+          "type": "draw_route",
+          "label": "Octavian closes on Egypt",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "closed in on Egypt",
+          "reanchored": true,
+          "lat": 31.213,
+          "lon": 29.895,
+          "scale": 78,
+          "route": "octavian-actium"
+        },
+        {
+          "t": 3.99,
+          "type": "fly_to",
+          "label": "Octavian closes on Egypt",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "closed in on Egypt",
+          "reanchored": true,
+          "lat": 31.213,
+          "lon": 29.895,
+          "scale": 78
+        },
+        {
+          "t": 7.76,
+          "type": "person",
+          "names": [
+            "Mark Antony",
+            "Cleopatra"
+          ],
+          "ms": 3400
+        },
+        {
+          "t": 7.76,
+          "type": "pulse",
+          "label": "the death of Antony",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Antony fell on his sword",
+          "reanchored": false,
+          "lat": 31.213,
+          "lon": 29.895,
+          "scale": 78
+        },
+        {
+          "t": 9.74,
+          "type": "pulse",
+          "label": "the death of Cleopatra",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Cleopatra, the last of the Ptolemies, killed herself",
+          "reanchored": true,
+          "lat": 31.213,
+          "lon": 29.895,
+          "scale": 78
+        },
+        {
+          "t": 15.71,
+          "type": "flyTo",
+          "lon": 12.48,
+          "lat": 41.89,
+          "scale": 70,
+          "ms": 1500,
+          "label": "Rome",
+          "disputed": false
+        },
+        {
+          "t": 15.71,
+          "type": "pulse",
+          "lon": 12.48,
+          "lat": 41.89,
+          "label": "Rome",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "rome"
+        },
+        {
+          "t": 17.59,
+          "type": "label",
+          "label": "the story of the asp",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "by the bite of an asp",
+          "reanchored": true,
+          "lat": 31.213,
+          "lon": 29.895,
+          "scale": 78
+        },
+        {
+          "t": 20.13,
+          "type": "fly_to",
+          "label": "Egypt",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Egypt, with its vast harvests of grain",
+          "reanchored": true,
+          "lat": 31.213,
+          "lon": 29.895,
+          "scale": 45
+        },
+        {
+          "t": 20.13,
+          "type": "pulse",
+          "label": "Egypt",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Egypt, with its vast harvests of grain",
+          "reanchored": true,
+          "lat": 31.213,
+          "lon": 29.895,
+          "scale": 45
+        },
+        {
+          "t": 23.12,
+          "type": "territory_expand",
+          "label": "Egypt annexed, 30 BC",
+          "ms": 3000,
+          "disputed": false,
+          "note": "Egypt becomes Octavian's personal province in 30 BC.",
+          "source": "historian",
+          "phrase": "became Octavian's personal province",
+          "reanchored": false,
+          "lat": 31.213,
+          "lon": 29.895,
+          "scale": 45,
+          "year": -30,
+          "territory": "Egypt"
+        },
+        {
+          "t": 27.34,
+          "type": "label",
+          "label": "no rival left",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "he had no rival left",
+          "reanchored": true,
+          "lat": 31.213,
+          "lon": 29.895,
+          "scale": 28
+        }
+      ],
+      "border": {
+        "startYear": null,
+        "endYear": null,
+        "cues": [
+          {
+            "t": 23.12,
+            "year": -30,
+            "label": "Egypt annexed, 30 BC",
+            "note": "Egypt becomes Octavian's personal province in 30 BC.",
+            "source": "historian",
+            "mode": "expand"
+          }
+        ]
+      },
+      "phases": null,
+      "counts": {
+        "fly_to": 3,
+        "pulse": 5,
+        "draw_route": 1,
+        "person": 1,
+        "flyTo": 1,
+        "label": 2,
+        "territory_expand": 1
+      },
+      "n_actions": 14,
+      "n_words": 68,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "spotlight:caesar-augustus_-27": {
+      "id": "spotlight:caesar-augustus_-27",
+      "kind": "spotlight",
+      "audio": "audio/spotlight_caesar-augustus_-27.mp3",
+      "duration": 29.81,
+      "title": "Augustus",
+      "era": null,
+      "year": -27,
+      "actions": [
+        {
+          "t": 0.08,
+          "type": "person",
+          "names": [
+            "Octavian"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 0.75,
+          "type": "fly_to",
+          "label": "the Senate, January 27 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "stood before the Senate",
+          "reanchored": true,
+          "lat": 41.8925,
+          "lon": 12.4852,
+          "scale": 130
+        },
+        {
+          "t": 0.75,
+          "type": "pulse",
+          "label": "the Senate, January 27 BC",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "stood before the Senate",
+          "reanchored": true,
+          "lat": 41.8925,
+          "lon": 12.4852,
+          "scale": 130
+        },
+        {
+          "t": 4.5,
+          "type": "pulse",
+          "label": "the powers handed back",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "handed back his powers",
+          "reanchored": false,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 155
+        },
+        {
+          "t": 7.03,
+          "type": "label",
+          "label": "the Republic 'restored'",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Republic was restored",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 78
+        },
+        {
+          "t": 8.82,
+          "type": "pulse",
+          "lon": 12.4853,
+          "lat": 41.8926,
+          "label": "the Senate",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "senate"
+        },
+        {
+          "t": 12.14,
+          "type": "pulse",
+          "label": "Augustus",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a new name, Augustus",
+          "reanchored": false,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 130
+        },
+        {
+          "t": 13.34,
+          "type": "person",
+          "names": [
+            "Augustus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 17.01,
+          "type": "label",
+          "label": "princeps",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the first citizen, the princeps",
+          "reanchored": true,
+          "lat": 41.8929,
+          "lon": 12.485,
+          "scale": 78
+        },
+        {
+          "t": 24.68,
+          "type": "fly_to",
+          "label": "one man ruled Rome",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "one man ruled Rome",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 24.68,
+          "type": "highlight_city",
+          "label": "one man ruled Rome",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "one man ruled Rome",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 26.17,
+          "type": "flyTo",
+          "lon": 12.4852,
+          "lat": 41.8925,
+          "scale": 130,
+          "ms": 1500,
+          "label": "the Republic",
+          "disputed": false
+        },
+        {
+          "t": 26.17,
+          "type": "pulse",
+          "lon": 12.4852,
+          "lat": 41.8925,
+          "label": "the Republic",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-the republic"
+        },
+        {
+          "t": 28.18,
+          "type": "fade_era",
+          "label": "the Empire begins",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Empire had begun",
+          "reanchored": false,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        }
+      ],
+      "border": null,
+      "phases": null,
+      "counts": {
+        "person": 2,
+        "fly_to": 2,
+        "pulse": 5,
+        "label": 2,
+        "highlight_city": 1,
+        "flyTo": 1,
+        "fade_era": 1
+      },
+      "n_actions": 14,
+      "n_words": 77,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 0.987,
+      "whisper_weak": false
+    },
+    "spotlight:caesar-augustus_14": {
+      "id": "spotlight:caesar-augustus_14",
+      "kind": "spotlight",
+      "audio": "audio/spotlight_caesar-augustus_14.mp3",
+      "duration": 31.49,
+      "title": "Death of Augustus",
+      "era": null,
+      "year": 14,
+      "actions": [
+        {
+          "t": 0.11,
+          "type": "fly_to",
+          "label": "Nola, AD 14",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "At Nola in southern Italy",
+          "reanchored": true,
+          "lat": 40.926,
+          "lon": 14.5273,
+          "scale": 78
+        },
+        {
+          "t": 0.11,
+          "type": "pulse",
+          "label": "Nola, AD 14",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "At Nola in southern Italy",
+          "reanchored": true,
+          "lat": 40.926,
+          "lon": 14.5273,
+          "scale": 78
+        },
+        {
+          "t": 4.67,
+          "type": "flyTo",
+          "lon": 12.485,
+          "lat": 41.8929,
+          "scale": 130,
+          "ms": 1500,
+          "label": "Augustus",
+          "disputed": false
+        },
+        {
+          "t": 4.67,
+          "type": "person",
+          "names": [
+            "Augustus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 4.67,
+          "type": "pulse",
+          "lon": 12.485,
+          "lat": 41.8929,
+          "label": "Augustus",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-augustus"
+        },
+        {
+          "t": 7.66,
+          "type": "label",
+          "label": "the Republic is a memory",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "almost no one alive remembered the Republic",
+          "reanchored": true,
+          "lat": 40.926,
+          "lon": 14.5273,
+          "scale": 60
+        },
+        {
+          "t": 10.63,
+          "type": "person",
+          "names": [
+            "Suetonius"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 13.03,
+          "type": "fly_to",
+          "label": "a city of brick",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "found Rome a city of brick",
+          "reanchored": false,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 13.03,
+          "type": "pulse",
+          "label": "a city of brick",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "found Rome a city of brick",
+          "reanchored": false,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 15.89,
+          "type": "pulse",
+          "label": "a city of marble",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "a city of marble",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 19.57,
+          "type": "label",
+          "label": "the comedy of life",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "whether he had played his part well",
+          "reanchored": true,
+          "lat": 40.926,
+          "lon": 14.5273,
+          "scale": 78
+        },
+        {
+          "t": 21.36,
+          "type": "flyTo",
+          "lon": 14.5273,
+          "lat": 40.926,
+          "scale": 78,
+          "ms": 1500,
+          "label": "the comedy of life",
+          "disputed": false
+        },
+        {
+          "t": 21.36,
+          "type": "pulse",
+          "lon": 14.5273,
+          "lat": 40.926,
+          "label": "the comedy of life",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "hist-the comedy of life"
+        },
+        {
+          "t": 25.79,
+          "type": "fly_to",
+          "label": "Tiberius succeeds",
+          "ms": 2200,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "passed smoothly to his stepson Tiberius",
+          "reanchored": false,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 25.79,
+          "type": "highlight_city",
+          "label": "Tiberius succeeds",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "passed smoothly to his stepson Tiberius",
+          "reanchored": false,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 27.63,
+          "type": "person",
+          "names": [
+            "Tiberius"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 28.97,
+          "type": "fade_era",
+          "label": "the Empire outlives its founder",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "The Empire had outlived its founder",
+          "reanchored": true,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 28
+        }
+      ],
+      "border": null,
+      "phases": null,
+      "counts": {
+        "fly_to": 3,
+        "pulse": 5,
+        "flyTo": 2,
+        "person": 3,
+        "label": 2,
+        "highlight_city": 1,
+        "fade_era": 1
+      },
+      "n_actions": 17,
+      "n_words": 81,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "title:title_card": {
+      "id": "title:title_card",
+      "kind": "title",
+      "audio": "audio/title_card.mp3",
+      "duration": 49.75,
+      "title": "Arrival in Rome, AD 357",
+      "era": null,
+      "year": null,
+      "actions": [
+        {
+          "t": 0.49,
+          "type": "person",
+          "names": [
+            "Constantius the Second"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 2.93,
+          "type": "pulse",
+          "lon": 12.48,
+          "lat": 41.89,
+          "label": "Rome",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "rome"
+        },
+        {
+          "t": 7.61,
+          "type": "draw_route",
+          "label": "the Via Flaminia",
+          "ms": 3000,
+          "disputed": false,
+          "note": "Inbound path of the Via Flaminia from the north, as reconstructed in arrivals.json (Ammianus names Ocriculum).",
+          "source": "historian",
+          "phrase": "comes down the Via Flaminia",
+          "reanchored": true,
+          "lat": 42.4136,
+          "lon": 12.4663,
+          "scale": 45,
+          "route": null
+        },
+        {
+          "t": 10.18,
+          "type": "pulse",
+          "label": "Ocriculum",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "past Ocriculum",
+          "reanchored": true,
+          "lat": 42.4136,
+          "lon": 12.4663,
+          "scale": 78
+        },
+        {
+          "t": 11.91,
+          "type": "pulse",
+          "label": "Pons Mulvius",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "over the Milvian Bridge",
+          "reanchored": false,
+          "lat": 41.9355,
+          "lon": 12.467,
+          "scale": 130
+        },
+        {
+          "t": 14.22,
+          "type": "pulse",
+          "label": "Aurelian Walls and Porta Flaminia",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the great brick walls of Aurelian",
+          "reanchored": false,
+          "lat": 41.9116,
+          "lon": 12.476,
+          "scale": 130
+        },
+        {
+          "t": 15.79,
+          "type": "person",
+          "names": [
+            "Aurelian"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 18.07,
+          "type": "pulse",
+          "lon": 12.476,
+          "lat": 41.9116,
+          "label": "the Aurelian Walls",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "aurelian-walls"
+        },
+        {
+          "t": 19.46,
+          "type": "pulse",
+          "label": "Rome",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Then Rome opens before you",
+          "reanchored": false,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 23.51,
+          "type": "pulse",
+          "label": "Mausoleum of Augustus",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "The Mausoleum of Augustus",
+          "reanchored": true,
+          "lat": 41.906,
+          "lon": 12.4764,
+          "scale": 155
+        },
+        {
+          "t": 24.59,
+          "type": "person",
+          "names": [
+            "Augustus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 25.7,
+          "type": "pulse",
+          "label": "the Pantheon",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Pantheon under its roof",
+          "reanchored": false,
+          "lat": 41.8986,
+          "lon": 12.4768,
+          "scale": 155
+        },
+        {
+          "t": 31.47,
+          "type": "pulse",
+          "label": "Forum of Trajan",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "He reaches the Forum of Trajan",
+          "reanchored": false,
+          "lat": 41.8955,
+          "lon": 12.4857,
+          "scale": 155
+        },
+        {
+          "t": 32.55,
+          "type": "person",
+          "names": [
+            "Trajan"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 36.92,
+          "type": "person",
+          "names": [
+            "Ammianus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 41.14,
+          "type": "label",
+          "label": "the capital of the world",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "This is the capital of the world",
+          "reanchored": false,
+          "lat": 41.8955,
+          "lon": 12.4857,
+          "scale": 78
+        },
+        {
+          "t": 45.39,
+          "type": "fade_era",
+          "label": "the story begins",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "from two brothers on the Tiber",
+          "reanchored": false,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 28
+        },
+        {
+          "t": 48.3,
+          "type": "pulse",
+          "lon": 28.98,
+          "lat": 41.01,
+          "label": "Constantinople",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "constantinople"
+        }
+      ],
+      "border": null,
+      "phases": null,
+      "counts": {
+        "person": 5,
+        "pulse": 10,
+        "draw_route": 1,
+        "label": 1,
+        "fade_era": 1
+      },
+      "n_actions": 18,
+      "n_words": 120,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "arrival:rome-357": {
+      "id": "arrival:rome-357",
+      "kind": "arrival",
+      "audio": "audio/arrival_rome-357.mp3",
+      "duration": 49.75,
+      "title": "Arrival in Rome, AD 357",
+      "era": null,
+      "year": null,
+      "actions": [
+        {
+          "t": 0.49,
+          "type": "person",
+          "names": [
+            "Constantius the Second"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 2.93,
+          "type": "pulse",
+          "lon": 12.48,
+          "lat": 41.89,
+          "label": "Rome",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "rome"
+        },
+        {
+          "t": 7.61,
+          "type": "draw_route",
+          "label": "the Via Flaminia",
+          "ms": 3000,
+          "disputed": false,
+          "note": "Inbound path of the Via Flaminia from the north, as reconstructed in arrivals.json (Ammianus names Ocriculum).",
+          "source": "historian",
+          "phrase": "comes down the Via Flaminia",
+          "reanchored": true,
+          "lat": 42.4136,
+          "lon": 12.4663,
+          "scale": 45,
+          "route": null
+        },
+        {
+          "t": 10.18,
+          "type": "pulse",
+          "label": "Ocriculum",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "past Ocriculum",
+          "reanchored": true,
+          "lat": 42.4136,
+          "lon": 12.4663,
+          "scale": 78
+        },
+        {
+          "t": 11.91,
+          "type": "pulse",
+          "label": "Pons Mulvius",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "over the Milvian Bridge",
+          "reanchored": false,
+          "lat": 41.9355,
+          "lon": 12.467,
+          "scale": 130
+        },
+        {
+          "t": 14.22,
+          "type": "pulse",
+          "label": "Aurelian Walls and Porta Flaminia",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the great brick walls of Aurelian",
+          "reanchored": false,
+          "lat": 41.9116,
+          "lon": 12.476,
+          "scale": 130
+        },
+        {
+          "t": 15.79,
+          "type": "person",
+          "names": [
+            "Aurelian"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 18.07,
+          "type": "pulse",
+          "lon": 12.476,
+          "lat": 41.9116,
+          "label": "the Aurelian Walls",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "aurelian-walls"
+        },
+        {
+          "t": 19.46,
+          "type": "pulse",
+          "label": "Rome",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "Then Rome opens before you",
+          "reanchored": false,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 78
+        },
+        {
+          "t": 23.51,
+          "type": "pulse",
+          "label": "Mausoleum of Augustus",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "The Mausoleum of Augustus",
+          "reanchored": true,
+          "lat": 41.906,
+          "lon": 12.4764,
+          "scale": 155
+        },
+        {
+          "t": 24.59,
+          "type": "person",
+          "names": [
+            "Augustus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 25.7,
+          "type": "pulse",
+          "label": "the Pantheon",
+          "ms": 2000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Pantheon under its roof",
+          "reanchored": false,
+          "lat": 41.8986,
+          "lon": 12.4768,
+          "scale": 155
+        },
+        {
+          "t": 31.47,
+          "type": "pulse",
+          "label": "Forum of Trajan",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "He reaches the Forum of Trajan",
+          "reanchored": false,
+          "lat": 41.8955,
+          "lon": 12.4857,
+          "scale": 155
+        },
+        {
+          "t": 32.55,
+          "type": "person",
+          "names": [
+            "Trajan"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 36.92,
+          "type": "person",
+          "names": [
+            "Ammianus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 41.14,
+          "type": "label",
+          "label": "the capital of the world",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "This is the capital of the world",
+          "reanchored": false,
+          "lat": 41.8955,
+          "lon": 12.4857,
+          "scale": 78
+        },
+        {
+          "t": 45.39,
+          "type": "fade_era",
+          "label": "the story begins",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "from two brothers on the Tiber",
+          "reanchored": false,
+          "lat": 41.89,
+          "lon": 12.48,
+          "scale": 28
+        },
+        {
+          "t": 48.3,
+          "type": "pulse",
+          "lon": 28.98,
+          "lat": 41.01,
+          "label": "Constantinople",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "constantinople"
+        }
+      ],
+      "border": null,
+      "phases": null,
+      "counts": {
+        "person": 5,
+        "pulse": 10,
+        "draw_route": 1,
+        "label": 1,
+        "fade_era": 1
+      },
+      "n_actions": 18,
+      "n_words": 120,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 1.0,
+      "whisper_weak": false
+    },
+    "arrival:constantinople-987": {
+      "id": "arrival:constantinople-987",
+      "kind": "arrival",
+      "audio": "audio/arrival_constantinople-987.mp3",
+      "duration": 45.17,
+      "title": "Arrival at Constantinople, c. 987",
+      "era": null,
+      "year": null,
+      "actions": [
+        {
+          "t": 0.82,
+          "type": "pulse",
+          "label": "Kiev",
+          "ms": 2500,
+          "disputed": true,
+          "note": "Reconstructed starting point of the Dnieper road; the 987 chronicle entry does not describe the harbour.",
+          "source": "historian",
+          "phrase": "Prince Vladimir of Kiev",
+          "reanchored": true,
+          "lat": 50.464,
+          "lon": 30.516,
+          "scale": 78
+        },
+        {
+          "t": 1.16,
+          "type": "person",
+          "names": [
+            "Vladimir"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 8.07,
+          "type": "draw_route",
+          "label": "down the Dnieper",
+          "ms": 3000,
+          "disputed": true,
+          "note": "The Dnieper-Black Sea path is a reconstruction of the attested tenth-century Rus' water road, not a route described in the 987 entry.",
+          "source": "historian",
+          "phrase": "come down the Dnieper",
+          "reanchored": false,
+          "lat": 47.816,
+          "lon": 35.08,
+          "scale": 28,
+          "route": null
+        },
+        {
+          "t": 9.33,
+          "type": "pulse",
+          "label": "the Black Sea",
+          "ms": 2000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "across the Black Sea",
+          "reanchored": true,
+          "lat": 45.16,
+          "lon": 29.76,
+          "scale": 28
+        },
+        {
+          "t": 11.03,
+          "type": "pulse",
+          "label": "the Bosporus",
+          "ms": 2000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "through the Bosporus",
+          "reanchored": false,
+          "lat": 41.211,
+          "lon": 29.098,
+          "scale": 60
+        },
+        {
+          "t": 14.78,
+          "type": "pulse",
+          "label": "the Golden Horn harbours",
+          "ms": 2500,
+          "disputed": true,
+          "note": "The landing place of this embassy is not recorded; Prosphorion / Neorion is the usual harbour for Rus' ships.",
+          "source": "historian",
+          "phrase": "into the harbours of the Golden Horn",
+          "reanchored": false,
+          "lat": 41.0186,
+          "lon": 28.9745,
+          "scale": 130
+        },
+        {
+          "t": 16.92,
+          "type": "pulse",
+          "lon": 28.98,
+          "lat": 41.01,
+          "label": "Constantinople",
+          "ms": 2400,
+          "disputed": false,
+          "style": "glow",
+          "place": "constantinople"
+        },
+        {
+          "t": 22.8,
+          "type": "pulse",
+          "label": "Hagia Sophia",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "the Great Church, Hagia Sophia",
+          "reanchored": false,
+          "lat": 41.0085,
+          "lon": 28.9799,
+          "scale": 155
+        },
+        {
+          "t": 25.71,
+          "type": "pulse",
+          "label": "the dome",
+          "ms": 2500,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "A dome that seems to hang",
+          "reanchored": false,
+          "lat": 41.0085,
+          "lon": 28.9799,
+          "scale": 200
+        },
+        {
+          "t": 35.01,
+          "type": "label",
+          "label": "We knew not whether we were in heaven or on earth",
+          "ms": 3000,
+          "disputed": false,
+          "note": "",
+          "source": "historian",
+          "phrase": "We knew not whether",
+          "reanchored": false,
+          "lat": 41.0085,
+          "lon": 28.9799,
+          "scale": 78
+        },
+        {
+          "t": 39.32,
+          "type": "person",
+          "names": [
+            "Vladimir"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 39.32,
+          "type": "pulse",
+          "label": "the baptism of the Rus",
+          "ms": 3000,
+          "disputed": true,
+          "note": "",
+          "source": "historian",
+          "phrase": "Vladimir and his people were baptized",
+          "reanchored": false,
+          "lat": 50.464,
+          "lon": 30.516,
+          "scale": 78
+        }
+      ],
+      "border": null,
+      "phases": null,
+      "counts": {
+        "pulse": 8,
+        "person": 2,
+        "draw_route": 1,
+        "label": 1
+      },
+      "n_actions": 12,
+      "n_words": 119,
+      "timing_source": "voice-timings.json (recorded word starts)",
+      "whisper_quality": 0.983,
+      "whisper_weak": false
+    }
+  },
+  "_summary": {
+    "n_clips": 33,
+    "actions_by_type": {
+      "pulse": 148,
+      "fly_to": 49,
+      "person": 76,
+      "pin": 16,
+      "label": 38,
+      "highlight_city": 6,
+      "flyTo": 20,
+      "territory_expand": 9,
+      "draw_route": 15,
+      "territory_shrink": 9,
+      "split_line": 2,
+      "fade_era": 7,
+      "play_battle": 28
+    },
+    "mean_actions_by_kind": {
+      "era": 13.8,
+      "battle": 9.1,
+      "spotlight": 14.2,
+      "title": 18.0,
+      "arrival": 15.0
+    },
+    "action_counts_by_kind": {
+      "era": [
+        11,
+        13,
+        15,
+        14,
+        14,
+        14,
+        11,
+        17,
+        16,
+        12,
+        13,
+        15
+      ],
+      "battle": [
+        7,
+        9,
+        12,
+        9,
+        10,
+        7,
+        9,
+        8,
+        11
+      ],
+      "spotlight": [
+        15,
+        18,
+        13,
+        15,
+        11,
+        11,
+        14,
+        14,
+        17
+      ],
+      "title": [
+        18
+      ],
+      "arrival": [
+        18,
+        12
+      ]
+    },
+    "whisper_weak_but_official_used": [
+      "spotlight:caesar-augustus_-60"
+    ]
+  }
+}
