@@ -1,0 +1,5501 @@
+{
+  "title": "Roman Atlas: points of interest",
+  "version": "1.0",
+  "updated": "2026-12-01",
+  "purpose": "Dated, sourced points of interest for the map engine: cities, roads, walls, aqueducts, mines, harbours, churches and natural features, with Peutinger-style icon types. Written by the Militarily Historian for Game Dev to render with map-style-roman.json.",
+  "conventions": {
+    "coordinates": "WGS84 decimal degrees; lat north, lon east (negative lon = west of Greenwich). Same as routes.json, battles.json and arrivals.json.",
+    "years": "Negative = BC (753 BC = -753), no year zero, same as battles.json. visible_until null = still standing/inhabited at the end of the atlas (1453).",
+    "visible_from_clip": "A value of -800 means 'already old when the atlas begins' (the real, earlier date is in disputed_note or blurb). Never show a POI before visible_from.",
+    "visible_until": "The last year to draw the POI as a living place. After it, show a ruin ghost only if the style guide allows; otherwise hide.",
+    "dormant_years": "[from, until]: draw only as a faint ruin between these years (e.g. Carthage 146-44 BC, Corinth 146-44 BC).",
+    "eras": "Era ids from era-styles.json. A POI is listed in every era whose year range it overlaps; eras are computed from visible_from/visible_until.",
+    "name_phases": "Where a name changes (Byzantium to Constantinople 330; Jerusalem to Aelia Capitolina c. 130), show the name whose from/until range contains the current year.",
+    "phases": "Dated roles or rebuildings (e.g. Ravenna as Western capital 402-476; Pantheon rebuilt c. 125).",
+    "path": "Linear features only (roads, walls, aqueducts, rivers, straits, mountain chains): waypoints in drawing order. lat/lon is a label anchor on the feature. Waypoints are approximate (about 1-5 km) and are for stylised lines, not surveying.",
+    "importance": "1 = show only when zoomed in close; 2 = regional zoom; 3 = always show at empire-wide zoom (cull to the style guide's caps).",
+    "disputed": "true where location, date or identification is uncertain; disputed_note says why. Draw disputed sites with a dotted outline or a small 'c.' mark per the style guide.",
+    "by_era": "Short spoken narration (about 20-40 s) for the tap/click card, per era, for importance-3 POIs and a few others. audio is the file name to record (audio/poi_<id>_<era>.mp3). approx_seconds is an estimate at about 2.45 words per second. POIs with an empty by_era have no spoken narration yet.",
+    "kinds_added": "'monument' (Colosseum, Trajan's Column, Arch of Constantine, Hippodrome, Colossus of Rhodes, Cloaca Maxima) is added to the requested kinds. subkind refines natural_feature (river, strait, mountain, pass, hill), harbour (lighthouse) and monument (amphitheatre, arch, baths, sewer). tags mark secondary roles (legionary_base, spa, city)."
+  },
+  "era_ids": [
+    "founding-legend",
+    "kingdom",
+    "early-republic",
+    "mediterranean-expansion",
+    "late-republic",
+    "principate",
+    "crisis",
+    "tetrarchy-constantine",
+    "western-fall",
+    "justinian",
+    "middle-byzantine",
+    "late-byzantine"
+  ],
+  "icon_types": [
+    "twin_towers_city",
+    "enthroned_tyche",
+    "bath_house",
+    "temple",
+    "harbour",
+    "fort",
+    "church_dome",
+    "aqueduct_arches",
+    "mine",
+    "wall_line",
+    "road_line",
+    "bridge_arch",
+    "amphitheatre",
+    "palace_arcade",
+    "lighthouse",
+    "mountain_chain",
+    "volcano",
+    "river_ribbon",
+    "strait",
+    "pass_gate"
+  ],
+  "pois": [
+    {
+      "id": "rome",
+      "name_modern": "Rome",
+      "name_period": {
+        "latin": "Roma",
+        "greek": "Ῥώμη"
+      },
+      "kind": "capital",
+      "lat": 41.8925,
+      "lon": 12.4853,
+      "visible_from": -753,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "phases": [
+        {
+          "from": -753,
+          "until": 284,
+          "label": "Capital of the Roman world"
+        },
+        {
+          "from": 284,
+          "until": 476,
+          "label": "Symbolic capital; emperors resident elsewhere"
+        }
+      ],
+      "icon": "enthroned_tyche",
+      "importance": 3,
+      "blurb": "Traditionally founded by Romulus in 753 BC; archaeology shows hilltop villages merging in the 8th-6th centuries BC. Capital of the Republic and empire, and its symbolic heart after the court left.",
+      "source": "Livy 1.3-7; Varro (753 BC); Cornell, The Beginnings of Rome (1995); Tabula Peutingeriana (Roma enthroned)",
+      "disputed": true,
+      "disputed_note": "Foundation date 753 BC is the traditional (Varronian) date, not an archaeological one.",
+      "by_era": [
+        {
+          "era": "kingdom",
+          "narration": "Picture huts on a hill, above a ford in the river Tiber. That was Rome. Tradition says Romulus marked out its first walls in 753 BC. Archaeologists tell a slower story... small villages on the Palatine and its neighbours, drawn together over a century or two. Later tradition credits the kings, and the Etruscans beside them, with draining the marshy valley below. That valley became the Forum. And a cluster of hill villages became a city.",
+          "audio": "audio/poi_rome_kingdom.mp3",
+          "duration_seconds": 32.52,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "principate",
+          "narration": "Now it is the largest city in the world. Perhaps a million people... living in brick apartment blocks, crowded around marble temples. Augustus liked to boast that he had found a city of brick and left one of marble. Water arrived by aqueduct. Grain came by ship from Egypt and Africa. The Forum, the Colosseum and Trajan's great column crowded the hills. Every road in the empire led, sooner or later, back here.",
+          "audio": "audio/poi_rome_principate.mp3",
+          "duration_seconds": 30.38,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "western-fall",
+          "narration": "In 410, a Gothic army under Alaric walked into Rome. It was the first time in nearly eight hundred years that a foreign enemy had taken the city. The emperors by then lived at Ravenna, behind marshes. In 455, the Vandals came by sea and plundered Rome for two weeks. And yet the city lived on... its Senate still met, its bishops grew in power, and its name still meant something.",
+          "audio": "audio/poi_rome_western-fall.mp3",
+          "duration_seconds": 27.12,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "ostia",
+      "name_modern": "Ostia Antica",
+      "name_period": {
+        "latin": "Ostia",
+        "greek": "Ὤστια"
+      },
+      "kind": "port",
+      "lat": 41.7557,
+      "lon": 12.2915,
+      "visible_from": -350,
+      "visible_until": 830,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine"
+      ],
+      "icon": "harbour",
+      "importance": 2,
+      "blurb": "Rome's river port at the Tiber mouth. Its first fortified camp dates to the 4th century BC; grain, wine and marble were unloaded and carried upriver. Declined as Portus took over.",
+      "source": "Livy 1.33; Meiggs, Roman Ostia (1973)",
+      "disputed": true,
+      "disputed_note": "Livy credits King Ancus Marcius (7th c. BC); the earliest excavated structure is a mid-4th-century BC castrum. Gradual abandonment; Gregoriopolis was fortified nearby c. 830.",
+      "by_era": []
+    },
+    {
+      "id": "portus",
+      "name_modern": "Portus (Fiumicino)",
+      "name_period": {
+        "latin": "Portus Augusti",
+        "greek": "Πόρτος"
+      },
+      "kind": "harbour",
+      "lat": 41.785,
+      "lon": 12.258,
+      "visible_from": 46,
+      "visible_until": 600,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian"
+      ],
+      "icon": "harbour",
+      "importance": 2,
+      "blurb": "Harbour begun by Claudius to relieve Ostia, inaugurated c. AD 46 and enlarged by Trajan with a hexagonal basin (AD 100-112). Rome's main port for grain into late antiquity.",
+      "source": "Suetonius, Claudius 20; Cassius Dio 60.11; Keay et al., Portus (2005)",
+      "disputed": false,
+      "note": "Works began AD 42; the dedication year is c. 46. End date approximate: silting and decline after the 6th century.",
+      "by_era": []
+    },
+    {
+      "id": "carthage",
+      "name_modern": "Tunis (Carthage)",
+      "name_period": {
+        "latin": "Carthago",
+        "greek": "Καρχηδών",
+        "punic": "Qart-hadasht (New City)"
+      },
+      "kind": "city",
+      "lat": 36.8528,
+      "lon": 10.3233,
+      "visible_from": -814,
+      "visible_until": 698,
+      "dormant_years": [
+        -146,
+        -44
+      ],
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine"
+      ],
+      "phases": [
+        {
+          "from": -814,
+          "until": -146,
+          "label": "Punic capital"
+        },
+        {
+          "from": -44,
+          "until": 439,
+          "label": "Roman colony, capital of Africa Proconsularis"
+        },
+        {
+          "from": 439,
+          "until": 533,
+          "label": "Vandal capital"
+        },
+        {
+          "from": 533,
+          "until": 698,
+          "label": "Byzantine exarchate of Africa"
+        }
+      ],
+      "icon": "twin_towers_city",
+      "importance": 3,
+      "blurb": "Phoenician Qart-hadasht, the great rival of Rome. Destroyed by Scipio Aemilianus in 146 BC; refounded as a Roman colony under Caesar and Augustus and later a Vandal and Byzantine capital.",
+      "source": "Timaeus ap. Dion. Hal.; Polybius 38; Appian, Punica 128-135; Lancel, Carthage (1995)",
+      "disputed": true,
+      "disputed_note": "Traditional foundation date c. 814 BC (Timaeus); earliest excavated levels are 8th century BC. Colony planned by Caesar (44 BC), established c. 29 BC.",
+      "by_era": [
+        {
+          "era": "mediterranean-expansion",
+          "narration": "Carthage kept its warships in a circular harbour, with room for some two hundred ships. Appian describes it. Rome fought this city for more than a century. In 146 BC, after a three-year siege, Scipio Aemilianus took it street by street. The survivors were sold into slavery, and the city burned for days. The story that the Romans sowed the ground with salt, though... that is a much later invention.",
+          "audio": "audio/poi_carthage_mediterranean-expansion.mp3",
+          "duration_seconds": 29.3,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "principate",
+          "narration": "Caesar planned a new colony on the ruins, and Augustus saw it settled. Within a few generations, Carthage had risen again. By the second century it was one of the largest cities of the western empire. The fields around it, in the province of Africa, sent grain and olive oil to Rome. The old enemy had become one of Rome's most valuable cities.",
+          "audio": "audio/poi_carthage_principate.mp3",
+          "duration_seconds": 24.6,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "justinian",
+          "narration": "In 533, the general Belisarius landed in Africa with a small army. The Vandals had ruled here for almost a century. He beat them in the open, a few miles from the city, and rode on to Carthage. Procopius says the gates stood open. The Vandal kingdom fell in a matter of months... and North Africa came back under Roman rule.",
+          "audio": "audio/poi_carthage_justinian.mp3",
+          "duration_seconds": 23.3,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "alexandria",
+      "name_modern": "Alexandria",
+      "name_period": {
+        "latin": "Alexandria",
+        "greek": "Ἀλεξάνδρεια"
+      },
+      "kind": "city",
+      "lat": 31.2001,
+      "lon": 29.9187,
+      "visible_from": -331,
+      "visible_until": null,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "phases": [
+        {
+          "from": -331,
+          "until": -30,
+          "label": "Ptolemaic capital"
+        },
+        {
+          "from": -30,
+          "until": 641,
+          "label": "Roman and Byzantine Egypt"
+        }
+      ],
+      "icon": "twin_towers_city",
+      "importance": 3,
+      "blurb": "Founded by Alexander in 331 BC, capital of the Ptolemies and later Egypt's chief Roman city. Home of the Library, the Museum and the Pharos, and the main source of Rome's grain.",
+      "source": "Arrian 3.1-2; Strabo 17.1.6-10; Fraser, Ptolemaic Alexandria (1972)",
+      "disputed": false,
+      "by_era": [
+        {
+          "era": "mediterranean-expansion",
+          "narration": "Alexander founded it in 331 BC, and the Ptolemies made it dazzling. A great lighthouse rose on the island of Pharos. The Library and the Museum drew scholars from across the Greek world. Euclid worked here. Eratosthenes, working from Alexandria, calculated the size of the Earth. Rome watched Egypt's wealth with growing hunger... and Alexandria was the prize at the centre of it.",
+          "audio": "audio/poi_alexandria_mediterranean-expansion.mp3",
+          "duration_seconds": 28.03,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "principate",
+          "narration": "After Cleopatra's death in 30 BC, Egypt became Augustus's own province. Senators were not even allowed to visit without his permission. Alexandria stayed the second city of the empire, and one of its busiest ports. Grain ships sailed from here to Italy every year, feeding Rome. Greeks, Egyptians and Jews shared its streets... not always peacefully.",
+          "audio": "audio/poi_alexandria_principate.mp3",
+          "duration_seconds": 26.64,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "middle-byzantine",
+          "narration": "In 619, the Persians took Alexandria, and the emperor Heraclius won it back a decade later. But in 641, an Arab army under Amr ibn al-As made terms with the city. The Byzantines briefly returned in 645, and then lost it for good. Egypt had fed Rome and Constantinople for six centuries. Now the granary was gone, and the empire was smaller for it.",
+          "audio": "audio/poi_alexandria_middle-byzantine.mp3",
+          "duration_seconds": 27.46,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "pharos",
+      "name_modern": "Alexandria Harbour (Qaitbay Citadel)",
+      "name_period": {
+        "latin": "Pharos",
+        "greek": "Φάρος"
+      },
+      "kind": "harbour",
+      "subkind": "lighthouse",
+      "lat": 31.2137,
+      "lon": 29.8853,
+      "visible_from": -280,
+      "visible_until": 1303,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "lighthouse",
+      "importance": 2,
+      "blurb": "The Pharos lighthouse, completed under Ptolemy II, stood on its island for about sixteen centuries. Earthquakes cracked it in 956 and 1303; the Mamluk fort of Qaitbay was built on its site in 1477.",
+      "source": "Strabo 17.1.6; Pliny, NH 36.83; Empereur, Le Phare d'Alexandrie (1998)",
+      "disputed": true,
+      "disputed_note": "Completion date c. 280-247 BC; end date given as the 1303 earthquake that finished it as a working lighthouse.",
+      "by_era": []
+    },
+    {
+      "id": "antioch",
+      "name_modern": "Antakya (Antioch on the Orontes)",
+      "name_period": {
+        "latin": "Antiochia ad Orontem",
+        "greek": "Ἀντιόχεια ἡ ἐπὶ Ὀρόντου"
+      },
+      "kind": "city",
+      "lat": 36.2021,
+      "lon": 36.1603,
+      "visible_from": -300,
+      "visible_until": 1268,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "enthroned_tyche",
+      "importance": 3,
+      "blurb": "Founded by Seleucus I c. 300 BC, third city of the Roman empire and eastern army base. Sacked by Persia in 540 and by the Mamluk sultan Baybars in 1268.",
+      "source": "Libanius, Oration 11; Malalas; Downey, A History of Antioch in Syria (1961)",
+      "disputed": false,
+      "by_era": [
+        {
+          "era": "principate",
+          "narration": "Antioch stood on the river Orontes, and for Romans it was the gateway to the East. Syria's governors ruled from here, and the eastern legions marched out of its gates. A long colonnaded street ran through the city, said to have been paved with Herod's money. And it was here, the Acts of the Apostles says, that the followers of Jesus were first called Christians.",
+          "audio": "audio/poi_antioch_principate.mp3",
+          "duration_seconds": 25.58,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "justinian",
+          "narration": "In 526, a great earthquake struck Antioch. The chroniclers say it killed tens of thousands. The city was rebuilt, and then in 540 the Persian king Khosrow came. He took Antioch, plundered it, and carried off its people. He settled them in a new city near his capital, and named it after himself. Antioch never regained its old grandeur.",
+          "audio": "audio/poi_antioch_justinian.mp3",
+          "duration_seconds": 26.52,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "athens",
+      "name_modern": "Athens",
+      "name_period": {
+        "latin": "Athenae",
+        "greek": "Ἀθῆναι"
+      },
+      "kind": "city",
+      "lat": 37.9715,
+      "lon": 23.7257,
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 3,
+      "blurb": "Home of democracy and the Acropolis; a university town for Rome's elite. Sacked by Sulla in 86 BC, later enriched by Hadrian; the Parthenon became a church in late antiquity.",
+      "source": "Thucydides; Pausanias 1; Camp, The Archaeology of Athens (2001)",
+      "disputed": false,
+      "note": "Continuously inhabited since the Bronze Age; shown from the start of the atlas.",
+      "by_era": [
+        {
+          "era": "early-republic",
+          "narration": "In 508 BC, just as Rome was shaking off its kings, Athens began a different experiment. Citizens voted in the assembly... every adult man born there, rich and poor. This city then beat the Persians at Marathon and Salamis. Under Pericles it raised the Parthenon on the Acropolis. Its plays, its philosophers and its habit of arguing would shape every empire that followed, including Rome's.",
+          "audio": "audio/poi_athens_early-republic.mp3",
+          "duration_seconds": 29.66,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "late-republic",
+          "narration": "In 86 BC, the Roman general Sulla besieged Athens. The city had sided with King Mithridates against Rome. Sulla took it in March, and his soldiers plundered it. And yet Rome never stopped admiring Athens. Cicero studied here. Roman families sent their sons to its schools. Horace would later write of Greece that, once captured, it took its fierce conqueror captive.",
+          "audio": "audio/poi_athens_late-republic.mp3",
+          "duration_seconds": 27.22,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "principate",
+          "narration": "Hadrian loved Athens. He visited more than once, and he gave the city a library, an arch, and a finished Temple of Olympian Zeus, after centuries of delay. Years before he was emperor, he had served here as the city's archon. Athens was no longer a power, but it was a university town for the Roman world. A place where the empire's elite came to learn.",
+          "audio": "audio/poi_athens_principate.mp3",
+          "duration_seconds": 24.46,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "parthenon",
+      "name_modern": "Acropolis of Athens (Parthenon)",
+      "name_period": {
+        "latin": "Parthenon",
+        "greek": "Παρθενών"
+      },
+      "kind": "temple",
+      "lat": 37.9715,
+      "lon": 23.7267,
+      "visible_from": -438,
+      "visible_until": null,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "temple",
+      "importance": 2,
+      "blurb": "Temple of Athena Parthenos built 447-432 BC under Pericles by Iktinos and Kallikrates, with sculpture overseen by Pheidias. Converted into a church in late antiquity.",
+      "source": "Plutarch, Pericles 12-13; Pausanias 1.24; Hurwit, The Athenian Acropolis (1999)",
+      "disputed": false,
+      "note": "Begun 447 BC; dedicated 438 BC.",
+      "by_era": []
+    },
+    {
+      "id": "corinth",
+      "name_modern": "Ancient Corinth",
+      "name_period": {
+        "latin": "Corinthus",
+        "greek": "Κόρινθος"
+      },
+      "kind": "city",
+      "lat": 37.906,
+      "lon": 22.88,
+      "visible_from": -800,
+      "visible_until": null,
+      "dormant_years": [
+        -146,
+        -44
+      ],
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Wealthy Greek trading city on the Isthmus. Destroyed by Mummius in 146 BC and refounded by Caesar in 44 BC as a Roman colony; Paul founded a church here c. AD 50.",
+      "source": "Strabo 8.6.23; Pausanias 2; Williams & Zervos, Corinth excavations",
+      "disputed": false,
+      "note": "Continuously occupied from the Bronze Age; a gap after 146 BC (a small settlement only) until the 44 BC colony.",
+      "by_era": []
+    },
+    {
+      "id": "syracuse",
+      "name_modern": "Siracusa (Ortygia)",
+      "name_period": {
+        "latin": "Syracusae",
+        "greek": "Συράκουσαι"
+      },
+      "kind": "city",
+      "lat": 37.0626,
+      "lon": 15.2937,
+      "visible_from": -734,
+      "visible_until": null,
+      "eras": [
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Corinthian colony on Ortygia, the largest Greek city of the West. Fell to Rome in 212 BC after a siege in which Archimedes was killed.",
+      "source": "Thucydides 6.3; Livy 25.23-31; Plutarch, Marcellus 14-19",
+      "disputed": false,
+      "note": "Foundation date c. 734/733 BC follows Thucydides' Sicilian chronology.",
+      "by_era": []
+    },
+    {
+      "id": "massilia",
+      "name_modern": "Marseille",
+      "name_period": {
+        "latin": "Massilia",
+        "greek": "Μασσαλία"
+      },
+      "kind": "city",
+      "lat": 43.2965,
+      "lon": 5.3698,
+      "visible_from": -600,
+      "visible_until": null,
+      "eras": [
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Greek colony founded by Phocaeans, an old friend of Rome. It backed Pompey in the civil war and was besieged and taken by Caesar in 49 BC.",
+      "source": "Justin 43.3; Thucydides 1.13; Caesar, BC 1.34-36, 2.1-22",
+      "disputed": false,
+      "note": "Traditional date c. 600 BC; archaeology supports the late 7th century.",
+      "by_era": []
+    },
+    {
+      "id": "gades",
+      "name_modern": "Cádiz",
+      "name_period": {
+        "latin": "Gades",
+        "greek": "Γάδειρα",
+        "phoenician": "Gadir"
+      },
+      "kind": "port",
+      "lat": 36.5297,
+      "lon": -6.2927,
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "harbour",
+      "importance": 2,
+      "blurb": "Phoenician Gadir, among the oldest cities of western Europe. It passed from Carthage to Rome in 206 BC and was famed for its temple of Hercules-Melqart.",
+      "source": "Velleius Paterculus 1.2; Livy 28.37; Strabo 3.5",
+      "disputed": true,
+      "disputed_note": "Ancient tradition says 1104 BC; archaeology supports the 8th century BC (shown from the start of the atlas).",
+      "by_era": []
+    },
+    {
+      "id": "carthago-nova",
+      "name_modern": "Cartagena",
+      "name_period": {
+        "latin": "Carthago Nova",
+        "greek": "Καρχηδὼν Νέα",
+        "punic": "Qart-hadasht"
+      },
+      "kind": "city",
+      "lat": 37.6,
+      "lon": -0.986,
+      "visible_from": -228,
+      "visible_until": null,
+      "eras": [
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "harbour",
+      "importance": 2,
+      "blurb": "Founded by Hasdrubal c. 228 BC as Carthage's capital in Spain, near rich silver mines. Taken by Scipio Africanus in 209 BC.",
+      "source": "Polybius 2.13, 10.8-20; Livy 26.42-51",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "lugdunum",
+      "name_modern": "Lyon (Fourvière)",
+      "name_period": {
+        "latin": "Lugdunum",
+        "greek": "Λούγδουνον"
+      },
+      "kind": "city",
+      "lat": 45.7597,
+      "lon": 4.8222,
+      "visible_from": -43,
+      "visible_until": null,
+      "eras": [
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Colony founded in 43 BC by Plancus; capital of the Three Gauls and birthplace of the emperor Claudius. Its altar to Rome and Augustus was the centre of Gallic imperial cult.",
+      "source": "Cassius Dio 46.50; Strabo 4.3.2; Audin, Lugdunum",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "londinium",
+      "name_modern": "London",
+      "name_period": {
+        "latin": "Londinium"
+      },
+      "kind": "city",
+      "lat": 51.5129,
+      "lon": -0.0886,
+      "visible_from": 47,
+      "visible_until": 450,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Roman trading town on the Thames, founded after the conquest of AD 43. Burned in Boudicca's revolt c. AD 60-61, then rebuilt as the provincial capital.",
+      "source": "Tacitus, Annals 14.33; Perring, Roman London (1991)",
+      "disputed": true,
+      "disputed_note": "Founded c. AD 47-50; no certain pre-Roman town. End date approximate: Roman government ends c. 410 and the city shrinks over the following decades.",
+      "by_era": []
+    },
+    {
+      "id": "eboracum",
+      "name_modern": "York",
+      "name_period": {
+        "latin": "Eboracum"
+      },
+      "kind": "fort_legionary_base",
+      "tags": [
+        "city",
+        "legionary_base"
+      ],
+      "lat": 53.96,
+      "lon": -1.0873,
+      "visible_from": 71,
+      "visible_until": 410,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall"
+      ],
+      "icon": "fort",
+      "importance": 2,
+      "blurb": "Legionary fortress founded c. AD 71. Septimius Severus died here in 211 and Constantine was acclaimed emperor here in 306.",
+      "source": "Tacitus, Agricola 17; Historia Augusta, Severus 19; Ottaway, Roman York",
+      "disputed": false,
+      "note": "Foundation traditionally dated to Cerialis's campaign of AD 71; the end date marks the end of Roman rule in Britain.",
+      "by_era": []
+    },
+    {
+      "id": "colonia-agrippina",
+      "name_modern": "Cologne",
+      "name_period": {
+        "latin": "Colonia Claudia Ara Agrippinensium"
+      },
+      "kind": "city",
+      "lat": 50.9375,
+      "lon": 6.9603,
+      "visible_from": 50,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Roman colony created in AD 50 on the Rhine at the request of Agrippina the Younger, who was born there. Provincial capital of Germania Inferior.",
+      "source": "Tacitus, Annals 12.27; Ubii settlement 38 BC",
+      "disputed": false,
+      "note": "Earlier Ubian settlement (Oppidum Ubiorum) dates to c. 19-8 BC.",
+      "by_era": []
+    },
+    {
+      "id": "mogontiacum",
+      "name_modern": "Mainz",
+      "name_period": {
+        "latin": "Mogontiacum"
+      },
+      "kind": "fort_legionary_base",
+      "tags": [
+        "city"
+      ],
+      "lat": 50.0,
+      "lon": 8.2711,
+      "visible_from": -13,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "fort",
+      "importance": 2,
+      "blurb": "Legionary fortress founded c. 13 BC by Drusus on the Rhine; capital of Germania Superior. Vandals, Alans and Suebi crossed the river near here at the end of 406.",
+      "source": "Cassius Dio 54.33 (Drusus on the Rhine); Jerome, Ep. 123",
+      "disputed": false,
+      "note": "Founding date c. 13 BC; the 406 crossing is reported by Jerome and Prosper.",
+      "by_era": []
+    },
+    {
+      "id": "vindobona",
+      "name_modern": "Vienna",
+      "name_period": {
+        "latin": "Vindobona"
+      },
+      "kind": "fort_legionary_base",
+      "tags": [
+        "city"
+      ],
+      "lat": 48.21,
+      "lon": 16.3731,
+      "visible_from": 100,
+      "visible_until": 400,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall"
+      ],
+      "icon": "fort",
+      "importance": 2,
+      "blurb": "Roman fort and legionary base on the Danube, with Legio X Gemina from the early 2nd century. Marcus Aurelius died in 180, either here or at Sirmium; the sources differ.",
+      "source": "Aurelius Victor, De Caes. 16; Tertullian, Apol. 25",
+      "disputed": true,
+      "disputed_note": "Auxiliary fort in the late 1st century; legionary fortress from c. 100/114. End date approximate (5th century).",
+      "by_era": []
+    },
+    {
+      "id": "aquincum",
+      "name_modern": "Budapest (Óbuda)",
+      "name_period": {
+        "latin": "Aquincum"
+      },
+      "kind": "fort_legionary_base",
+      "tags": [
+        "city"
+      ],
+      "lat": 47.5617,
+      "lon": 19.0449,
+      "visible_from": 89,
+      "visible_until": 433,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall"
+      ],
+      "icon": "fort",
+      "importance": 2,
+      "blurb": "Legionary base and capital of Pannonia Inferior on the Danube, with an amphitheatre and baths. A water-organ was found here in 1931. Ceded to the Huns c. 433.",
+      "source": "Mócsy, Pannonia and Upper Moesia (1974)",
+      "disputed": true,
+      "disputed_note": "Legio II Adiutrix arrived c. 89; some scholars date a first fort earlier. End date approximate.",
+      "by_era": []
+    },
+    {
+      "id": "sirmium",
+      "name_modern": "Sremska Mitrovica",
+      "name_period": {
+        "latin": "Sirmium",
+        "greek": "Σίρμιον"
+      },
+      "kind": "city",
+      "lat": 44.9753,
+      "lon": 19.6122,
+      "visible_from": 70,
+      "visible_until": 582,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Pannonian city and one of the four tetrarchic capitals; birthplace of several emperors. Fell to the Avars in 582 after a long siege.",
+      "source": "Ammianus 21.10; Menander Protector fr. 25; Mócsy 1974",
+      "disputed": true,
+      "disputed_note": "Colonia Flavia Sirmium dates to Vespasian; the settlement is older (Celtic and early Roman).",
+      "by_era": []
+    },
+    {
+      "id": "thessalonica",
+      "name_modern": "Thessaloniki",
+      "name_period": {
+        "latin": "Thessalonica",
+        "greek": "Θεσσαλονίκη"
+      },
+      "kind": "city",
+      "lat": 40.6401,
+      "lon": 22.9444,
+      "visible_from": -315,
+      "visible_until": null,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Founded by Cassander c. 315 BC on the Via Egnatia. Galerius made it a tetrarchic capital, and it became the second city of the Byzantine Empire.",
+      "source": "Strabo 7 fr. 10; Vickers, Thessalonica",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "nicomedia",
+      "name_modern": "İzmit",
+      "name_period": {
+        "latin": "Nicomedia",
+        "greek": "Νικομήδεια"
+      },
+      "kind": "city",
+      "lat": 40.7654,
+      "lon": 29.9408,
+      "visible_from": -264,
+      "visible_until": 1337,
+      "eras": [
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Bithynian capital refounded by Nicomedes I c. 264 BC. Diocletian made it his eastern capital in 286, and Constantine died near it in 337. Taken by Orhan in 1337.",
+      "source": "Pausanias 5.12; Lactantius, De mort. pers. 7-19; Eusebius, VC 4.61",
+      "disputed": false,
+      "note": "Founded on the earlier Astakos; the 264 BC date is conventional.",
+      "by_era": []
+    },
+    {
+      "id": "constantinople",
+      "name_modern": "Istanbul",
+      "name_period": {
+        "latin": "Byzantium / Constantinopolis",
+        "greek": "Βυζάντιον / Κωνσταντινούπολις"
+      },
+      "name_phases": [
+        {
+          "from": -657,
+          "until": 330,
+          "latin": "Byzantium",
+          "greek": "Βυζάντιον",
+          "modern": "Byzantion"
+        },
+        {
+          "from": 330,
+          "until": null,
+          "latin": "Constantinopolis",
+          "greek": "Κωνσταντινούπολις",
+          "modern": "Constantinople"
+        }
+      ],
+      "kind": "capital",
+      "lat": 41.0082,
+      "lon": 28.9784,
+      "visible_from": -657,
+      "visible_until": null,
+      "eras": [
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "phases": [
+        {
+          "from": 330,
+          "until": null,
+          "label": "Capital of the Roman (Byzantine) East"
+        }
+      ],
+      "icon": "enthroned_tyche",
+      "importance": 3,
+      "blurb": "Greek Byzantium until 330, then Constantine's 'New Rome' and capital of the Roman East for 1,123 years until 1453.",
+      "source": "Eusebius, VC 3.48; Zosimus 2.30; Mango, Le développement urbain de Constantinople (1985); Tabula Peutingeriana",
+      "disputed": true,
+      "disputed_note": "Byzantium's foundation date c. 657 BC follows Eusebius's chronology; archaeology suggests the 7th century.",
+      "by_era": [
+        {
+          "era": "tetrarchy-constantine",
+          "narration": "Constantine chose Byzantium for its position. A ridge, with the sea on three sides, between the Aegean and the Black Sea. On the eleventh of May, 330, he dedicated the city and gave it his own name. Senators came, a forum rose, a great Hippodrome was finished, and a grain dole for its people soon followed. A later story says he walked ahead with a spear to mark the line of the walls. It was meant as a second Rome.",
+          "audio": "audio/poi_constantinople_tetrarchy-constantine.mp3",
+          "duration_seconds": 31.68,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "justinian",
+          "narration": "In January 532, the Nika riots left much of the city in flames. Justinian rebuilt it, and the greatest new work was Hagia Sophia, finished in 537. Then, in 542, plague came by ship and spread through the city. Procopius, who saw it, says the dead were too many to bury. And yet Constantinople survived. It was by far the greatest city of the Christian world.",
+          "audio": "audio/poi_constantinople_justinian.mp3",
+          "duration_seconds": 29.47,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "middle-byzantine",
+          "narration": "Twice, enemy fleets came for the city. In the 670s, and again in 717 and 718, Arab armies and navies besieged Constantinople. Greek fire, a burning liquid sprayed from ships, destroyed their fleets. The great walls did the rest. The city held, and Europe was shielded. For centuries after, it stayed the richest and most splendid city that most travellers had ever seen.",
+          "audio": "audio/poi_constantinople_middle-byzantine.mp3",
+          "duration_seconds": 29.5,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "late-byzantine",
+          "narration": "In April 1204, Crusaders broke in from the Golden Horn and plundered the city for three days. In 1261, Greek forces slipped in and won it back. But the Constantinople of the Palaiologoi was a shadow. Travellers in the 1430s described fields and orchards inside the walls, and ruined palaces. A great city, almost empty... waiting for the last siege.",
+          "audio": "audio/poi_constantinople_late-byzantine.mp3",
+          "duration_seconds": 28.25,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "ravenna",
+      "name_modern": "Ravenna",
+      "name_period": {
+        "latin": "Ravenna",
+        "greek": "Ῥάβεννα"
+      },
+      "kind": "city",
+      "lat": 44.4184,
+      "lon": 12.2035,
+      "visible_from": -100,
+      "visible_until": null,
+      "eras": [
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "phases": [
+        {
+          "from": 402,
+          "until": 476,
+          "label": "Capital of the Western empire"
+        },
+        {
+          "from": 476,
+          "until": 540,
+          "label": "Gothic capital (Odoacer, Theodoric)"
+        },
+        {
+          "from": 540,
+          "until": 751,
+          "label": "Byzantine exarchate seat"
+        }
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Marshland city whose Augustan fleet base at Classe made it a major port. Capital of the Western empire from 402, then of Odoacer, Theodoric and the Byzantine exarchs.",
+      "source": "Strabo 5.1.7; Jordanes; Deliyannis, Ravenna in Late Antiquity (2010)",
+      "disputed": true,
+      "disputed_note": "Pre-Roman origins uncertain; shown from c. 100 BC, when it is attested as an allied Roman city.",
+      "by_era": []
+    },
+    {
+      "id": "mediolanum",
+      "name_modern": "Milan",
+      "name_period": {
+        "latin": "Mediolanum",
+        "greek": "Μεδιόλανον"
+      },
+      "kind": "city",
+      "lat": 45.4642,
+      "lon": 9.19,
+      "visible_from": -222,
+      "visible_until": null,
+      "eras": [
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Celtic city taken by Rome in 222 BC. Imperial residence from 286 and capital of the West until 402; Constantine and Licinius agreed toleration here in 313.",
+      "source": "Polybius 2.34; Lactantius, De mort. pers. 48; Ambrose",
+      "disputed": false,
+      "note": "Celtic Medhelanon; the 222 BC date is Roman capture.",
+      "by_era": []
+    },
+    {
+      "id": "trier",
+      "name_modern": "Trier",
+      "name_period": {
+        "latin": "Augusta Treverorum"
+      },
+      "kind": "city",
+      "lat": 49.7569,
+      "lon": 6.6441,
+      "visible_from": -17,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Augustan foundation Augusta Treverorum, imperial residence from Diocletian, and Constantine's base 306-316. Its Porta Nigra dates to c. AD 170.",
+      "source": "Tacitus, Hist. 4.62; Pliny, NH 4.106; Wightman, Roman Trier (1970)",
+      "disputed": false,
+      "note": "Bridge timbers date to 18/17 BC; no city charter date survives.",
+      "by_era": []
+    },
+    {
+      "id": "ephesus",
+      "name_modern": "Selçuk (Ephesus)",
+      "name_period": {
+        "latin": "Ephesus",
+        "greek": "Ἔφεσος"
+      },
+      "kind": "city",
+      "lat": 37.9396,
+      "lon": 27.3414,
+      "visible_from": -800,
+      "visible_until": 1304,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Ionian Greek city and home of the Temple of Artemis, a wonder of the ancient world. Capital of Roman Asia; its harbour silted up, and it was abandoned by about 1304.",
+      "source": "Strabo 14.1.20-24; Acts 19; Scherrer, Ephesus (2000)",
+      "disputed": true,
+      "disputed_note": "Ionian tradition says 11th century BC; shown from the start of the atlas. Medieval abandonment was gradual; 1304 is the Aydinid conquest.",
+      "by_era": []
+    },
+    {
+      "id": "pergamon",
+      "name_modern": "Bergama (Pergamon)",
+      "name_period": {
+        "latin": "Pergamum",
+        "greek": "Πέργαμον"
+      },
+      "kind": "city",
+      "lat": 39.1325,
+      "lon": 27.1844,
+      "visible_from": -282,
+      "visible_until": null,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Attalid capital founded as an independent kingdom c. 282 BC, with a famous library and Great Altar. Bequeathed to Rome by Attalus III in 133 BC.",
+      "source": "Strabo 13.4; Livy 33.21; Radt, Pergamon (1999)",
+      "disputed": false,
+      "note": "Philetairos took the citadel in 282 BC; the hill was settled earlier.",
+      "by_era": []
+    },
+    {
+      "id": "jerusalem",
+      "name_modern": "Jerusalem",
+      "name_period": {
+        "latin": "Hierosolyma / Aelia Capitolina",
+        "greek": "Ἱεροσόλυμα / Αἴλια Καπιτωλίνα"
+      },
+      "name_phases": [
+        {
+          "from": -800,
+          "until": 130,
+          "latin": "Hierosolyma",
+          "greek": "Ἱεροσόλυμα",
+          "modern": "Jerusalem"
+        },
+        {
+          "from": 130,
+          "until": 335,
+          "latin": "Aelia Capitolina",
+          "greek": "Αἴλια Καπιτωλίνα",
+          "modern": "Jerusalem"
+        },
+        {
+          "from": 335,
+          "until": null,
+          "latin": "Hierosolyma",
+          "greek": "Ἱεροσόλυμα",
+          "modern": "Jerusalem"
+        }
+      ],
+      "kind": "city",
+      "lat": 31.7767,
+      "lon": 35.2345,
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 3,
+      "blurb": "Judaean capital destroyed by Titus in AD 70, rebuilt by Hadrian as Aelia Capitolina c. 130, and made a Christian holy city under Constantine.",
+      "source": "Josephus, BJ 6; Cassius Dio 69.12; Eusebius, VC 3.25-40",
+      "disputed": true,
+      "disputed_note": "Aelia's founding year (c. 130-135) is debated; shown from the start of the atlas as an old city.",
+      "by_era": [
+        {
+          "era": "principate",
+          "narration": "In the year 70, the Roman general Titus took Jerusalem after a long siege. The Temple was burned. Sixty years later, after a second revolt, Hadrian refounded the city as Aelia Capitolina, a Roman colony with a temple to Jupiter. Cassius Dio says the plan helped to provoke the Bar Kokhba revolt. Afterwards, Jews were forbidden to enter the city.",
+          "audio": "audio/poi_jerusalem_principate.mp3",
+          "duration_seconds": 25.7,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "tetrarchy-constantine",
+          "narration": "With Constantine, Jerusalem changed again. A shrine was ordered over the traditional site of the tomb of Christ, and Eusebius describes the building. The Church of the Holy Sepulchre was dedicated in 335. The old Roman name Aelia faded, and Jerusalem became a Christian holy city. Pilgrims began to come. Helena's famous finding of the cross is a later tradition.",
+          "audio": "audio/poi_jerusalem_tetrarchy-constantine.mp3",
+          "duration_seconds": 27.48,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "leptis-magna",
+      "name_modern": "Al-Khums (Leptis Magna)",
+      "name_period": {
+        "latin": "Lepcis Magna",
+        "greek": "Λέπτις"
+      },
+      "kind": "city",
+      "lat": 32.6385,
+      "lon": 14.2937,
+      "visible_from": -650,
+      "visible_until": 643,
+      "eras": [
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Phoenician port that became a showpiece city under Septimius Severus, who was born there. Rebuilt by Justinian; abandoned after the Arab conquest.",
+      "source": "Sallust, Jug. 78; Historia Augusta, Severus 1; Ward-Perkins, The Severan Buildings of Lepcis Magna (1993)",
+      "disputed": true,
+      "disputed_note": "7th-century BC foundation is conventional; end date approximate.",
+      "by_era": []
+    },
+    {
+      "id": "dura-europos",
+      "name_modern": "Dura-Europos",
+      "name_period": {
+        "latin": "Dura Europos",
+        "greek": "Δοῦρα Εὐρωπός"
+      },
+      "kind": "city",
+      "lat": 34.7485,
+      "lon": 40.729,
+      "visible_from": -303,
+      "visible_until": 256,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis"
+      ],
+      "icon": "fort",
+      "importance": 2,
+      "blurb": "Seleucid then Parthian then Roman frontier city on the Euphrates. Sasanian siege ramps in 256 buried its synagogue and house-church, preserving them.",
+      "source": "Hopkins, The Discovery of Dura-Europos (1979); Pliny, NH 6.117",
+      "disputed": false,
+      "note": "Seleucid foundation c. 303-300 BC; the city was taken in 256/257.",
+      "by_era": []
+    },
+    {
+      "id": "petra",
+      "name_modern": "Petra",
+      "name_period": {
+        "latin": "Petra",
+        "greek": "Πέτρα"
+      },
+      "kind": "city",
+      "lat": 30.3285,
+      "lon": 35.4444,
+      "visible_from": -312,
+      "visible_until": 700,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine"
+      ],
+      "phases": [
+        {
+          "from": -312,
+          "until": 106,
+          "label": "Nabataean capital"
+        },
+        {
+          "from": 106,
+          "until": 700,
+          "label": "Roman Arabia Petraea"
+        }
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Capital of the Nabataean kingdom, rich on the incense trade. Annexed by Trajan in 106 as part of Arabia Petraea; declined after earthquakes in the 4th-6th centuries.",
+      "source": "Diodorus 19.94-97; Strabo 16.4.21; Taylor, Petra (2001)",
+      "disputed": true,
+      "disputed_note": "Attested 312 BC; end date approximate: slow decline after the 363 and 551 earthquakes.",
+      "by_era": []
+    },
+    {
+      "id": "palmyra",
+      "name_modern": "Palmyra",
+      "name_period": {
+        "latin": "Palmyra",
+        "greek": "Παλμύρα",
+        "aramaic": "Tadmor"
+      },
+      "kind": "city",
+      "lat": 34.5505,
+      "lon": 38.2693,
+      "visible_from": -41,
+      "visible_until": null,
+      "eras": [
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Oasis caravan city that grew rich on trade between Rome and Parthia. Queen Zenobia's revolt was crushed by Aurelian in 272-273.",
+      "source": "Appian, BC 5.9; Pliny, NH 5.88; Southern, Empress Zenobia (2008)",
+      "disputed": false,
+      "note": "Appears in Roman sources in 41 BC; the oasis is far older. After Aurelian it continued as a small garrison town.",
+      "by_era": []
+    },
+    {
+      "id": "pompeii",
+      "name_modern": "Pompeii",
+      "name_period": {
+        "latin": "Pompeii",
+        "greek": "Πομπηία"
+      },
+      "kind": "city",
+      "lat": 40.7511,
+      "lon": 14.4869,
+      "visible_from": -600,
+      "visible_until": 79,
+      "eras": [
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 3,
+      "blurb": "Campanian town buried by the eruption of Vesuvius in AD 79. Its streets, bars, graffiti and painted houses survive under the ash.",
+      "source": "Pliny the Younger, Ep. 6.16 and 6.20; Beard, Pompeii (2008)",
+      "disputed": true,
+      "disputed_note": "The eruption date is traditionally 24 August; a 2018 charcoal inscription points to October. Origins are 7th-6th century BC.",
+      "by_era": [
+        {
+          "era": "principate",
+          "narration": "Pompeii was a lively, prosperous town of perhaps ten thousand people. It had bakeries, bars, a theatre and an amphitheatre. Its walls are covered with graffiti... election slogans, love notes, insults. Then, in AD 79, Vesuvius buried it under metres of ash. The town was not found again until the 1700s. Its streets and painted houses survive, in a way that no ordinary Roman town does.",
+          "audio": "audio/poi_pompeii_principate.mp3",
+          "duration_seconds": 32.4,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "herculaneum",
+      "name_modern": "Ercolano (Herculaneum)",
+      "name_period": {
+        "latin": "Herculaneum",
+        "greek": "Ἡράκλεια"
+      },
+      "kind": "city",
+      "lat": 40.8059,
+      "lon": 14.348,
+      "visible_from": -600,
+      "visible_until": 79,
+      "eras": [
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Small seaside town buried by a pyroclastic surge in AD 79; its houses preserve wood and papyrus. The Villa of the Papyri is nearby.",
+      "source": "Strabo 5.4.8; Pliny, Ep. 6.16",
+      "disputed": true,
+      "disputed_note": "Founded by Oscans or Greeks by the 6th century BC; exact origin unclear.",
+      "by_era": []
+    },
+    {
+      "id": "capua",
+      "name_modern": "Santa Maria Capua Vetere",
+      "name_period": {
+        "latin": "Capua",
+        "greek": "Καπύη"
+      },
+      "kind": "city",
+      "lat": 41.0814,
+      "lon": 14.2571,
+      "visible_from": -600,
+      "visible_until": 841,
+      "eras": [
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Richest city of Campania. It sided with Hannibal in 216 BC and was punished by Rome; its gladiator school saw Spartacus's escape in 73 BC.",
+      "source": "Livy 23; Plutarch, Crassus 8",
+      "disputed": true,
+      "disputed_note": "Etruscan or Oscan foundation c. 6th century BC; Livy gives 424 BC for the Samnite takeover. Destroyed by Saracens in 841.",
+      "by_era": []
+    },
+    {
+      "id": "brundisium",
+      "name_modern": "Brindisi",
+      "name_period": {
+        "latin": "Brundisium",
+        "greek": "Βρεντέσιον"
+      },
+      "kind": "port",
+      "lat": 40.6396,
+      "lon": 17.9446,
+      "visible_from": -244,
+      "visible_until": null,
+      "eras": [
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "harbour",
+      "importance": 2,
+      "blurb": "Latin colony of 244 BC and the end of the Via Appia, with a fine harbour for ships to Greece. Caesar and Pompey fought for it in 49 BC.",
+      "source": "Strabo 6.3.6; Livy, Epit. 19; Velleius 1.14",
+      "disputed": false,
+      "note": "Earlier Messapian town; 244 BC is the colony.",
+      "by_era": []
+    },
+    {
+      "id": "aquileia",
+      "name_modern": "Aquileia",
+      "name_period": {
+        "latin": "Aquileia",
+        "greek": "Ἀκυληία"
+      },
+      "kind": "city",
+      "lat": 45.769,
+      "lon": 13.371,
+      "visible_from": -181,
+      "visible_until": null,
+      "eras": [
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Latin colony of 181 BC at the head of the Adriatic, gateway to the Julian Alps. Attila sacked it in 452.",
+      "source": "Livy 39.22, 40.34; Jordanes 42",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "narbo-martius",
+      "name_modern": "Narbonne",
+      "name_period": {
+        "latin": "Colonia Narbo Martius",
+        "greek": "Ναρβών"
+      },
+      "kind": "city",
+      "lat": 43.184,
+      "lon": 3.004,
+      "visible_from": -118,
+      "visible_until": null,
+      "eras": [
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "First Roman colony outside Italy, founded in 118 BC on the Via Domitia; later capital of Gallia Narbonensis.",
+      "source": "Cicero, Brutus 160; Velleius 1.15",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "tarraco",
+      "name_modern": "Tarragona",
+      "name_period": {
+        "latin": "Tarraco",
+        "greek": "Ταρράκων"
+      },
+      "kind": "city",
+      "lat": 41.1189,
+      "lon": 1.2445,
+      "visible_from": -218,
+      "visible_until": null,
+      "eras": [
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Scipio's base in 218 BC and later capital of Hispania Tarraconensis, with its amphitheatre and circus.",
+      "source": "Livy 21.61; Pliny, NH 3.21",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "emerita-augusta",
+      "name_modern": "Mérida",
+      "name_period": {
+        "latin": "Augusta Emerita"
+      },
+      "kind": "city",
+      "lat": 38.9161,
+      "lon": -6.3437,
+      "visible_from": -25,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Colony founded in 25 BC by Augustus for veterans; capital of Lusitania with a theatre (16-15 BC), amphitheatre and bridge.",
+      "source": "Cassius Dio 53.26",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "italica",
+      "name_modern": "Santiponce (Italica)",
+      "name_period": {
+        "latin": "Italica",
+        "greek": "Ἰταλική"
+      },
+      "kind": "city",
+      "lat": 37.4403,
+      "lon": -6.0463,
+      "visible_from": -206,
+      "visible_until": null,
+      "eras": [
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Veteran settlement founded by Scipio Africanus in 206 BC; birthplace of Trajan and Hadrian.",
+      "source": "Appian, Iber. 38; Historia Augusta, Hadrian 1",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "nicaea",
+      "name_modern": "İznik (Nicaea)",
+      "name_period": {
+        "latin": "Nicaea",
+        "greek": "Νίκαια"
+      },
+      "kind": "city",
+      "lat": 40.4297,
+      "lon": 29.7208,
+      "visible_from": -316,
+      "visible_until": null,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "phases": [
+        {
+          "from": 1204,
+          "until": 1261,
+          "label": "Capital of the Empire of Nicaea"
+        }
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Founded as Antigoneia in 316 BC and renamed Nicaea by Lysimachus. Site of the Councils of 325 and 787, and capital of the Empire of Nicaea 1204-1261.",
+      "source": "Strabo 12.4.7; Eusebius, VC 3.6-24; Angold, A Byzantine Government in Exile (1975)",
+      "disputed": false,
+      "note": "Antigonus founded it (316) and Lysimachus renamed it c. 301 BC.",
+      "by_era": []
+    },
+    {
+      "id": "trebizond",
+      "name_modern": "Trabzon (Trebizond)",
+      "name_period": {
+        "latin": "Trapezus",
+        "greek": "Τραπεζοῦς"
+      },
+      "kind": "city",
+      "lat": 41.0027,
+      "lon": 39.7168,
+      "visible_from": -756,
+      "visible_until": 1461,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "phases": [
+        {
+          "from": 1204,
+          "until": 1461,
+          "label": "Capital of the Empire of Trebizond"
+        }
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Greek colony on the Black Sea, the end of Xenophon's march in 400 BC. Seat of the Empire of Trebizond, 1204-1461, the last Greek state to fall to the Ottomans.",
+      "source": "Xenophon, Anabasis 4.8; Bryer, The Empire of Trebizond and the Pontos",
+      "disputed": true,
+      "disputed_note": "Foundation by Sinope c. 756 BC follows later chronographers and is uncertain.",
+      "by_era": []
+    },
+    {
+      "id": "mistra",
+      "name_modern": "Mystras",
+      "name_period": {
+        "latin": "Mistra",
+        "greek": "Μυστρᾶς"
+      },
+      "kind": "city",
+      "lat": 37.073,
+      "lon": 22.377,
+      "visible_from": 1249,
+      "visible_until": 1460,
+      "eras": [
+        "late-byzantine"
+      ],
+      "phases": [
+        {
+          "from": 1262,
+          "until": 1460,
+          "label": "Byzantine despotate capital"
+        }
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Fortress founded by William II of Villehardouin in 1249; ceded to Byzantium in 1262 and capital of the Despotate of the Morea. Fell to the Ottomans in 1460.",
+      "source": "Chronicle of the Morea; Runciman, Mistra (1980)",
+      "disputed": false,
+      "note": "Frankish castle 1249; Byzantine from 1262.",
+      "by_era": []
+    },
+    {
+      "id": "tarentum",
+      "name_modern": "Taranto",
+      "name_period": {
+        "latin": "Tarentum",
+        "greek": "Τάρας"
+      },
+      "kind": "city",
+      "lat": 40.4668,
+      "lon": 17.24,
+      "visible_from": -706,
+      "visible_until": null,
+      "eras": [
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Spartan colony that called in Pyrrhus against Rome; taken by Rome in 272 BC and by Hannibal in 212.",
+      "source": "Strabo 6.3.2; Livy 27.15",
+      "disputed": true,
+      "disputed_note": "Foundation 706 BC (Eusebius) is traditional.",
+      "by_era": []
+    },
+    {
+      "id": "cumae",
+      "name_modern": "Cuma",
+      "name_period": {
+        "latin": "Cumae",
+        "greek": "Κύμη"
+      },
+      "kind": "city",
+      "lat": 40.849,
+      "lon": 14.055,
+      "visible_from": -740,
+      "visible_until": 1207,
+      "eras": [
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Oldest Greek colony on the Italian mainland, seat of the Sibyl. A transmitter of the alphabet to the Etruscans and Romans; destroyed in 1207.",
+      "source": "Livy 8.22; Strabo 5.4.4",
+      "disputed": true,
+      "disputed_note": "Foundation c. 750-725 BC; ancient authors disagree.",
+      "by_era": []
+    },
+    {
+      "id": "veii",
+      "name_modern": "Veio",
+      "name_period": {
+        "latin": "Veii",
+        "greek": "Οὐήϊοι"
+      },
+      "kind": "city",
+      "lat": 42.021,
+      "lon": 12.4,
+      "visible_from": -800,
+      "visible_until": -396,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Wealthy Etruscan neighbour of Rome, ten miles north. Taken by Camillus after a long siege in 396 BC.",
+      "source": "Livy 5.19-22; Plutarch, Camillus 5",
+      "disputed": false,
+      "note": "Iron Age settlement from the 9th-8th centuries BC.",
+      "by_era": []
+    },
+    {
+      "id": "alba-longa",
+      "name_modern": "Castel Gandolfo area (Alba Longa)",
+      "name_period": {
+        "latin": "Alba Longa",
+        "greek": "Ἄλβα Λόγγα"
+      },
+      "kind": "city",
+      "lat": 41.747,
+      "lon": 12.65,
+      "visible_from": -800,
+      "visible_until": -640,
+      "eras": [
+        "founding-legend",
+        "kingdom"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 1,
+      "blurb": "Mother city of Rome in the founding myth, home to Ascanius's line. Tradition says Tullus Hostilius destroyed it.",
+      "source": "Livy 1.3, 1.29; Dionysius 3.31",
+      "disputed": true,
+      "disputed_note": "Existence and location are debated: Alban Hills near Lake Albano, but the site is unproven. Traditional foundation 1152 BC (Dionysius).",
+      "legendary": true,
+      "by_era": []
+    },
+    {
+      "id": "camulodunum",
+      "name_modern": "Colchester",
+      "name_period": {
+        "latin": "Camulodunum"
+      },
+      "kind": "city",
+      "lat": 51.889,
+      "lon": 0.904,
+      "visible_from": 49,
+      "visible_until": 410,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "First Roman colony in Britain (c. AD 49), sacked by Boudicca's rebels c. AD 60-61.",
+      "source": "Tacitus, Annals 12.32, 14.31",
+      "disputed": true,
+      "disputed_note": "Iron Age Camulodunon predates it; a legionary fortress preceded the colony. End date marks Roman rule's end.",
+      "by_era": []
+    },
+    {
+      "id": "carnuntum",
+      "name_modern": "Petronell-Carnuntum",
+      "name_period": {
+        "latin": "Carnuntum"
+      },
+      "kind": "fort_legionary_base",
+      "tags": [
+        "city"
+      ],
+      "lat": 48.111,
+      "lon": 16.865,
+      "visible_from": 6,
+      "visible_until": 400,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall"
+      ],
+      "icon": "fort",
+      "importance": 2,
+      "blurb": "Danube legionary base. Septimius Severus was acclaimed emperor here in 193, and in 308 the tetrarchs met here to settle the succession.",
+      "source": "Velleius 2.109; Cassius Dio 74.14; Mócsy 1974",
+      "disputed": true,
+      "disputed_note": "First camp under Tiberius c. AD 6; end date approximate.",
+      "by_era": []
+    },
+    {
+      "id": "castra-regina",
+      "name_modern": "Regensburg",
+      "name_period": {
+        "latin": "Castra Regina"
+      },
+      "kind": "fort_legionary_base",
+      "lat": 49.013,
+      "lon": 12.096,
+      "visible_from": 179,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "fort",
+      "importance": 1,
+      "blurb": "Raetian legionary fortress built under Marcus Aurelius for Legio III Italica on the Danube.",
+      "source": "Notitia Dignitatum; Schmotz, Castra Regina",
+      "disputed": false,
+      "note": "Founding year (179) is epigraphic; the post-Roman settlement continues.",
+      "by_era": []
+    },
+    {
+      "id": "singidunum",
+      "name_modern": "Belgrade",
+      "name_period": {
+        "latin": "Singidunum",
+        "greek": "Σιγγιδών"
+      },
+      "kind": "fort_legionary_base",
+      "tags": [
+        "city"
+      ],
+      "lat": 44.8228,
+      "lon": 20.45,
+      "visible_from": 86,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "fort",
+      "importance": 1,
+      "blurb": "Danube legionary fortress with Legio IV Flavia, later rebuilt by Justinian in 535.",
+      "source": "Procopius, Buildings 4.5",
+      "disputed": true,
+      "disputed_note": "Legion attested at Singidunum from c. AD 86; Celtic oppidum earlier.",
+      "by_era": []
+    },
+    {
+      "id": "hadrianopolis",
+      "name_modern": "Edirne",
+      "name_period": {
+        "latin": "Hadrianopolis",
+        "greek": "Ἁδριανούπολις"
+      },
+      "kind": "city",
+      "lat": 41.6772,
+      "lon": 26.5557,
+      "visible_from": 125,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 1,
+      "blurb": "Founded by Hadrian in the 120s; site of the 378 battle where Valens fell to the Goths.",
+      "source": "Ammianus 31.12-13",
+      "disputed": false,
+      "note": "Hadrian's refoundation c. 125.",
+      "by_era": []
+    },
+    {
+      "id": "delphi",
+      "name_modern": "Delphi",
+      "name_period": {
+        "latin": "Delphi",
+        "greek": "Δελφοί"
+      },
+      "kind": "temple",
+      "lat": 38.4824,
+      "lon": 22.501,
+      "visible_from": -800,
+      "visible_until": 395,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall"
+      ],
+      "icon": "temple",
+      "importance": 2,
+      "blurb": "Sanctuary of Apollo and seat of the Pythian oracle. Its last known response, to Julian in 362, was 'the fair-wrought hall has fallen'; Theodosian bans ended the cult.",
+      "source": "Philostorgius 7.1; Pausanias 10",
+      "disputed": true,
+      "disputed_note": "Sanctuary from the 8th century BC; closure c. 391-395 is approximate.",
+      "by_era": []
+    },
+    {
+      "id": "cyrene",
+      "name_modern": "Shahhat (Cyrene)",
+      "name_period": {
+        "latin": "Cyrene",
+        "greek": "Κυρήνη"
+      },
+      "kind": "city",
+      "lat": 32.825,
+      "lon": 21.86,
+      "visible_from": -631,
+      "visible_until": 365,
+      "eras": [
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 1,
+      "blurb": "Greek colony of Thera founded in 631 BC; Roman from 74 BC. Wrecked in the Jewish revolt of 115-117 and the 365 earthquake.",
+      "source": "Herodotus 4.150-158; Eusebius",
+      "disputed": true,
+      "disputed_note": "Foundation 631 BC (Herodotus); end date approximate.",
+      "by_era": []
+    },
+    {
+      "id": "aquae-sulis",
+      "name_modern": "Bath",
+      "name_period": {
+        "latin": "Aquae Sulis"
+      },
+      "kind": "city",
+      "tags": [
+        "spa"
+      ],
+      "lat": 51.3811,
+      "lon": -2.359,
+      "visible_from": 65,
+      "visible_until": 450,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall"
+      ],
+      "icon": "bath_house",
+      "importance": 2,
+      "blurb": "Spa town built around Britain's only hot spring, with a temple of Sulis Minerva and large bath complex.",
+      "source": "Cunliffe, Roman Bath Discovered (1984)",
+      "disputed": true,
+      "disputed_note": "Temple and baths c. AD 60-75; end date approximate.",
+      "by_era": []
+    },
+    {
+      "id": "hierapolis",
+      "name_modern": "Pamukkale (Hierapolis)",
+      "name_period": {
+        "latin": "Hierapolis",
+        "greek": "Ἱεράπολις"
+      },
+      "kind": "city",
+      "tags": [
+        "spa"
+      ],
+      "lat": 37.9242,
+      "lon": 29.1236,
+      "visible_from": -190,
+      "visible_until": null,
+      "eras": [
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "bath_house",
+      "importance": 2,
+      "blurb": "Hot-spring city founded c. 190 BC under Pergamon, with a vast necropolis; rebuilt after the AD 60 earthquake.",
+      "source": "Strabo 13.4.14; D'Andria et al., Hierapolis of Phrygia",
+      "disputed": false,
+      "note": "Founded c. 190 BC under Eumenes II.",
+      "by_era": []
+    },
+    {
+      "id": "baiae",
+      "name_modern": "Baia",
+      "name_period": {
+        "latin": "Baiae",
+        "greek": "Βαΐαι"
+      },
+      "kind": "city",
+      "tags": [
+        "spa"
+      ],
+      "lat": 40.8186,
+      "lon": 14.0742,
+      "visible_from": -100,
+      "visible_until": null,
+      "eras": [
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "bath_house",
+      "importance": 1,
+      "blurb": "Fashionable spa and villa resort on the Bay of Naples; much of it has since sunk below the water.",
+      "source": "Strabo 5.4.5; Varro, RR 3.17; Cassius Dio 48.51",
+      "disputed": true,
+      "disputed_note": "Resort from the late 2nd century BC; decline begins in late antiquity.",
+      "by_era": []
+    },
+    {
+      "id": "capitoline-temple",
+      "name_modern": "Capitoline Hill (Temple of Jupiter)",
+      "name_period": {
+        "latin": "Iuppiter Optimus Maximus Capitolinus"
+      },
+      "kind": "temple",
+      "lat": 41.8932,
+      "lon": 12.4828,
+      "visible_from": -509,
+      "visible_until": null,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "temple",
+      "importance": 2,
+      "blurb": "Temple of Jupiter Optimus Maximus, Rome's chief sanctuary, dedicated in 509 BC by tradition. Burned in 83 BC, AD 69 and AD 80 and rebuilt each time.",
+      "source": "Livy 2.8; Polybius 3.22; Tacitus, Hist. 3.72",
+      "disputed": true,
+      "disputed_note": "Dedication year 509 BC is traditional; the platform is 6th-century BC.",
+      "by_era": []
+    },
+    {
+      "id": "cloaca-maxima",
+      "name_modern": "Rome (Cloaca Maxima)",
+      "name_period": {
+        "latin": "Cloaca Maxima"
+      },
+      "kind": "monument",
+      "subkind": "sewer",
+      "lat": 41.8895,
+      "lon": 12.4805,
+      "path": [
+        {
+          "lat": 41.8925,
+          "lon": 12.4855
+        },
+        {
+          "lat": 41.8908,
+          "lon": 12.483
+        },
+        {
+          "lat": 41.8895,
+          "lon": 12.4805
+        },
+        {
+          "lat": 41.8886,
+          "lon": 12.479
+        }
+      ],
+      "visible_from": -600,
+      "visible_until": null,
+      "eras": [
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "aqueduct_arches",
+      "importance": 1,
+      "blurb": "Rome's great sewer, said to have drained the Forum valley under the Tarquin kings and still partly in use.",
+      "source": "Livy 1.38, 1.56; Pliny, NH 36.104-108",
+      "disputed": true,
+      "disputed_note": "Traditional date late 7th-6th century BC; the vaulted form is later.",
+      "by_era": []
+    },
+    {
+      "id": "palatine-hill",
+      "name_modern": "Palatine Hill, Rome",
+      "name_period": {
+        "latin": "Mons Palatinus",
+        "greek": "Παλάτιον"
+      },
+      "kind": "natural_feature",
+      "subkind": "hill",
+      "lat": 41.8892,
+      "lon": 12.4875,
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "mountain_chain",
+      "importance": 2,
+      "blurb": "The hill where Romulus is said to have founded the city; Iron Age huts here date to the 8th century BC. Later the site of the emperors' palace.",
+      "source": "Livy 1.7; Plutarch, Romulus 9; Carandini, La nascita di Roma (1997)",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "palatine-palace",
+      "name_modern": "Palatine Palace, Rome",
+      "name_period": {
+        "latin": "Domus Augustana / Flavia"
+      },
+      "kind": "palace",
+      "lat": 41.8885,
+      "lon": 12.4885,
+      "visible_from": 92,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "palace_arcade",
+      "importance": 2,
+      "blurb": "The Flavian imperial palace built for Domitian by the architect Rabirius, completed about AD 92. The word 'palace' comes from the hill.",
+      "source": "Martial 8.36; Suetonius, Dom. 14; Wilson, Palatine",
+      "disputed": false,
+      "note": "Completion c. 92; earlier houses of Augustus and Tiberius stand on the hill.",
+      "by_era": []
+    },
+    {
+      "id": "colosseum",
+      "name_modern": "Rome (Colosseum)",
+      "name_period": {
+        "latin": "Amphitheatrum Flavium"
+      },
+      "kind": "monument",
+      "subkind": "amphitheatre",
+      "lat": 41.8902,
+      "lon": 12.4922,
+      "visible_from": 80,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "amphitheatre",
+      "importance": 3,
+      "blurb": "The Flavian Amphitheatre, begun by Vespasian c. AD 70 and opened by Titus in 80 with a hundred days of games. It held roughly 50,000 spectators.",
+      "source": "Suetonius, Titus 7; Cassius Dio 66.25; Welch, The Roman Amphitheatre (2007)",
+      "disputed": false,
+      "by_era": [
+        {
+          "era": "principate",
+          "narration": "Vespasian began it in about the year 70, on the drained lake of Nero's palace gardens. Titus opened it in 80, with games that lasted a hundred days. Cassius Dio describes them. Around fifty thousand spectators filled its tiered seats. Beneath the arena floor ran passages for animals and machinery. A great awning could shade the crowd. It was a gift, the emperors said, to the people of Rome.",
+          "audio": "audio/poi_colosseum_principate.mp3",
+          "duration_seconds": 29.14,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "pantheon",
+      "name_modern": "Rome (Pantheon)",
+      "name_period": {
+        "latin": "Pantheon",
+        "greek": "Πάνθεον"
+      },
+      "kind": "temple",
+      "lat": 41.8986,
+      "lon": 12.4769,
+      "visible_from": -27,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "phases": [
+        {
+          "from": -27,
+          "until": 125,
+          "label": "Agrippa's Pantheon (rebuilt after fires)"
+        },
+        {
+          "from": 125,
+          "until": 609,
+          "label": "Hadrian's domed Pantheon"
+        },
+        {
+          "from": 609,
+          "until": null,
+          "label": "Church of Santa Maria ad Martyres"
+        }
+      ],
+      "icon": "temple",
+      "importance": 3,
+      "blurb": "Agrippa's temple to all the gods, built 27 BC and burned in AD 80 and 110. Hadrian's domed rebuilding c. 118-125 still stands, now a church.",
+      "source": "Cassius Dio 53.27; Historia Augusta, Hadr. 19; Marder & Jones, The Pantheon (2015)",
+      "disputed": true,
+      "disputed_note": "Hadrianic dating rests on brick stamps; construction c. 118-128.",
+      "by_era": [
+        {
+          "era": "principate",
+          "narration": "Agrippa, Augustus's friend, built the first Pantheon, a temple to all the gods. It burned twice. Hadrian rebuilt it, around 118 to 125, with a vast concrete dome that is still the largest unreinforced concrete dome in the world. Its oculus is open to the sky. And the inscription above the porch still names Agrippa. Hadrian preferred to credit the first builder.",
+          "audio": "audio/poi_pantheon_principate.mp3",
+          "duration_seconds": 27.84,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "justinian",
+          "narration": "In 609, the emperor Phocas gave the Pantheon to Pope Boniface the Fourth. He dedicated it as a church, Santa Maria ad Martyres. That gift, more than anything, saved it from ruin. While many temples were stripped for stone and marble, the Pantheon stayed in use. Its dome and walls are still standing... almost as Hadrian's builders left them.",
+          "audio": "audio/poi_pantheon_justinian.mp3",
+          "duration_seconds": 25.39,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "trajans-forum",
+      "name_modern": "Rome (Trajan's Forum and Column)",
+      "name_period": {
+        "latin": "Forum Traiani"
+      },
+      "kind": "monument",
+      "lat": 41.8958,
+      "lon": 12.4842,
+      "visible_from": 113,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "temple",
+      "importance": 2,
+      "blurb": "Forum built by Apollodorus of Damascus; the Column, dedicated in 113, spirals with a carved account of the Dacian Wars.",
+      "source": "Cassius Dio 68.16; CIL 6.960; Packer, The Forum of Trajan (1997)",
+      "disputed": false,
+      "note": "Forum inaugurated 112; Column dedicated 113.",
+      "by_era": []
+    },
+    {
+      "id": "baths-caracalla",
+      "name_modern": "Rome (Baths of Caracalla)",
+      "name_period": {
+        "latin": "Thermae Antoninianae"
+      },
+      "kind": "monument",
+      "subkind": "baths",
+      "lat": 41.8789,
+      "lon": 12.4925,
+      "visible_from": 216,
+      "visible_until": 537,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian"
+      ],
+      "icon": "bath_house",
+      "importance": 2,
+      "blurb": "Vast imperial baths inaugurated in 216. Their water supply was cut in the Gothic siege of 537.",
+      "source": "Historia Augusta, Caracalla 9; Yegül, Baths and Bathing in Classical Antiquity (1992)",
+      "disputed": false,
+      "note": "End date marks the cutting of Rome's aqueducts by Vitiges in 537; the ruins remained.",
+      "by_era": []
+    },
+    {
+      "id": "baths-diocletian",
+      "name_modern": "Rome (Baths of Diocletian)",
+      "name_period": {
+        "latin": "Thermae Diocletiani"
+      },
+      "kind": "monument",
+      "subkind": "baths",
+      "lat": 41.903,
+      "lon": 12.4975,
+      "visible_from": 306,
+      "visible_until": 537,
+      "eras": [
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian"
+      ],
+      "icon": "bath_house",
+      "importance": 1,
+      "blurb": "The largest bath complex in Rome, dedicated in 306. Later converted into a church by Michelangelo.",
+      "source": "Chronograph of 354; Lanciani, Forma Urbis",
+      "disputed": false,
+      "note": "Dedicated 305/306; end date as for Caracalla's baths.",
+      "by_era": []
+    },
+    {
+      "id": "arch-constantine",
+      "name_modern": "Rome (Arch of Constantine)",
+      "name_period": {
+        "latin": "Arcus Constantini"
+      },
+      "kind": "monument",
+      "subkind": "arch",
+      "lat": 41.8898,
+      "lon": 12.4906,
+      "visible_from": 315,
+      "visible_until": null,
+      "eras": [
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "temple",
+      "importance": 1,
+      "blurb": "Triumphal arch dedicated in 315 for Constantine's victory over Maxentius, reusing reliefs from Trajan, Hadrian and Marcus Aurelius.",
+      "source": "CIL 6.1139; Elsner, Art and the Roman Viewer (1995)",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "milvian-bridge",
+      "name_modern": "Rome (Milvian Bridge)",
+      "name_period": {
+        "latin": "Pons Mulvius"
+      },
+      "kind": "bridge",
+      "lat": 41.934,
+      "lon": 12.4698,
+      "visible_from": -115,
+      "visible_until": null,
+      "eras": [
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "bridge_arch",
+      "importance": 2,
+      "blurb": "Stone bridge on the Via Flaminia north of Rome, where Constantine defeated Maxentius on 28 October 312.",
+      "source": "Livy 27.51; Eusebius, HE 9.9; Panegyrici Latini 12",
+      "disputed": false,
+      "note": "A wooden bridge is mentioned in 207 BC; the stone bridge is traditionally 115 BC (Scaurus).",
+      "by_era": []
+    },
+    {
+      "id": "lateran-basilica",
+      "name_modern": "Rome (Lateran Basilica)",
+      "name_period": {
+        "latin": "Basilica Constantiniana"
+      },
+      "kind": "church_monastery",
+      "lat": 41.8859,
+      "lon": 12.5058,
+      "visible_from": 324,
+      "visible_until": null,
+      "eras": [
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "church_dome",
+      "importance": 2,
+      "blurb": "First great Christian basilica in Rome, built for Pope Silvester on land given by Constantine and dedicated c. 324.",
+      "source": "Liber Pontificalis 34; Krautheimer, Corpus Basilicarum Christianarum Romae",
+      "disputed": true,
+      "disputed_note": "Dedication traditionally 9 November 324; the Liber Pontificalis is a later source.",
+      "by_era": []
+    },
+    {
+      "id": "old-st-peters",
+      "name_modern": "Rome (Old St Peter's)",
+      "name_period": {
+        "latin": "Basilica Sancti Petri"
+      },
+      "kind": "church_monastery",
+      "lat": 41.9022,
+      "lon": 12.4539,
+      "visible_from": 326,
+      "visible_until": null,
+      "eras": [
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "church_dome",
+      "importance": 2,
+      "blurb": "Constantine's basilica over St Peter's reputed tomb on the Vatican hill, dedicated c. 326 and standing until its replacement began in 1506.",
+      "source": "Liber Pontificalis 34; Krautheimer 1937-77",
+      "disputed": true,
+      "disputed_note": "Construction c. 320-330; consecration traditionally 326.",
+      "by_era": []
+    },
+    {
+      "id": "servian-wall",
+      "name_modern": "Rome (Servian Wall)",
+      "name_period": {
+        "latin": "Murus Servii Tullii"
+      },
+      "kind": "wall_frontier",
+      "lat": 41.893,
+      "lon": 12.492,
+      "path": [
+        {
+          "lat": 41.9025,
+          "lon": 12.4945
+        },
+        {
+          "lat": 41.9005,
+          "lon": 12.5015
+        },
+        {
+          "lat": 41.894,
+          "lon": 12.5
+        },
+        {
+          "lat": 41.887,
+          "lon": 12.496
+        },
+        {
+          "lat": 41.8825,
+          "lon": 12.4925
+        },
+        {
+          "lat": 41.883,
+          "lon": 12.48
+        },
+        {
+          "lat": 41.889,
+          "lon": 12.477
+        },
+        {
+          "lat": 41.8915,
+          "lon": 12.4805
+        },
+        {
+          "lat": 41.896,
+          "lon": 12.483
+        },
+        {
+          "lat": 41.9025,
+          "lon": 12.4945
+        }
+      ],
+      "visible_from": -378,
+      "visible_until": null,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "wall_line",
+      "importance": 2,
+      "blurb": "The republican city wall, built after the Gallic sack of 390 BC; tradition wrongly credits King Servius Tullius. Absorbed by city growth in the empire.",
+      "source": "Livy 6.32; Dionysius 4.13; Cornell 1995",
+      "disputed": true,
+      "disputed_note": "Traditional attribution to Servius Tullius (6th c.) conflicts with the 4th-century stone; Livy gives 378 BC.",
+      "by_era": []
+    },
+    {
+      "id": "aurelian-walls",
+      "name_modern": "Rome (Aurelian Walls)",
+      "name_period": {
+        "latin": "Muri Aureliani"
+      },
+      "kind": "wall_frontier",
+      "lat": 41.89,
+      "lon": 12.5,
+      "path": [
+        {
+          "lat": 41.9108,
+          "lon": 12.4766
+        },
+        {
+          "lat": 41.9086,
+          "lon": 12.4888
+        },
+        {
+          "lat": 41.914,
+          "lon": 12.496
+        },
+        {
+          "lat": 41.9084,
+          "lon": 12.5035
+        },
+        {
+          "lat": 41.8967,
+          "lon": 12.5148
+        },
+        {
+          "lat": 41.8905,
+          "lon": 12.5155
+        },
+        {
+          "lat": 41.8858,
+          "lon": 12.5099
+        },
+        {
+          "lat": 41.8754,
+          "lon": 12.5028
+        },
+        {
+          "lat": 41.8604,
+          "lon": 12.5039
+        },
+        {
+          "lat": 41.876,
+          "lon": 12.481
+        },
+        {
+          "lat": 41.8826,
+          "lon": 12.472
+        },
+        {
+          "lat": 41.8905,
+          "lon": 12.4605
+        },
+        {
+          "lat": 41.8946,
+          "lon": 12.4668
+        },
+        {
+          "lat": 41.9108,
+          "lon": 12.4766
+        }
+      ],
+      "visible_from": 271,
+      "visible_until": null,
+      "eras": [
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "wall_line",
+      "importance": 3,
+      "blurb": "Brick-faced concrete circuit of about 19 km begun by Aurelian in 271 and finished under Probus. The first walls to enclose the whole city; still largely standing.",
+      "source": "Historia Augusta, Aurelian 21; Richmond, The City Wall of Imperial Rome (1930)",
+      "disputed": false,
+      "note": "Begun 271 (or 270); completed c. 275-279.",
+      "by_era": [
+        {
+          "era": "crisis",
+          "narration": "In the 270s, Germanic raiders had reached northern Italy. The emperor Aurelian decided that Rome, for the first time in centuries, needed walls. They ran about nineteen kilometres, in brick-faced concrete, with hundreds of towers and well over a dozen gates. Builders used what stood in the way... the Pyramid of Cestius, a Praetorian barracks, tombs. It was finished under Probus. A city that had expected no enemy now sheltered behind a wall.",
+          "audio": "audio/poi_aurelian-walls_crisis.mp3",
+          "duration_seconds": 32.42,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "western-fall",
+          "narration": "In 410, the walls of Aurelian failed. Alaric's Goths had besieged Rome for months, and hunger inside the city was terrible. On the twenty-fourth of August the Goths entered through the Salarian Gate. Procopius says slaves inside opened it to them. For three days they plundered the city. The old walls had held for nearly a hundred and forty years.",
+          "audio": "audio/poi_aurelian-walls_western-fall.mp3",
+          "duration_seconds": 24.22,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "aqua-appia",
+      "name_modern": "Rome (Aqua Appia)",
+      "name_period": {
+        "latin": "Aqua Appia"
+      },
+      "kind": "aqueduct",
+      "lat": 41.887,
+      "lon": 12.51,
+      "path": [
+        {
+          "lat": 41.876,
+          "lon": 12.642
+        },
+        {
+          "lat": 41.882,
+          "lon": 12.58
+        },
+        {
+          "lat": 41.888,
+          "lon": 12.53
+        },
+        {
+          "lat": 41.886,
+          "lon": 12.512
+        },
+        {
+          "lat": 41.878,
+          "lon": 12.5
+        },
+        {
+          "lat": 41.883,
+          "lon": 12.486
+        },
+        {
+          "lat": 41.889,
+          "lon": 12.48
+        }
+      ],
+      "visible_from": -312,
+      "visible_until": null,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "aqueduct_arches",
+      "importance": 2,
+      "blurb": "Rome's first aqueduct, built by Appius Claudius Caecus; about 16 km long and almost entirely underground.",
+      "source": "Frontinus, De aquis 4-5; Livy 9.29",
+      "disputed": false,
+      "note": "Course approximate (the channel is mostly buried).",
+      "by_era": []
+    },
+    {
+      "id": "aqua-claudia",
+      "name_modern": "Rome (Aqua Claudia arcade)",
+      "name_period": {
+        "latin": "Aqua Claudia"
+      },
+      "kind": "aqueduct",
+      "lat": 41.865,
+      "lon": 12.539,
+      "path": [
+        {
+          "lat": 41.831,
+          "lon": 12.572
+        },
+        {
+          "lat": 41.848,
+          "lon": 12.556
+        },
+        {
+          "lat": 41.865,
+          "lon": 12.539
+        },
+        {
+          "lat": 41.879,
+          "lon": 12.526
+        },
+        {
+          "lat": 41.8905,
+          "lon": 12.5155
+        }
+      ],
+      "visible_from": 52,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "aqueduct_arches",
+      "importance": 2,
+      "blurb": "High-level aqueduct begun under Caligula and dedicated by Claudius in AD 52. Its stone arcade strides across the Campagna south-east of Rome.",
+      "source": "Frontinus 13; Pliny, NH 36.122; Ashby, The Aqueducts of Ancient Rome (1935)",
+      "disputed": false,
+      "note": "Only the visible arcade is shown; springs lie about 70 km upstream.",
+      "by_era": []
+    },
+    {
+      "id": "via-appia",
+      "name_modern": "Via Appia",
+      "name_period": {
+        "latin": "Via Appia",
+        "greek": "Ἀππία ὁδός"
+      },
+      "kind": "road",
+      "lat": 41.0814,
+      "lon": 14.2571,
+      "path": [
+        {
+          "lat": 41.8825,
+          "lon": 12.5
+        },
+        {
+          "lat": 41.7447,
+          "lon": 12.5894
+        },
+        {
+          "lat": 41.7217,
+          "lon": 12.6706
+        },
+        {
+          "lat": 41.5933,
+          "lon": 12.8297
+        },
+        {
+          "lat": 41.4678,
+          "lon": 12.95
+        },
+        {
+          "lat": 41.287,
+          "lon": 13.248
+        },
+        {
+          "lat": 41.3569,
+          "lon": 13.4287
+        },
+        {
+          "lat": 41.2563,
+          "lon": 13.6046
+        },
+        {
+          "lat": 41.2557,
+          "lon": 13.7518
+        },
+        {
+          "lat": 41.175,
+          "lon": 13.859
+        },
+        {
+          "lat": 41.0814,
+          "lon": 14.2571
+        },
+        {
+          "lat": 41.1298,
+          "lon": 14.7826
+        },
+        {
+          "lat": 40.9591,
+          "lon": 15.8176
+        },
+        {
+          "lat": 40.4668,
+          "lon": 17.24
+        },
+        {
+          "lat": 40.6396,
+          "lon": 17.9446
+        }
+      ],
+      "visible_from": -312,
+      "visible_until": null,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "road_line",
+      "importance": 3,
+      "blurb": "Rome's first great military road, begun in 312 BC by Appius Claudius Caecus to Capua and later extended to Brundisium. Called the 'queen of roads'.",
+      "source": "Livy 9.29; Strabo 5.3.6; Statius, Silvae 2.2.12",
+      "disputed": false,
+      "note": "Course of the original section is secure; the extension to Brundisium came c. 244 BC.",
+      "by_era": [
+        {
+          "era": "early-republic",
+          "narration": "In 312 BC, the censor Appius Claudius Caecus began a road. It ran south from Rome toward Capua, about a hundred and thirty miles, and much of it was dead straight. Paved in stone, it let armies move in all weather. Rome's soldiers could reach the south far faster than before. The poet Statius later called it the queen of roads.",
+          "audio": "audio/poi_via-appia_early-republic.mp3",
+          "duration_seconds": 24.41,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "late-republic",
+          "narration": "In 71 BC, Spartacus's revolt was crushed. The consul Crassus put six thousand captured rebels on crosses, all along the Appian Way from Capua to Rome. Appian describes it. Travellers heading to the capital had to walk past them for days. The road that had carried armies to conquer the south now carried a warning to every slave in Italy.",
+          "audio": "audio/poi_via-appia_late-republic.mp3",
+          "duration_seconds": 25.63,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "via-flaminia",
+      "name_modern": "Via Flaminia",
+      "name_period": {
+        "latin": "Via Flaminia"
+      },
+      "kind": "road",
+      "lat": 42.7348,
+      "lon": 12.739,
+      "path": [
+        {
+          "lat": 41.934,
+          "lon": 12.4698
+        },
+        {
+          "lat": 42.4167,
+          "lon": 12.4333
+        },
+        {
+          "lat": 42.5167,
+          "lon": 12.5167
+        },
+        {
+          "lat": 42.7348,
+          "lon": 12.739
+        },
+        {
+          "lat": 42.9528,
+          "lon": 12.7036
+        },
+        {
+          "lat": 43.1117,
+          "lon": 12.7878
+        },
+        {
+          "lat": 43.3,
+          "lon": 12.78
+        },
+        {
+          "lat": 43.6908,
+          "lon": 12.807
+        },
+        {
+          "lat": 43.845,
+          "lon": 13.019
+        },
+        {
+          "lat": 43.9096,
+          "lon": 12.9139
+        },
+        {
+          "lat": 44.06,
+          "lon": 12.568
+        }
+      ],
+      "visible_from": -220,
+      "visible_until": null,
+      "eras": [
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "road_line",
+      "importance": 2,
+      "blurb": "Road built by the censor Gaius Flaminius in 220 BC from Rome to Ariminum on the Adriatic; the main route north.",
+      "source": "Livy, Epit. 20; Strabo 5.2.10",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "via-aurelia",
+      "name_modern": "Via Aurelia",
+      "name_period": {
+        "latin": "Via Aurelia"
+      },
+      "kind": "road",
+      "lat": 42.404,
+      "lon": 11.289,
+      "path": [
+        {
+          "lat": 41.8946,
+          "lon": 12.4668
+        },
+        {
+          "lat": 41.9391,
+          "lon": 12.1008
+        },
+        {
+          "lat": 42.02,
+          "lon": 11.956
+        },
+        {
+          "lat": 42.093,
+          "lon": 11.797
+        },
+        {
+          "lat": 42.251,
+          "lon": 11.757
+        },
+        {
+          "lat": 42.404,
+          "lon": 11.289
+        },
+        {
+          "lat": 42.989,
+          "lon": 10.494
+        },
+        {
+          "lat": 43.364,
+          "lon": 10.443
+        },
+        {
+          "lat": 43.716,
+          "lon": 10.402
+        }
+      ],
+      "visible_from": -241,
+      "visible_until": null,
+      "eras": [
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "road_line",
+      "importance": 2,
+      "blurb": "Coastal road from Rome north-west through Etruria, extended to Pisa and Gaul. Named for a Roman magistrate Aurelius.",
+      "source": "Cicero, Phil. 12.22; Strabo 5.2.8",
+      "disputed": true,
+      "disputed_note": "Traditionally 241 BC (Gaius Aurelius Cotta); some scholars date the first road later. Extension to Pisa 109 BC (Aemilia Scauri).",
+      "by_era": []
+    },
+    {
+      "id": "via-aemilia",
+      "name_modern": "Via Aemilia",
+      "name_period": {
+        "latin": "Via Aemilia"
+      },
+      "kind": "road",
+      "lat": 44.4949,
+      "lon": 11.3426,
+      "path": [
+        {
+          "lat": 44.06,
+          "lon": 12.568
+        },
+        {
+          "lat": 44.1386,
+          "lon": 12.2414
+        },
+        {
+          "lat": 44.2227,
+          "lon": 12.0407
+        },
+        {
+          "lat": 44.2854,
+          "lon": 11.8818
+        },
+        {
+          "lat": 44.4949,
+          "lon": 11.3426
+        },
+        {
+          "lat": 44.6471,
+          "lon": 10.9252
+        },
+        {
+          "lat": 44.6989,
+          "lon": 10.6297
+        },
+        {
+          "lat": 44.8015,
+          "lon": 10.3279
+        },
+        {
+          "lat": 45.0526,
+          "lon": 9.693
+        }
+      ],
+      "visible_from": -187,
+      "visible_until": null,
+      "eras": [
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "road_line",
+      "importance": 2,
+      "blurb": "Road built by the consul Marcus Aemilius Lepidus in 187 BC from Ariminum to Placentia, forming the spine of the Po Valley.",
+      "source": "Livy 39.2; Strabo 5.1.11",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "via-egnatia",
+      "name_modern": "Via Egnatia",
+      "name_period": {
+        "latin": "Via Egnatia",
+        "greek": "Ἐγνατία ὁδός"
+      },
+      "kind": "road",
+      "lat": 40.6401,
+      "lon": 22.9444,
+      "path": [
+        {
+          "lat": 41.3233,
+          "lon": 19.4514
+        },
+        {
+          "lat": 41.1125,
+          "lon": 20.0822
+        },
+        {
+          "lat": 41.1231,
+          "lon": 20.8016
+        },
+        {
+          "lat": 41.003,
+          "lon": 21.338
+        },
+        {
+          "lat": 40.8,
+          "lon": 22.05
+        },
+        {
+          "lat": 40.762,
+          "lon": 22.519
+        },
+        {
+          "lat": 40.6401,
+          "lon": 22.9444
+        },
+        {
+          "lat": 40.82,
+          "lon": 23.845
+        },
+        {
+          "lat": 41.013,
+          "lon": 24.286
+        },
+        {
+          "lat": 40.939,
+          "lon": 24.412
+        },
+        {
+          "lat": 40.8667,
+          "lon": 25.95
+        },
+        {
+          "lat": 40.9244,
+          "lon": 26.3847
+        },
+        {
+          "lat": 40.9694,
+          "lon": 27.9567
+        },
+        {
+          "lat": 41.0733,
+          "lon": 28.2467
+        },
+        {
+          "lat": 41.0082,
+          "lon": 28.9784
+        }
+      ],
+      "visible_from": -130,
+      "visible_until": null,
+      "eras": [
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "road_line",
+      "importance": 3,
+      "blurb": "Military highway from Dyrrachium on the Adriatic to Byzantium, built by Rome in the later 2nd century BC; the main land link between Italy and the East.",
+      "source": "Polybius ap. Strabo 7.7.4; Cicero, Prov. cons. 4; Lolos, Via Egnatia",
+      "disputed": true,
+      "disputed_note": "Construction date c. 146-120 BC; named for a governor Gnaeus Egnatius.",
+      "by_era": [
+        {
+          "era": "late-republic",
+          "narration": "In 42 BC, two Roman armies met beside the Via Egnatia, outside the town of Philippi. Antony and Octavian faced Brutus and Cassius, the killers of Caesar. The road had been built about a century earlier, to link the Adriatic with Byzantium. Paved in stone, with milestones, it carried legions east. Paul, years later, probably walked it, and preached at Philippi, the first city in Europe where he spoke.",
+          "audio": "audio/poi_via-egnatia_late-republic.mp3",
+          "duration_seconds": 31.49,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "via-domitia",
+      "name_modern": "Via Domitia",
+      "name_period": {
+        "latin": "Via Domitia"
+      },
+      "kind": "road",
+      "lat": 43.8367,
+      "lon": 4.3601,
+      "path": [
+        {
+          "lat": 44.9347,
+          "lon": 6.72
+        },
+        {
+          "lat": 44.8996,
+          "lon": 6.635
+        },
+        {
+          "lat": 44.564,
+          "lon": 6.495
+        },
+        {
+          "lat": 44.559,
+          "lon": 6.079
+        },
+        {
+          "lat": 44.195,
+          "lon": 5.943
+        },
+        {
+          "lat": 43.877,
+          "lon": 5.396
+        },
+        {
+          "lat": 43.835,
+          "lon": 5.039
+        },
+        {
+          "lat": 43.807,
+          "lon": 4.642
+        },
+        {
+          "lat": 43.8367,
+          "lon": 4.3601
+        },
+        {
+          "lat": 43.744,
+          "lon": 4.085
+        },
+        {
+          "lat": 43.417,
+          "lon": 3.418
+        },
+        {
+          "lat": 43.344,
+          "lon": 3.215
+        },
+        {
+          "lat": 43.184,
+          "lon": 3.004
+        },
+        {
+          "lat": 42.705,
+          "lon": 2.906
+        },
+        {
+          "lat": 42.466,
+          "lon": 2.864
+        }
+      ],
+      "visible_from": -118,
+      "visible_until": null,
+      "eras": [
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "road_line",
+      "importance": 2,
+      "blurb": "First Roman road in Gaul, laid out in 118 BC by Gnaeus Domitius Ahenobarbus from the Alps to the Pyrenees and Spain.",
+      "source": "Cicero, Pro Fonteio 18; Strabo 4.1.12",
+      "disputed": false,
+      "note": "Course approximate; route west of the Rhône is certain, Alpine approach follows Montgenèvre.",
+      "by_era": []
+    },
+    {
+      "id": "via-claudia-augusta",
+      "name_modern": "Via Claudia Augusta",
+      "name_period": {
+        "latin": "Via Claudia Augusta"
+      },
+      "kind": "road",
+      "lat": 46.498,
+      "lon": 11.354,
+      "path": [
+        {
+          "lat": 45.55,
+          "lon": 12.4
+        },
+        {
+          "lat": 46.02,
+          "lon": 11.9
+        },
+        {
+          "lat": 46.0667,
+          "lon": 11.1167
+        },
+        {
+          "lat": 46.498,
+          "lon": 11.354
+        },
+        {
+          "lat": 46.68,
+          "lon": 10.54
+        },
+        {
+          "lat": 46.833,
+          "lon": 10.517
+        },
+        {
+          "lat": 48.37,
+          "lon": 10.9
+        },
+        {
+          "lat": 48.72,
+          "lon": 10.89
+        }
+      ],
+      "visible_from": 47,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "road_line",
+      "importance": 2,
+      "blurb": "Alpine road begun by Drusus in 15 BC and finished by Claudius in AD 46-47, from the Po plain over the Reschen Pass to the Danube.",
+      "source": "CIL 5.8003 (Cesiomaggiore milestone); Pliny, NH 3.130",
+      "disputed": false,
+      "note": "Begun 15 BC; completed AD 46/47 (milestone). Waypoints approximate.",
+      "by_era": []
+    },
+    {
+      "id": "hadrians-wall",
+      "name_modern": "Hadrian's Wall",
+      "name_period": {
+        "latin": "Vallum Aelium"
+      },
+      "kind": "wall_frontier",
+      "lat": 55.01,
+      "lon": -2.327,
+      "path": [
+        {
+          "lat": 54.9878,
+          "lon": -1.5307
+        },
+        {
+          "lat": 54.969,
+          "lon": -1.61
+        },
+        {
+          "lat": 54.983,
+          "lon": -1.66
+        },
+        {
+          "lat": 55.025,
+          "lon": -2.14
+        },
+        {
+          "lat": 55.01,
+          "lon": -2.327
+        },
+        {
+          "lat": 54.99,
+          "lon": -2.602
+        },
+        {
+          "lat": 54.9,
+          "lon": -2.95
+        },
+        {
+          "lat": 54.959,
+          "lon": -3.23
+        }
+      ],
+      "visible_from": 122,
+      "visible_until": 410,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall"
+      ],
+      "icon": "wall_line",
+      "importance": 3,
+      "blurb": "Stone frontier 80 Roman miles long across northern Britain, begun in AD 122 on Hadrian's orders and built by three legions. Garrisons faded away around 400.",
+      "source": "Historia Augusta, Hadr. 11; RIB 1; Breeze, The Frontiers of Imperial Rome (2011)",
+      "disputed": true,
+      "disputed_note": "Begun 122; essentially complete c. 128. End date approximate: garrisons run down in the late 4th century.",
+      "by_era": [
+        {
+          "era": "principate",
+          "narration": "Hadrian visited Britain in 122, and ordered a wall. It ran eighty Roman miles, from the Tyne to the Solway. A fortlet every mile, a turret between, and forts along the line. Three legions built it. Soldiers, traders and families lived around the forts. At Vindolanda, wooden letters survive. One is a birthday invitation. Another is a soldier's complaint that the men have no beer.",
+          "audio": "audio/poi_hadrians-wall_principate.mp3",
+          "duration_seconds": 28.54,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "western-fall",
+          "narration": "By the early 400s, Rome's armies had left Britain. The Wall's forts were quiet, their garrisons thinned out or gone. In 410, the historian Zosimus says, the emperor Honorius told the cities of Britain to look to their own defence. The Wall had stood for almost three hundred years. Local people reused its stone for centuries after.",
+          "audio": "audio/poi_hadrians-wall_western-fall.mp3",
+          "duration_seconds": 23.64,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "antonine-wall",
+      "name_modern": "Antonine Wall",
+      "name_period": {
+        "latin": "Vallum Antonini"
+      },
+      "kind": "wall_frontier",
+      "lat": 55.976,
+      "lon": -3.951,
+      "path": [
+        {
+          "lat": 55.925,
+          "lon": -4.45
+        },
+        {
+          "lat": 55.906,
+          "lon": -4.319
+        },
+        {
+          "lat": 55.936,
+          "lon": -4.155
+        },
+        {
+          "lat": 55.976,
+          "lon": -3.951
+        },
+        {
+          "lat": 55.994,
+          "lon": -3.87
+        },
+        {
+          "lat": 56.012,
+          "lon": -3.6
+        },
+        {
+          "lat": 56.019,
+          "lon": -3.59
+        }
+      ],
+      "visible_from": 142,
+      "visible_until": 162,
+      "eras": [
+        "principate"
+      ],
+      "icon": "wall_line",
+      "importance": 2,
+      "blurb": "Turf wall across Scotland's narrow waist, begun under Antoninus Pius in 142 and abandoned about 20 years later.",
+      "source": "RIB 2191-2220; Historia Augusta, Ant. Pius 5; Hanson & Maxwell 1983",
+      "disputed": true,
+      "disputed_note": "Abandonment c. 158-165; some forts re-garrisoned briefly.",
+      "by_era": []
+    },
+    {
+      "id": "limes-germanicus",
+      "name_modern": "Upper German-Raetian Limes",
+      "name_period": {
+        "latin": "Limes Germanicus et Raeticus"
+      },
+      "kind": "wall_frontier",
+      "lat": 50.269,
+      "lon": 8.571,
+      "path": [
+        {
+          "lat": 50.5,
+          "lon": 7.3
+        },
+        {
+          "lat": 50.335,
+          "lon": 7.71
+        },
+        {
+          "lat": 50.269,
+          "lon": 8.571
+        },
+        {
+          "lat": 50.44,
+          "lon": 8.67
+        },
+        {
+          "lat": 49.7,
+          "lon": 9.25
+        },
+        {
+          "lat": 49.43,
+          "lon": 9.42
+        },
+        {
+          "lat": 49.28,
+          "lon": 9.45
+        },
+        {
+          "lat": 48.797,
+          "lon": 9.69
+        },
+        {
+          "lat": 48.917,
+          "lon": 10.28
+        },
+        {
+          "lat": 48.89,
+          "lon": 11.77
+        }
+      ],
+      "visible_from": 100,
+      "visible_until": 260,
+      "eras": [
+        "principate",
+        "crisis"
+      ],
+      "icon": "wall_line",
+      "importance": 2,
+      "blurb": "About 550 km of palisade, ditch and rampart between the Rhine and the Danube, developed from Domitian's time. Abandoned c. 260 under pressure from Alamanni and Franks.",
+      "source": "Tacitus, Germania 29; Baatz, Der römische Limes (2000)",
+      "disputed": true,
+      "disputed_note": "Started c. 83-90, developed in stages to c. 160; end date is the 'Limesfall' c. 259/260.",
+      "by_era": []
+    },
+    {
+      "id": "theodosian-walls",
+      "name_modern": "Istanbul (Theodosian Walls)",
+      "name_period": {
+        "latin": "Theodosianum Murum",
+        "greek": "Θεοδοσιανὰ τείχη"
+      },
+      "kind": "wall_frontier",
+      "lat": 41.0166,
+      "lon": 28.923,
+      "path": [
+        {
+          "lat": 40.9937,
+          "lon": 28.9227
+        },
+        {
+          "lat": 41.0057,
+          "lon": 28.9195
+        },
+        {
+          "lat": 41.0166,
+          "lon": 28.923
+        },
+        {
+          "lat": 41.029,
+          "lon": 28.9378
+        },
+        {
+          "lat": 41.0445,
+          "lon": 28.9418
+        },
+        {
+          "lat": 41.0469,
+          "lon": 28.9466
+        }
+      ],
+      "visible_from": 413,
+      "visible_until": null,
+      "eras": [
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "wall_line",
+      "importance": 3,
+      "blurb": "Triple land walls built in 413 under the prefect Anthemius, about 6 km from the Marmara to the Golden Horn. Reputedly rebuilt in sixty days after the 447 earthquake; breached in 1453.",
+      "source": "Chronicon Paschale; Meyer-Plath & Schneider, Die Landmauer von Konstantinopel (1943)",
+      "disputed": false,
+      "note": "Begun c. 408-413; repaired 447.",
+      "by_era": [
+        {
+          "era": "western-fall",
+          "narration": "In 413, the boy-emperor Theodosius the Second had new land walls raised across the Constantinople peninsula. A moat, an outer wall and a towered inner wall, about six kilometres from sea to sea. In 447, an earthquake brought down many towers just as Attila's army approached. The city's people rebuilt them, we are told, in about sixty days. For a thousand years, nothing could take them by land.",
+          "audio": "audio/poi_theodosian-walls_western-fall.mp3",
+          "duration_seconds": 28.9,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "late-byzantine",
+          "narration": "In 1453, the walls faced something new. Sultan Mehmed's great cannon pounded one stretch near the Gate of Saint Romanus for weeks. The defenders patched the breaches by night. The emperor, Constantine the Eleventh, fought beside his men. On the twenty-ninth of May, the Ottomans poured through the broken wall. The old defences had held for a thousand years... and now the guns had beaten them.",
+          "audio": "audio/poi_theodosian-walls_late-byzantine.mp3",
+          "duration_seconds": 26.76,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "vindolanda",
+      "name_modern": "Vindolanda",
+      "name_period": {
+        "latin": "Vindolanda"
+      },
+      "kind": "fort_legionary_base",
+      "lat": 54.991,
+      "lon": -2.36,
+      "visible_from": 85,
+      "visible_until": 410,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall"
+      ],
+      "icon": "fort",
+      "importance": 1,
+      "blurb": "Auxiliary fort on the Stanegate frontier road in Britain. Its waterlogged soil kept wooden writing tablets, including a birthday invitation and a request for beer.",
+      "source": "Bowman, Life and Letters on the Roman Frontier (1994)",
+      "disputed": false,
+      "note": "Earliest timber fort c. AD 85; occupied into the late 4th century.",
+      "by_era": []
+    },
+    {
+      "id": "saalburg",
+      "name_modern": "Saalburg",
+      "name_period": {
+        "latin": "Saalburg"
+      },
+      "kind": "fort_legionary_base",
+      "lat": 50.269,
+      "lon": 8.571,
+      "visible_from": 90,
+      "visible_until": 260,
+      "eras": [
+        "principate",
+        "crisis"
+      ],
+      "icon": "fort",
+      "importance": 1,
+      "blurb": "Reconstructed Roman fort on the Taunus limes, garrisoned by auxiliaries; abandoned c. 260.",
+      "source": "Schönberger, The Roman Frontier in Germany (1969)",
+      "disputed": false,
+      "note": "Earth-and-timber fort c. 90; stone fort c. 135. The reconstruction is modern.",
+      "by_era": []
+    },
+    {
+      "id": "trajans-bridge",
+      "name_modern": "Drobeta-Turnu Severin",
+      "name_period": {
+        "latin": "Pons Traiani"
+      },
+      "kind": "bridge",
+      "lat": 44.624,
+      "lon": 22.67,
+      "visible_from": 105,
+      "visible_until": 271,
+      "eras": [
+        "principate",
+        "crisis"
+      ],
+      "icon": "bridge_arch",
+      "importance": 2,
+      "blurb": "Stone-piered bridge over the Danube, built for Trajan by Apollodorus of Damascus in 105, over 1 km long.",
+      "source": "Cassius Dio 68.13; Procopius, Buildings 4.6",
+      "disputed": true,
+      "disputed_note": "The end is uncertain: later emperors, possibly Aurelian c. 271, broke the bridge; piers remained.",
+      "by_era": []
+    },
+    {
+      "id": "pont-du-gard",
+      "name_modern": "Pont du Gard",
+      "name_period": {
+        "latin": "Pons Gardus"
+      },
+      "kind": "aqueduct",
+      "lat": 43.9475,
+      "lon": 4.5352,
+      "path": [
+        {
+          "lat": 44.0185,
+          "lon": 4.4195
+        },
+        {
+          "lat": 43.9475,
+          "lon": 4.5352
+        },
+        {
+          "lat": 43.843,
+          "lon": 4.358
+        }
+      ],
+      "visible_from": 50,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "aqueduct_arches",
+      "importance": 3,
+      "blurb": "Three tiers of arches, 49 m high, carrying the 50 km Nîmes aqueduct across the Gardon; fall of only about 17 m over its whole length.",
+      "source": "Frontinus, De aquis; Hauck & Novak, Pont du Gard (1988); Fabre et al.",
+      "disputed": true,
+      "disputed_note": "Construction c. AD 40-60; the Nîmes aqueduct was probably built in the mid-1st century.",
+      "by_era": [
+        {
+          "era": "principate",
+          "narration": "Three tiers of arches, forty-nine metres high, spanning the river Gardon. The Pont du Gard carried water for about fifty kilometres to the city of Nemausus, today's Nîmes. The slope was tiny... a drop of only about seventeen metres over its whole length. It was built in the middle of the first century, with great stones laid without mortar. The Romans built it for water, and it still looks as if built for glory.",
+          "audio": "audio/poi_pont-du-gard_principate.mp3",
+          "duration_seconds": 28.61,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "segovia-aqueduct",
+      "name_modern": "Segovia (Aqueduct)",
+      "name_period": {
+        "latin": "Aquaeductus Segoviensis"
+      },
+      "kind": "aqueduct",
+      "lat": 40.948,
+      "lon": -4.118,
+      "path": [
+        {
+          "lat": 40.9473,
+          "lon": -4.1148
+        },
+        {
+          "lat": 40.9484,
+          "lon": -4.1216
+        }
+      ],
+      "visible_from": 100,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "aqueduct_arches",
+      "importance": 2,
+      "blurb": "Granite arcade nearly 30 m high, built without mortar. Still carries water to Segovia.",
+      "source": "Alföldy, Das Bauwerk (1992); Ramírez",
+      "disputed": true,
+      "disputed_note": "Dated late 1st/early 2nd century AD (Domitian-Trajan); no inscription survives.",
+      "by_era": []
+    },
+    {
+      "id": "valens-aqueduct",
+      "name_modern": "Istanbul (Valens Aqueduct)",
+      "name_period": {
+        "latin": "Aquaeductus Valentis",
+        "greek": "Ἀγωγὸς Οὐάλεντος"
+      },
+      "kind": "aqueduct",
+      "lat": 41.0183,
+      "lon": 28.9568,
+      "path": [
+        {
+          "lat": 41.0163,
+          "lon": 28.9508
+        },
+        {
+          "lat": 41.0183,
+          "lon": 28.9568
+        },
+        {
+          "lat": 41.0197,
+          "lon": 28.9598
+        }
+      ],
+      "visible_from": 368,
+      "visible_until": null,
+      "eras": [
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "aqueduct_arches",
+      "importance": 2,
+      "blurb": "Aqueduct carrying water to Constantinople's centre, begun in 368 under Valens; repaired by Justinian and the Ottomans.",
+      "source": "Ammianus; Jerome, Chron.; Crow & Bayliss, Water supply of Constantinople",
+      "disputed": true,
+      "disputed_note": "Begun 368; finished under Valens or Theodosius I (c. 378).",
+      "by_era": []
+    },
+    {
+      "id": "hagia-sophia",
+      "name_modern": "Istanbul (Hagia Sophia)",
+      "name_period": {
+        "latin": "Sancta Sophia",
+        "greek": "Ἁγία Σοφία"
+      },
+      "kind": "church_monastery",
+      "lat": 41.0086,
+      "lon": 28.9802,
+      "visible_from": 537,
+      "visible_until": null,
+      "eras": [
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "church_dome",
+      "importance": 3,
+      "blurb": "Justinian's great domed church, built in five years by Anthemius of Tralles and Isidore of Miletus and dedicated on 27 December 537. Its first dome fell in 558.",
+      "source": "Procopius, Buildings 1.1; Paul the Silentiary; Mainstone, Hagia Sophia (1988)",
+      "disputed": false,
+      "note": "Two earlier churches stood here (360 and 415); both burned.",
+      "by_era": [
+        {
+          "era": "justinian",
+          "narration": "Justinian wanted a church that nothing could match. He gave the work to two scholars, Anthemius of Tralles and Isidore of Miletus. In five years it was done, and the church was dedicated on the twenty-seventh of December, 537. The dome is about thirty-one metres across. Procopius said it seemed to hang by a golden chain from heaven. In 558, it fell in an earthquake, and was rebuilt higher.",
+          "audio": "audio/poi_hagia-sophia_justinian.mp3",
+          "duration_seconds": 29.5,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "middle-byzantine",
+          "narration": "For centuries, emperors were crowned in Hagia Sophia. In July 1054, a Roman cardinal laid a bull of excommunication on its altar, aimed at the patriarch. It is often called the moment the churches of East and West divided. The truth is slower and more tangled. But the Great Church was where it happened, and where the Byzantines felt their faith had its centre.",
+          "audio": "audio/poi_hagia-sophia_middle-byzantine.mp3",
+          "duration_seconds": 25.42,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "holy-sepulchre",
+      "name_modern": "Jerusalem (Church of the Holy Sepulchre)",
+      "name_period": {
+        "latin": "Anastasis",
+        "greek": "Ἀνάστασις"
+      },
+      "kind": "church_monastery",
+      "lat": 31.7784,
+      "lon": 35.2296,
+      "visible_from": 335,
+      "visible_until": null,
+      "eras": [
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "church_dome",
+      "importance": 2,
+      "blurb": "Constantine's basilica over the tomb of Christ, dedicated in 335. Destroyed in 1009 and rebuilt in 1048.",
+      "source": "Eusebius, VC 3.25-40, 4.40; Egeria",
+      "disputed": false,
+      "note": "Dedication 13 September 335; destruction 1009 by al-Hakim.",
+      "by_era": []
+    },
+    {
+      "id": "nativity-church",
+      "name_modern": "Bethlehem (Church of the Nativity)",
+      "name_period": {
+        "latin": "Basilica Nativitatis",
+        "greek": "Ἐκκλησία τῆς Γεννήσεως"
+      },
+      "kind": "church_monastery",
+      "lat": 31.7042,
+      "lon": 35.2074,
+      "visible_from": 339,
+      "visible_until": null,
+      "eras": [
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "church_dome",
+      "importance": 2,
+      "blurb": "Basilica over the traditional birthplace of Jesus, begun under Constantine and Helena and consecrated in 339.",
+      "source": "Eusebius, VC 3.41-43; Bagatti",
+      "disputed": false,
+      "note": "Present building largely Justinian's after 529.",
+      "by_era": []
+    },
+    {
+      "id": "st-catherine-sinai",
+      "name_modern": "Saint Catherine's Monastery",
+      "name_period": {
+        "latin": "Mons Sinai",
+        "greek": "Ἅγιον Ὄρος Σινᾶ"
+      },
+      "kind": "church_monastery",
+      "lat": 28.5562,
+      "lon": 33.9758,
+      "visible_from": 548,
+      "visible_until": null,
+      "eras": [
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "church_dome",
+      "importance": 2,
+      "blurb": "Fortified monastery at the foot of Mount Sinai built by Justinian and housing the world's oldest continuously inhabited library of manuscripts.",
+      "source": "Procopius, Buildings 5.8; Forsyth, The Monastery of Saint Catherine",
+      "disputed": false,
+      "note": "Built c. 548-565 according to inscription and Procopius.",
+      "by_era": []
+    },
+    {
+      "id": "san-vitale",
+      "name_modern": "Ravenna (San Vitale)",
+      "name_period": {
+        "latin": "Basilica Sancti Vitalis"
+      },
+      "kind": "church_monastery",
+      "lat": 44.4207,
+      "lon": 12.1963,
+      "visible_from": 547,
+      "visible_until": null,
+      "eras": [
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "church_dome",
+      "importance": 2,
+      "blurb": "Octagonal church begun under the Goths in 526 and consecrated in 547; famous for its mosaics of Justinian and Theodora.",
+      "source": "Agnellus; Deliyannis 2010",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "sant-apollinare-classe",
+      "name_modern": "Classe (Sant'Apollinare in Classe)",
+      "name_period": {
+        "latin": "Basilica Sancti Apollinaris"
+      },
+      "kind": "church_monastery",
+      "lat": 44.3806,
+      "lon": 12.2358,
+      "visible_from": 549,
+      "visible_until": null,
+      "eras": [
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "church_dome",
+      "importance": 1,
+      "blurb": "Basilica consecrated in 549, marking the old port of Classe; apse mosaic of St Apollinaris.",
+      "source": "Agnellus; Deliyannis 2010",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "great-lavra",
+      "name_modern": "Mount Athos (Great Lavra)",
+      "name_period": {
+        "latin": "Magna Laura",
+        "greek": "Μεγίστη Λαύρα"
+      },
+      "kind": "church_monastery",
+      "lat": 40.1631,
+      "lon": 24.3719,
+      "visible_from": 963,
+      "visible_until": null,
+      "eras": [
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "church_dome",
+      "importance": 3,
+      "blurb": "First and largest of the Athonite monasteries, founded in 963 by Athanasios with the support of Emperor Nikephoros II Phokas.",
+      "source": "Lemerle, Actes de Lavra; Talbot, Mount Athos",
+      "disputed": false,
+      "note": "Foundation 963; the community had existed earlier as hermits.",
+      "by_era": [
+        {
+          "era": "middle-byzantine",
+          "narration": "In 963, a monk named Athanasios founded the Great Lavra at the tip of the Athos peninsula, with help from the future emperor Nikephoros Phokas. Hermits had lived on Athos for generations, but this was a proper community with rules. More monasteries followed, and by the late tenth century the emperors were giving them charters. The Holy Mountain became the heart of Orthodox monastic life.",
+          "audio": "audio/poi_great-lavra_middle-byzantine.mp3",
+          "duration_seconds": 27.0,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "great-palace",
+      "name_modern": "Istanbul (Great Palace)",
+      "name_period": {
+        "latin": "Palatium Magnum",
+        "greek": "Μέγα Παλάτιον"
+      },
+      "kind": "palace",
+      "lat": 41.0058,
+      "lon": 28.98,
+      "visible_from": 330,
+      "visible_until": 1204,
+      "eras": [
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "palace_arcade",
+      "importance": 2,
+      "blurb": "Constantine's imperial complex beside the Hippodrome, occupied by emperors until the Komnenoi moved to Blachernae.",
+      "source": "Constantine Porphyrogennetos, De ceremoniis; Bardill, Brickstamps",
+      "disputed": true,
+      "disputed_note": "Begun c. 330; abandonment gradual and the end date approximate.",
+      "by_era": []
+    },
+    {
+      "id": "diocletians-palace",
+      "name_modern": "Split (Diocletian's Palace)",
+      "name_period": {
+        "latin": "Palatium Diocletiani"
+      },
+      "kind": "palace",
+      "lat": 43.5081,
+      "lon": 16.4402,
+      "visible_from": 305,
+      "visible_until": null,
+      "eras": [
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "palace_arcade",
+      "importance": 2,
+      "blurb": "Fortified retirement palace of the emperor Diocletian on the Adriatic, built c. 295-305 and later a town.",
+      "source": "Wilkes, Diocletian's Palace (1986)",
+      "disputed": false,
+      "note": "Built c. 295-305; Diocletian retired here in 305.",
+      "by_era": []
+    },
+    {
+      "id": "hippodrome-constantinople",
+      "name_modern": "Istanbul (Hippodrome)",
+      "name_period": {
+        "latin": "Hippodromus",
+        "greek": "Ἱππόδρομος"
+      },
+      "kind": "monument",
+      "lat": 41.006,
+      "lon": 28.9755,
+      "visible_from": 203,
+      "visible_until": null,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "amphitheatre",
+      "importance": 2,
+      "blurb": "Chariot-racing track begun by Septimius Severus in 203 and completed by Constantine; the centre of Constantinople's public life and the Nika Riot of 532.",
+      "source": "Procopius, Wars 1.24; Guilland, Études de topographie",
+      "disputed": false,
+      "note": "Severus began it in 203; Constantine finished c. 330.",
+      "by_era": []
+    },
+    {
+      "id": "las-medulas",
+      "name_modern": "Las Médulas",
+      "name_period": {
+        "latin": "Medulae"
+      },
+      "kind": "mine",
+      "lat": 42.469,
+      "lon": -6.764,
+      "visible_from": 25,
+      "visible_until": 250,
+      "eras": [
+        "principate",
+        "crisis"
+      ],
+      "icon": "mine",
+      "importance": 2,
+      "blurb": "Largest Roman gold mine in the empire, worked by hushing and ruina montium. Pliny describes the method.",
+      "source": "Pliny, NH 33.70-78; Sánchez-Palencia, Las Médulas",
+      "disputed": true,
+      "disputed_note": "Mining began soon after the Augustan conquest; end date c. 3rd century.",
+      "by_era": []
+    },
+    {
+      "id": "rio-tinto",
+      "name_modern": "Minas de Riotinto",
+      "name_period": {},
+      "kind": "mine",
+      "lat": 37.699,
+      "lon": -6.588,
+      "visible_from": -100,
+      "visible_until": 300,
+      "eras": [
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine"
+      ],
+      "icon": "mine",
+      "importance": 1,
+      "blurb": "Silver and copper mining district in south-west Spain, worked on a large scale under Rome from the first century BC.",
+      "source": "Pliny, NH 33.96; Strabo 3.2.8",
+      "disputed": true,
+      "disputed_note": "Pre-Roman Phoenician mining; Roman scale from late Republic; name identification uncertain.",
+      "by_era": []
+    },
+    {
+      "id": "rosia-montana",
+      "name_modern": "Roșia Montană",
+      "name_period": {
+        "latin": "Alburnus Maior"
+      },
+      "kind": "mine",
+      "lat": 46.306,
+      "lon": 23.126,
+      "visible_from": 106,
+      "visible_until": 271,
+      "eras": [
+        "principate",
+        "crisis"
+      ],
+      "icon": "mine",
+      "importance": 2,
+      "blurb": "Gold mines of Roman Dacia, worked by Illyrian miners after Trajan's conquest; wax tablets of the 130s-160s survive.",
+      "source": "CIL 3.924-955; Noeske, Alburnus Maior",
+      "disputed": false,
+      "note": "Mines opened after 106; abandonment with Roman withdrawal from Dacia c. 271.",
+      "by_era": []
+    },
+    {
+      "id": "mons-porphyrites",
+      "name_modern": "Gebel Dokhan",
+      "name_period": {
+        "latin": "Mons Porphyrites"
+      },
+      "kind": "mine",
+      "lat": 27.24,
+      "lon": 33.25,
+      "visible_from": 18,
+      "visible_until": 450,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall"
+      ],
+      "icon": "mine",
+      "importance": 1,
+      "blurb": "Egyptian quarry of imperial purple porphyry, used for emperors' sarcophagi and columns.",
+      "source": "Maxfield & Peacock, Mons Porphyrites",
+      "disputed": true,
+      "disputed_note": "First quarrying dated to c. AD 18; end date approximate.",
+      "by_era": []
+    },
+    {
+      "id": "piraeus",
+      "name_modern": "Piraeus",
+      "name_period": {
+        "latin": "Piraeus",
+        "greek": "Πειραιεύς"
+      },
+      "kind": "harbour",
+      "lat": 37.942,
+      "lon": 23.647,
+      "visible_from": -493,
+      "visible_until": null,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "harbour",
+      "importance": 2,
+      "blurb": "Athens's port, fortified by Themistocles from 493 BC and joined to the city by the Long Walls.",
+      "source": "Thucydides 1.93",
+      "disputed": false,
+      "note": "Works begun 493 BC.",
+      "by_era": []
+    },
+    {
+      "id": "caesarea-maritima",
+      "name_modern": "Caesarea Maritima",
+      "name_period": {
+        "latin": "Caesarea Maritima",
+        "greek": "Καισάρεια"
+      },
+      "kind": "port",
+      "lat": 32.5,
+      "lon": 34.8917,
+      "visible_from": -10,
+      "visible_until": 1265,
+      "eras": [
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "harbour",
+      "importance": 2,
+      "blurb": "Herod's port city, built c. 22-10 BC with an artificial harbour (Sebastos); capital of Judaea province.",
+      "source": "Josephus, AJ 15.331-341",
+      "disputed": false,
+      "note": "Dedicated 10/9 BC; destroyed by Baybars 1265.",
+      "by_era": []
+    },
+    {
+      "id": "theodosian-harbour",
+      "name_modern": "Istanbul (Yenikapı)",
+      "name_period": {
+        "latin": "Portus Theodosiacus",
+        "greek": "Λιμὴν τοῦ Θεοδοσίου"
+      },
+      "kind": "harbour",
+      "lat": 41.002,
+      "lon": 28.951,
+      "visible_from": 390,
+      "visible_until": null,
+      "eras": [
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "harbour",
+      "importance": 2,
+      "blurb": "Harbour of Eleutherios (Theodosius), built c. 390s; Marmaray excavation found 37 Byzantine shipwrecks.",
+      "source": "Mango 1985; Pulak, Yenikapı",
+      "disputed": false,
+      "note": "Date c. 390; silted up by the late Middle Ages.",
+      "by_era": []
+    },
+    {
+      "id": "colossus-rhodes",
+      "name_modern": "Rhodes (Colossus)",
+      "name_period": {
+        "latin": "Colossus Rhodius",
+        "greek": "Κολοσσὸς Ῥόδου"
+      },
+      "kind": "monument",
+      "lat": 36.451,
+      "lon": 28.228,
+      "visible_from": -280,
+      "visible_until": -226,
+      "eras": [
+        "early-republic",
+        "mediterranean-expansion"
+      ],
+      "icon": "harbour",
+      "importance": 2,
+      "blurb": "Giant bronze statue of Helios by Chares of Lindos, standing c. 280-226 BC until an earthquake broke it at the knees.",
+      "source": "Pliny, NH 34.41; Strabo 14.2.5",
+      "disputed": true,
+      "disputed_note": "Exact site unknown; harbour entrance is conventional.",
+      "by_era": []
+    },
+    {
+      "id": "tiber",
+      "name_modern": "River Tiber",
+      "name_period": {
+        "latin": "Tiberis",
+        "greek": "Θύμβρις"
+      },
+      "kind": "natural_feature",
+      "subkind": "river",
+      "lat": 41.8905,
+      "lon": 12.478,
+      "path": [
+        {
+          "lat": 42.05,
+          "lon": 12.49
+        },
+        {
+          "lat": 41.934,
+          "lon": 12.4698
+        },
+        {
+          "lat": 41.8905,
+          "lon": 12.478
+        },
+        {
+          "lat": 41.8333,
+          "lon": 12.4639
+        },
+        {
+          "lat": 41.8,
+          "lon": 12.35
+        },
+        {
+          "lat": 41.79,
+          "lon": 12.33
+        },
+        {
+          "lat": 41.77,
+          "lon": 12.233
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "river_ribbon",
+      "importance": 2,
+      "blurb": "River of Rome, 405 km long; Romulus and Remus were set adrift on it. Grain barges moved between Ostia and the city.",
+      "source": "Livy 1.4; Pliny, NH 3.54",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "rubicon",
+      "name_modern": "Rubicone (Savignano sul Rubicone area)",
+      "name_period": {
+        "latin": "Rubico",
+        "greek": "Ῥουβίκων"
+      },
+      "kind": "natural_feature",
+      "subkind": "river",
+      "lat": 44.092,
+      "lon": 12.404,
+      "path": [
+        {
+          "lat": 44.07,
+          "lon": 12.33
+        },
+        {
+          "lat": 44.092,
+          "lon": 12.404
+        },
+        {
+          "lat": 44.165,
+          "lon": 12.415
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "river_ribbon",
+      "importance": 3,
+      "blurb": "Little stream marking Italy's northern boundary; Caesar crossed it on 10-11 January 49 BC and began the civil war.",
+      "source": "Suetonius, Caesar 31-32; Plutarch, Caesar 32; Appian, BC 2.35",
+      "disputed": true,
+      "disputed_note": "The ancient channel is uncertain; the modern Rubicone was officially identified only in 1933. Candidates include the Uso and Pisciatello.",
+      "by_era": [
+        {
+          "era": "late-republic",
+          "narration": "On the night of 10 January, 49 BC, Julius Caesar came to a small stream. It marked the border of his province. Roman law forbade a general to cross it with his army. Suetonius says Caesar hesitated, and then said, 'the die is cast.' He crossed, and civil war began. Where exactly the stream lay is not certain. Several rivers claim the name today.",
+          "audio": "audio/poi_rubicon_late-republic.mp3",
+          "duration_seconds": 27.77,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "danube",
+      "name_modern": "Danube",
+      "name_period": {
+        "latin": "Danuvius / Hister",
+        "greek": "Ἴστρος"
+      },
+      "kind": "natural_feature",
+      "subkind": "river",
+      "lat": 47.56,
+      "lon": 19.05,
+      "path": [
+        {
+          "lat": 48.977,
+          "lon": 12.082
+        },
+        {
+          "lat": 48.575,
+          "lon": 13.46
+        },
+        {
+          "lat": 48.11,
+          "lon": 16.865
+        },
+        {
+          "lat": 48.21,
+          "lon": 16.38
+        },
+        {
+          "lat": 47.56,
+          "lon": 19.05
+        },
+        {
+          "lat": 45.55,
+          "lon": 18.69
+        },
+        {
+          "lat": 44.8228,
+          "lon": 20.45
+        },
+        {
+          "lat": 44.624,
+          "lon": 22.67
+        },
+        {
+          "lat": 43.624,
+          "lon": 25.356
+        },
+        {
+          "lat": 44.118,
+          "lon": 27.27
+        },
+        {
+          "lat": 45.16,
+          "lon": 29.66
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "river_ribbon",
+      "importance": 3,
+      "blurb": "Rome's long northern frontier river, called Danuvius upstream and Ister downstream; legions held a line of forts from Raetia to the delta.",
+      "source": "Pliny, NH 4.79; Herodotus 4.48",
+      "disputed": false,
+      "by_era": [
+        {
+          "era": "principate",
+          "narration": "For Rome, the Danube was a frontier a thousand miles long. Legions sat in forts along its southern bank, from Regensburg to the Black Sea. Trajan crossed it twice, in 101 and 105, to conquer Dacia. For the second war, Apollodorus of Damascus built a great bridge of stone piers, with timber arches above. Cassius Dio describes it. It was one of the wonders of the age.",
+          "audio": "audio/poi_danube_principate.mp3",
+          "duration_seconds": 27.89,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "western-fall",
+          "narration": "In 376, thousands of Goths gathered on the northern bank, driven there by the Huns. They begged the emperor Valens to let them cross. He agreed. But Roman officials treated them cruelly, and starvation turned the Goths to revolt. Two years later, at Adrianople, they destroyed Valens and his army. The river that had held for centuries had become a door.",
+          "audio": "audio/poi_danube_western-fall.mp3",
+          "duration_seconds": 25.87,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "rhine",
+      "name_modern": "Rhine",
+      "name_period": {
+        "latin": "Rhenus",
+        "greek": "Ῥῆνος"
+      },
+      "kind": "natural_feature",
+      "subkind": "river",
+      "lat": 50.0,
+      "lon": 8.2711,
+      "path": [
+        {
+          "lat": 47.66,
+          "lon": 9.17
+        },
+        {
+          "lat": 47.56,
+          "lon": 7.59
+        },
+        {
+          "lat": 48.58,
+          "lon": 7.75
+        },
+        {
+          "lat": 50.0,
+          "lon": 8.2711
+        },
+        {
+          "lat": 50.36,
+          "lon": 7.6
+        },
+        {
+          "lat": 50.9375,
+          "lon": 6.9603
+        },
+        {
+          "lat": 51.66,
+          "lon": 6.45
+        },
+        {
+          "lat": 51.85,
+          "lon": 5.86
+        },
+        {
+          "lat": 52.2,
+          "lon": 4.4
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "river_ribbon",
+      "importance": 3,
+      "blurb": "Frontier between Rome and Germania. After Varus's defeat in AD 9 Rome held the river rather than the lands beyond.",
+      "source": "Caesar, BG 4.10; Tacitus, Germania 1",
+      "disputed": false,
+      "by_era": [
+        {
+          "era": "principate",
+          "narration": "In the year 9, the Roman governor Varus led three legions into the Teutoburg Forest and never came out. Augustus, Suetonius says, wandered his palace crying, 'Quintilius Varus, give me back my legions.' After that, Rome held the Rhine rather than the lands beyond. Cologne, Mainz and Xanten grew from camps into cities. The river became the long western edge of the empire.",
+          "audio": "audio/poi_rhine_principate.mp3",
+          "duration_seconds": 28.78,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "western-fall",
+          "narration": "At the end of 406, a great mixed host of Vandals, Alans and Suebi crossed the Rhine near Mainz. Tradition says the river was frozen. The Roman defenders were too few. The invaders spread across Gaul and then into Spain. The frontier that had held for four centuries was broken, and it was never fully repaired.",
+          "audio": "audio/poi_rhine_western-fall.mp3",
+          "duration_seconds": 23.69,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "nile",
+      "name_modern": "Nile",
+      "name_period": {
+        "latin": "Nilus",
+        "greek": "Νεῖλος"
+      },
+      "kind": "natural_feature",
+      "subkind": "river",
+      "lat": 27.18,
+      "lon": 31.18,
+      "path": [
+        {
+          "lat": 24.09,
+          "lon": 32.9
+        },
+        {
+          "lat": 25.7,
+          "lon": 32.64
+        },
+        {
+          "lat": 26.55,
+          "lon": 31.9
+        },
+        {
+          "lat": 27.18,
+          "lon": 31.18
+        },
+        {
+          "lat": 29.08,
+          "lon": 31.1
+        },
+        {
+          "lat": 30.03,
+          "lon": 31.23
+        },
+        {
+          "lat": 30.6,
+          "lon": 31.0
+        },
+        {
+          "lat": 31.47,
+          "lon": 30.38
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "river_ribbon",
+      "importance": 3,
+      "blurb": "The river that made Egypt rich; its flood fed Rome's grain supply. Augustus kept Egypt as a personal province.",
+      "source": "Herodotus 2; Strabo 17",
+      "disputed": false,
+      "by_era": [
+        {
+          "era": "principate",
+          "narration": "Every summer the Nile rose, and flooded the fields of Egypt. When the water went down it left black silt, and the best harvest in the Mediterranean. Priests and officials measured the flood on gauges called Nilometers. Ships carried the grain to Alexandria, and then to Italy. Augustus kept Egypt as his personal property, and forbade senators from entering without leave. Whoever held the Nile held Rome's bread.",
+          "audio": "audio/poi_nile_principate.mp3",
+          "duration_seconds": 28.8,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "euphrates",
+      "name_modern": "Euphrates",
+      "name_period": {
+        "latin": "Euphrates",
+        "greek": "Εὐφράτης"
+      },
+      "kind": "natural_feature",
+      "subkind": "river",
+      "lat": 35.95,
+      "lon": 39.02,
+      "path": [
+        {
+          "lat": 38.35,
+          "lon": 38.31
+        },
+        {
+          "lat": 37.5,
+          "lon": 38.5
+        },
+        {
+          "lat": 37.05,
+          "lon": 37.88
+        },
+        {
+          "lat": 35.95,
+          "lon": 39.02
+        },
+        {
+          "lat": 34.7485,
+          "lon": 40.729
+        },
+        {
+          "lat": 33.64,
+          "lon": 42.82
+        },
+        {
+          "lat": 32.54,
+          "lon": 44.42
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "river_ribbon",
+      "importance": 2,
+      "blurb": "Eastern frontier river between Rome and Parthia, then Persia. Legions garrisoned Zeugma and Dura-Europos.",
+      "source": "Pliny, NH 5.83; Isaac, The Limits of Empire (1990)",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "bosporus",
+      "name_modern": "Bosporus",
+      "name_period": {
+        "latin": "Bosporus Thracius",
+        "greek": "Βόσπορος"
+      },
+      "kind": "natural_feature",
+      "subkind": "strait",
+      "lat": 41.09,
+      "lon": 29.06,
+      "path": [
+        {
+          "lat": 41.23,
+          "lon": 29.12
+        },
+        {
+          "lat": 41.09,
+          "lon": 29.06
+        },
+        {
+          "lat": 41.0,
+          "lon": 28.99
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "strait",
+      "importance": 3,
+      "blurb": "Narrow strait between Black Sea and Marmara; Constantinople commands its southern end.",
+      "source": "Herodotus 4.83-88; Polybius 4.39-43",
+      "disputed": false,
+      "by_era": [
+        {
+          "era": "tetrarchy-constantine",
+          "narration": "The Bosporus is a narrow strait, in places barely half a mile across. Whoever held it controlled the route between the Black Sea and the Aegean. Grain ships from the north passed through it. Darius of Persia once bridged it with boats. Constantine saw its value, and placed his new capital where the strait meets the Sea of Marmara. A city at a crossroads of two seas and two continents.",
+          "audio": "audio/poi_bosporus_tetrarchy-constantine.mp3",
+          "duration_seconds": 27.46,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "hellespont",
+      "name_modern": "Hellespont (Dardanelles)",
+      "name_period": {
+        "latin": "Hellespontus",
+        "greek": "Ἑλλήσποντος"
+      },
+      "kind": "natural_feature",
+      "subkind": "strait",
+      "lat": 40.19,
+      "lon": 26.4,
+      "path": [
+        {
+          "lat": 40.4,
+          "lon": 26.67
+        },
+        {
+          "lat": 40.19,
+          "lon": 26.4
+        },
+        {
+          "lat": 40.04,
+          "lon": 26.18
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "strait",
+      "importance": 2,
+      "blurb": "Strait Xerxes bridged in 480 BC and Alexander crossed in 334 BC; the gate to Constantinople from the Aegean.",
+      "source": "Herodotus 7.33-36; Arrian 1.11",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "strait-messina",
+      "name_modern": "Strait of Messina",
+      "name_period": {
+        "latin": "Fretum Siculum",
+        "greek": "Πορθμός"
+      },
+      "kind": "natural_feature",
+      "subkind": "strait",
+      "lat": 38.24,
+      "lon": 15.635,
+      "path": [
+        {
+          "lat": 38.28,
+          "lon": 15.63
+        },
+        {
+          "lat": 38.24,
+          "lon": 15.635
+        },
+        {
+          "lat": 38.19,
+          "lon": 15.61
+        },
+        {
+          "lat": 38.12,
+          "lon": 15.63
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "strait",
+      "importance": 2,
+      "blurb": "Narrow channel between Sicily and Italy, the home of Scylla and Charybdis in myth.",
+      "source": "Homer, Od. 12; Strabo 6.1.5",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "pillars-hercules",
+      "name_modern": "Strait of Gibraltar (Pillars of Hercules)",
+      "name_period": {
+        "latin": "Columnae Herculis",
+        "greek": "Ἡράκλειαι στῆλαι"
+      },
+      "kind": "natural_feature",
+      "subkind": "strait",
+      "lat": 35.97,
+      "lon": -5.49,
+      "path": [
+        {
+          "lat": 36.1408,
+          "lon": -5.3425
+        },
+        {
+          "lat": 35.8908,
+          "lon": -5.439
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "strait",
+      "importance": 2,
+      "blurb": "Gateway between the Mediterranean and the Atlantic, marked by the Rock of Gibraltar and Jebel Musa.",
+      "source": "Strabo 3.5.5; Pindar, Ol. 3",
+      "disputed": true,
+      "disputed_note": "Ancient writers disagree on which headlands were the pillars; Calpe and Abyla became the standard pair.",
+      "by_era": []
+    },
+    {
+      "id": "vesuvius",
+      "name_modern": "Mount Vesuvius",
+      "name_period": {
+        "latin": "Vesuvius",
+        "greek": "Οὐεσούιον"
+      },
+      "kind": "natural_feature",
+      "subkind": "mountain",
+      "lat": 40.821,
+      "lon": 14.426,
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "volcano",
+      "importance": 3,
+      "blurb": "Volcano overlooking the Bay of Naples; its AD 79 eruption buried Pompeii and Herculaneum. Pliny the Elder died on the shore.",
+      "source": "Pliny the Younger, Ep. 6.16, 6.20; Strabo 5.4.8",
+      "disputed": true,
+      "disputed_note": "Date of the eruption: traditionally 24 August; some evidence suggests October.",
+      "by_era": [
+        {
+          "era": "principate",
+          "narration": "The mountain had been quiet for centuries, and covered with vines. In AD 79, it exploded. Pliny the Younger watched from across the bay, and described a cloud shaped like an umbrella pine. His uncle, Pliny the Elder, sailed to rescue people on the shore, and died there. Pompeii and Herculaneum were buried within about a day and a night. Tradition says August... some evidence now suggests October.",
+          "audio": "audio/poi_vesuvius_principate.mp3",
+          "duration_seconds": 29.81,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "alps",
+      "name_modern": "Alps",
+      "name_period": {
+        "latin": "Alpes",
+        "greek": "Ἄλπεια ὄρη"
+      },
+      "kind": "natural_feature",
+      "subkind": "mountain",
+      "lat": 46.5,
+      "lon": 9.0,
+      "path": [
+        {
+          "lat": 44.0,
+          "lon": 7.2
+        },
+        {
+          "lat": 45.0,
+          "lon": 6.8
+        },
+        {
+          "lat": 45.9,
+          "lon": 7.7
+        },
+        {
+          "lat": 46.5,
+          "lon": 9.0
+        },
+        {
+          "lat": 46.9,
+          "lon": 10.5
+        },
+        {
+          "lat": 47.0,
+          "lon": 12.5
+        },
+        {
+          "lat": 46.6,
+          "lon": 14.0
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "mountain_chain",
+      "importance": 3,
+      "blurb": "The great mountain barrier of northern Italy. Hannibal crossed in 218 BC; Augustus subdued the tribes in 25-14 BC.",
+      "source": "Polybius 3.50-56; Pliny, NH 3.136",
+      "disputed": false,
+      "by_era": [
+        {
+          "era": "mediterranean-expansion",
+          "narration": "In the autumn of 218 BC, Hannibal's army climbed into the Alps. Polybius says the crossing took fifteen days, in snow, with the tribes attacking from above. The elephants slipped on the ice. Which pass he used is argued over still. Perhaps the Col de la Traversette, perhaps another. He reached Italy with far fewer men than he began with, and Rome had a new war.",
+          "audio": "audio/poi_alps_mediterranean-expansion.mp3",
+          "duration_seconds": 26.33,
+          "voice": "en-US-AndrewMultilingualNeural"
+        },
+        {
+          "era": "principate",
+          "narration": "Augustus wanted the Alps pacified. Between 25 and 14 BC his stepsons and generals subdued the mountain tribes, one valley at a time. A great monument at La Turbie, put up around 7 BC, listed the peoples conquered. Pliny copied the list. Roads soon crossed the passes, and the mountains that had stopped armies became part of the empire.",
+          "audio": "audio/poi_alps_principate.mp3",
+          "duration_seconds": 24.96,
+          "voice": "en-US-AndrewMultilingualNeural"
+        }
+      ]
+    },
+    {
+      "id": "pyrenees",
+      "name_modern": "Pyrenees",
+      "name_period": {
+        "latin": "Pyrenaei montes",
+        "greek": "Πυρήνη"
+      },
+      "kind": "natural_feature",
+      "subkind": "mountain",
+      "lat": 42.7,
+      "lon": 0.9,
+      "path": [
+        {
+          "lat": 43.3,
+          "lon": -1.6
+        },
+        {
+          "lat": 42.8,
+          "lon": -0.3
+        },
+        {
+          "lat": 42.7,
+          "lon": 0.9
+        },
+        {
+          "lat": 42.5,
+          "lon": 1.9
+        },
+        {
+          "lat": 42.4,
+          "lon": 2.9
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "mountain_chain",
+      "importance": 2,
+      "blurb": "Mountain barrier between Gaul and Hispania.",
+      "source": "Strabo 3.1.3; Livy 21.23",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "apennines",
+      "name_modern": "Apennines",
+      "name_period": {
+        "latin": "Appenninus",
+        "greek": "Ἀπέννινον"
+      },
+      "kind": "natural_feature",
+      "subkind": "mountain",
+      "lat": 42.8,
+      "lon": 13.0,
+      "path": [
+        {
+          "lat": 44.5,
+          "lon": 9.0
+        },
+        {
+          "lat": 43.8,
+          "lon": 11.0
+        },
+        {
+          "lat": 42.8,
+          "lon": 13.0
+        },
+        {
+          "lat": 41.8,
+          "lon": 14.0
+        },
+        {
+          "lat": 40.3,
+          "lon": 15.8
+        },
+        {
+          "lat": 38.5,
+          "lon": 16.2
+        }
+      ],
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "mountain_chain",
+      "importance": 2,
+      "blurb": "Mountain spine of Italy, home of Samnites and Sabines.",
+      "source": "Strabo 5.1.1; Pliny, NH 3.43",
+      "disputed": false,
+      "by_era": []
+    },
+    {
+      "id": "thermopylae",
+      "name_modern": "Thermopylae",
+      "name_period": {
+        "latin": "Thermopylae",
+        "greek": "Θερμοπύλαι"
+      },
+      "kind": "natural_feature",
+      "subkind": "pass",
+      "lat": 38.7967,
+      "lon": 22.5367,
+      "visible_from": -800,
+      "visible_until": null,
+      "eras": [
+        "founding-legend",
+        "kingdom",
+        "early-republic",
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "pass_gate",
+      "importance": 2,
+      "blurb": "Narrow coastal pass in Greece; scene of the Spartan stand against Persia in 480 BC and of later Greek defences.",
+      "source": "Herodotus 7.198-239",
+      "disputed": true,
+      "disputed_note": "Coastline has moved; the exact ancient shore is uncertain.",
+      "by_era": []
+    },
+    {
+      "id": "great-st-bernard",
+      "name_modern": "Great St Bernard Pass",
+      "name_period": {
+        "latin": "Summus Poeninus"
+      },
+      "kind": "natural_feature",
+      "subkind": "pass",
+      "lat": 45.8686,
+      "lon": 7.1711,
+      "visible_from": -57,
+      "visible_until": null,
+      "eras": [
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "pass_gate",
+      "importance": 2,
+      "blurb": "High Alpine pass between Italy and the Rhône valley, used by Rome from the Republic, with a temple of Jupiter Poeninus on the summit.",
+      "source": "Livy 21.38; Caesar, BG 3.1",
+      "disputed": false,
+      "note": "Used earlier by Celts; first Roman use attested 57 BC.",
+      "by_era": []
+    },
+    {
+      "id": "montgenevre",
+      "name_modern": "Montgenèvre Pass",
+      "name_period": {
+        "latin": "Alpis Cottia"
+      },
+      "kind": "natural_feature",
+      "subkind": "pass",
+      "lat": 44.9347,
+      "lon": 6.72,
+      "visible_from": -118,
+      "visible_until": null,
+      "eras": [
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "pass_gate",
+      "importance": 2,
+      "blurb": "Pass over the Cottian Alps linking Italy with the Via Domitia; named Alpis Cottia for King Cottius.",
+      "source": "Strabo 4.1.3; Ammianus 15.10",
+      "disputed": false,
+      "note": "Hannibal's pass is disputed; Montgenèvre is not the leading candidate.",
+      "by_era": []
+    },
+    {
+      "id": "arelate",
+      "name_modern": "Arles",
+      "name_period": {
+        "latin": "Arelate",
+        "greek": "Ἀρελάτη"
+      },
+      "kind": "city",
+      "lat": 43.6767,
+      "lon": 4.6278,
+      "visible_from": -46,
+      "visible_until": null,
+      "eras": [
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall",
+        "justinian",
+        "middle-byzantine",
+        "late-byzantine"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 2,
+      "blurb": "Colony of Caesar's veterans on the Rhône with an amphitheatre and circus. Constantine held court here and the city became the seat of the Gallic prefecture c. 395.",
+      "source": "Suetonius, Tiberius 4; Ausonius, Ordo urbium 10",
+      "disputed": false,
+      "note": "Colony founded 46 BC (Colonia Iulia Paterna Arelatensium).",
+      "by_era": []
+    },
+    {
+      "id": "hippo-regius",
+      "name_modern": "Annaba (Hippo Regius)",
+      "name_period": {
+        "latin": "Hippo Regius",
+        "greek": "Ἱππών"
+      },
+      "kind": "city",
+      "lat": 36.898,
+      "lon": 7.765,
+      "visible_from": -200,
+      "visible_until": 431,
+      "eras": [
+        "mediterranean-expansion",
+        "late-republic",
+        "principate",
+        "crisis",
+        "tetrarchy-constantine",
+        "western-fall"
+      ],
+      "icon": "twin_towers_city",
+      "importance": 1,
+      "blurb": "Numidian and Roman port city where Augustine was bishop from 396; he died there in 430 as the Vandals besieged it.",
+      "source": "Possidius, Vita Augustini; Augustine, Ep. 224-229",
+      "disputed": true,
+      "disputed_note": "Phoenician and Numidian origins uncertain; shown from c. 200 BC. Fell to the Vandals 431.",
+      "by_era": []
+    },
+    {
+      "id": "masada",
+      "name_modern": "Masada",
+      "name_period": {
+        "latin": "Masada",
+        "greek": "Μασάδα"
+      },
+      "kind": "fort_legionary_base",
+      "tags": [
+        "palace"
+      ],
+      "lat": 31.3157,
+      "lon": 35.3536,
+      "visible_from": -37,
+      "visible_until": 74,
+      "eras": [
+        "late-republic",
+        "principate"
+      ],
+      "icon": "fort",
+      "importance": 1,
+      "blurb": "Mountain fortress and palace of Herod the Great, last rebel stronghold after the fall of Jerusalem. Taken by the Romans in 73 or 74.",
+      "source": "Josephus, BJ 7.252-406; Netzer, Masada",
+      "disputed": false,
+      "note": "Herod fortified it c. 37-31 BC; the siege date is 73 or 74.",
+      "by_era": []
+    }
+  ]
+}

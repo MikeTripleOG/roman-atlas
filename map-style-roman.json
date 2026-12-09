@@ -1,0 +1,1022 @@
+{
+ "title": "Roman Atlas: Roman-map style guide",
+ "version": "1.0",
+ "updated": "2026-12-01",
+ "purpose": "How the atlas map should look: a restrained, tasteful Roman-map style borrowed from real ancient and late-antique maps. Primary model: the Tabula Peutingeriana (parchment, red roads with stage marks, blue-green rivers, ochre mountain chains, twin-tower town symbols, three enthroned capitals). Secondary model for the Byzantine eras: the Madaba Map mosaic. Inspiration for close city views only: the Forma Urbis Romae. Geography stays accurate (WGS84, the engine's equirectangular projection); only the look is borrowed. Pairs with poi.json (icon, kind, importance, eras, path).",
+ "relationship_to_existing_files": {
+  "era-styles.json": "Keeps its map_base (Peutinger parchment), per-era parchment_tint, fonts and anachronism list. This file extends them; where they differ on the map itself, this file wins for map drawing only (UI cards, HUD and era cards are unchanged).",
+  "poi.json": "Source of the things to draw. Use poi.icon, poi.kind, poi.importance, poi.eras, poi.visible_from/visible_until, poi.path, poi.name_phases and poi.disputed.",
+  "routes.json / battles.json": "Armies and battle markers sit above the style layer; their colours (era-styles 'enemy' etc.) must stay legible on the parchment. Do not recolour them with these palette values."
+ },
+ "reference_maps": {
+  "tabula_peutingeriana": {
+   "role": "primary (all eras up to western-fall, and the base of the later eras)",
+   "what": "A parchment road map on a scroll about 6.75 m long and 0.35 m high, in eleven surviving sections. The surviving copy is medieval (about 1200; a Colmar origin in 1265 is argued but disputed) of a late-antique original last revised in the 4th or early 5th century; the archetype may go back to Agrippa's map under Augustus (scholars disagree).",
+   "repository": "Vienna, Austrian National Library (ÖNB), Codex Vindobonensis 324.",
+   "features_to_borrow": [
+    "toasted vellum ground",
+    "red stepped road lines with stage marks and distances",
+    "blue-green rivers and sea",
+    "mountains as stylised ochre-brown chains",
+    "town symbols from a simple two-tower building up to full portraits",
+    "three personified capitals: Rome, Constantinople and Antioch",
+    "spa buildings as a distinctive courtyard symbol",
+    "Latin labels in red and black ink"
+   ],
+   "what_it_does_not_have": "It lacks the westernmost section: Iberia, Britain and Morocco are missing from the surviving copy (a twelfth section was lost). The atlas does show them; draw them in the same style and do not claim they come from the Tabula.",
+   "caveat": "The surviving map is medieval. Treat it as period atmosphere for a late-antique road map, not as a claim that every symbol is Roman."
+  },
+  "madaba_map": {
+   "role": "secondary accent from justinian onward",
+   "what": "A 6th-century floor mosaic map of the Holy Land and the Near East in St George's Church, Madaba, Jordan, with Greek labels, walled-city vignettes seen in perspective, and Jerusalem drawn large at the centre.",
+   "features_to_borrow": [
+    "tesserae (mosaic stone chips) texture on borders and city vignettes",
+    "Greek place labels in capital letters",
+    "walled-city vignettes with red tile roofs",
+    "cream, ochre, brick red, olive green and blue stones"
+   ],
+   "caveat": "Only a part of the mosaic survives. Use its look for the Byzantine era frames and eastern city vignettes, not for the whole map."
+  },
+  "forma_urbis_romae": {
+   "role": "inspiration only, for close city zooms of Rome (and a model for other city plans)",
+   "what": "The Severan marble plan of Rome, carved c. AD 203-211: a huge wall plan of the city in plain line, with building footprints, porticoes and room outlines labelled in Latin; only a small part survives.",
+   "features_to_borrow": [
+    "monoline plan drawing: footprints as outlines with a light hatch, no shading",
+    "Latin labels inside or beside the building",
+    "no perspective, no 3D"
+   ],
+   "caveat": "Used only as a style cue for plan-view drawings at city zoom. Do not claim reconstructions of individual buildings."
+  }
+ },
+ "palette": {
+  "note": "Working hex values chosen from the look of the vellum, red-lead roads and green-blue washes of the Peutinger Table and the Madaba tesserae, then softened for screen contrast. Not laboratory spectra.",
+  "ground": {
+   "parchment": {
+    "hex": "#DCC9A0",
+    "use": "main map ground (matches era-styles late-republic parchment_tint #D9C7A3 within a few points)"
+   },
+   "parchment_light": {
+    "hex": "#E9DBB9",
+    "use": "land highlights, cartouche fill, label halos"
+   },
+   "parchment_dark": {
+    "hex": "#C4AC7E",
+    "use": "outer vignette, fold lines, deep stains"
+   },
+   "vellum_stain": {
+    "hex": "#B79A68",
+    "use": "stain blotches at 4-8% opacity, edge toning"
+   },
+   "edge_burn": {
+    "hex": "#7C5E36",
+    "use": "very soft frame shadow at the screen edge, 10-14% opacity"
+   }
+  },
+  "ink": {
+   "ink_black": {
+    "hex": "#2B2118",
+    "use": "place names, tower outlines, province lines (warm black, never #000)"
+   },
+   "sepia_ink": {
+    "hex": "#4A3826",
+    "use": "secondary text, hatching, dotted borders"
+   },
+   "faded_ink": {
+    "hex": "#6D5A43",
+    "use": "disputed or lost places, legendary sites"
+   }
+  },
+  "road": {
+   "road_vermilion": {
+    "hex": "#B5342A",
+    "use": "Roman roads and stage marks; also tower roofs and province names"
+   },
+   "road_light": {
+    "hex": "#CE5642",
+    "use": "roads at low zoom or minor roads"
+   },
+   "cinnabar": {
+    "hex": "#E34234",
+    "use": "reserved for civil-war glow on routes (era-styles late-republic); not for roads"
+   }
+  },
+  "water": {
+   "sea": {
+    "hex": "#9DB8A8",
+    "use": "open sea fill, muted blue-green"
+   },
+   "sea_shallow": {
+    "hex": "#B4CAB8",
+    "use": "coastal band 6-8 px wide, optional"
+   },
+   "river": {
+    "hex": "#4F8E8A",
+    "use": "river ribbons"
+   },
+   "river_dark": {
+    "hex": "#3A7270",
+    "use": "river outline, lake edge"
+   },
+   "coast_line": {
+    "hex": "#4A6F66",
+    "use": "coastline stroke 1.2-1.6 px"
+   }
+  },
+  "land": {
+   "mountain_ochre": {
+    "hex": "#B98A4E",
+    "use": "mountain chain fill"
+   },
+   "mountain_pink": {
+    "hex": "#C99A8A",
+    "use": "mountain chain highlight stripe (the pinkish note in the Peutinger chains)"
+   },
+   "mountain_shade": {
+    "hex": "#8E6A3E",
+    "use": "ridge outline"
+   },
+   "forest_green": {
+    "hex": "#7E8F5A",
+    "use": "optional tiny tree-clump marks, max 1 per 8 degrees at low zoom (Peutinger shows forests)"
+   }
+  },
+  "accent": {
+   "gold_leaf": {
+    "hex": "#D4AF37",
+    "use": "capital vignettes only (Rome, Constantinople, Antioch): halo or frame, never fills; matches era-styles gold"
+   },
+   "tyrian": {
+    "hex": "#66023C",
+    "use": "UI, era cards and HUD frames only; do not use on the map ground"
+   }
+  },
+  "madaba_tesserae": {
+   "note": "Used from justinian onward for city vignette fills, frames and the era-card border.",
+   "tessera_cream": "#EADFC4",
+   "tessera_white": "#F4EFE0",
+   "tessera_ochre": "#C9A55B",
+   "tessera_brick": "#A94B38",
+   "tessera_olive": "#6F8B5E",
+   "tessera_blue": "#4E7C86",
+   "tessera_black": "#2B2622"
+  },
+  "contrast_rule": "ink_black on parchment must stay at least 7:1; road_vermilion on parchment at least 4.5:1 for text sizes (labels only; road lines may be lighter). If a label sits on sea, use ink_black on a parchment_light halo (3 px, 70% opacity)."
+ },
+ "line_weights_px": {
+  "note": "At devicePixelRatio 1; multiply by the device pixel ratio. 'Zoom band' means empire-wide / regional / local / city (see restraint.zoom_bands).",
+  "coastline": {
+   "empire": 1.2,
+   "regional": 1.4,
+   "local": 1.6,
+   "city": 1.6
+  },
+  "river": {
+   "major_ribbon": [
+    3.0,
+    4.5,
+    6.0,
+    7.0
+   ],
+   "minor": [
+    1.4,
+    1.8,
+    2.4,
+    3.0
+   ],
+   "ribbon_style": "two thin outlines in river_dark with river fill and a gentle sine wave (period 18-26 px, amplitude 1.5-2.5 px)"
+  },
+  "road": {
+   "major": [
+    1.6,
+    2.0,
+    2.6,
+    3.2
+   ],
+   "minor": [
+    0.0,
+    1.0,
+    1.4,
+    2.0
+   ],
+   "minor_hidden_at_empire_zoom": true,
+   "dash": "solid; build-out animation may reveal along the path at 1 Roman mile per tick"
+  },
+  "stage_marks": {
+   "tick_length": [
+    0,
+    4,
+    5,
+    6
+   ],
+   "tick_width": 1.0,
+   "spacing_rule": "evenly spaced along the path, about every 16-24 px at local zoom; they stand for mansiones, not for measured distances",
+   "numerals": "Do not draw Roman-mile numerals unless a verified distance is supplied (e.g. from the Antonine Itinerary)."
+  },
+  "wall_frontier": {
+   "line": [
+    2.0,
+    2.6,
+    3.0,
+    3.4
+   ],
+   "style": "solid sepia_ink with short square crenel ticks every 14 px (Peutinger-style wall line); limes in dotted sepia_ink"
+  },
+  "aqueduct": {
+   "line": [
+    0.0,
+    1.4,
+    1.8,
+    2.2
+   ],
+   "style": "double line with small arch marks along its overground length; underground sections dashed"
+  },
+  "province_border": {
+   "line": 1.0,
+   "style": "dotted sepia_ink at 55% opacity; never colour-filled provinces"
+  },
+  "label_halo": 3.0
+ },
+ "typography": {
+  "fonts_available": "Already bundled in app/fonts: Cinzel (400/600/700), Cardo (400/700 + italic), GFS Didot, GFS Neohellenic, EB Garamond (fallback), Uncial Antiqua (Latin only). Nothing new is needed.",
+  "classes": {
+   "region_or_province": {
+    "font": "Cinzel 400, uppercase",
+    "size_px": [
+     14,
+     18,
+     22,
+     26
+    ],
+    "tracking_em": 0.3,
+    "color": "road_vermilion",
+    "opacity": 0.65,
+    "max_per_screen": 5,
+    "note": "Drawn widely spaced and gently curved along the region, as on late-antique maps; never over a city symbol."
+   },
+   "capital_label": {
+    "font": "Cinzel 700, uppercase",
+    "size_px": [
+     14,
+     16,
+     18,
+     20
+    ],
+    "tracking_em": 0.1,
+    "color": "road_vermilion",
+    "halo": true
+   },
+   "city_label_imp3": {
+    "font": "Cinzel 600, uppercase",
+    "size_px": [
+     12,
+     13,
+     14,
+     15
+    ],
+    "tracking_em": 0.08,
+    "color": "ink_black",
+    "halo": true
+   },
+   "city_label_imp2": {
+    "font": "Cinzel 500, small caps style",
+    "size_px": [
+     0,
+     11,
+     12,
+     13
+    ],
+    "tracking_em": 0.05,
+    "color": "ink_black",
+    "halo": true
+   },
+   "city_label_imp1": {
+    "font": "Cardo italic",
+    "size_px": [
+     0,
+     0,
+     11,
+     12
+    ],
+    "color": "sepia_ink",
+    "halo": true
+   },
+   "water_label": {
+    "font": "Cardo italic",
+    "size_px": [
+     12,
+     13,
+     14,
+     15
+    ],
+    "tracking_em": 0.18,
+    "color": "river_dark",
+    "note": "Rivers: place along the ribbon, upright; seas: widely spaced, no curve more than 15 degrees."
+   },
+   "mountain_label": {
+    "font": "Cardo italic",
+    "size_px": [
+     0,
+     11,
+     12,
+     13
+    ],
+    "color": "mountain_shade"
+   },
+   "greek_label": {
+    "font": "GFS Didot 400, capitals for towns, Greek lower case for natural features",
+    "size_px": "same as the Latin class it replaces, plus 1 px",
+    "color": "same as Latin class",
+    "note": "Never set Greek in Cinzel or Uncial Antiqua (era-styles rule)."
+   },
+   "margin_wind_names": {
+    "font": "Cardo italic",
+    "size_px": 12,
+    "color": "faded_ink",
+    "opacity": 0.55
+   }
+  },
+  "language_rule": {
+   "default": "name_period.latin as the main label in all eras; if name_period.greek exists show it as a smaller second line only at local or city zoom.",
+   "from_justinian_in_the_east": "Eastern places (lon > 20 E and Constantinople) show Greek first (GFS Didot) from 476 onward, with Latin as a second line at local zoom. Western places keep Latin.",
+   "name_phases": "Use poi.name_phases when present (Byzantium until 330, Constantinopolis from 330; Hierosolyma / Aelia Capitolina / Hierosolyma). The label changes on the exact year with a soft cross-dissolve of 0.6 s.",
+   "modern_names": "Modern names appear only in the tap card (name_modern), never on the map itself."
+  },
+  "never": [
+   "blackletter or Gothic textura",
+   "Papyrus, Comic Sans or script fonts",
+   "Cinzel Decorative on the map (title word ROMA only)",
+   "text longer than 2 lines"
+  ]
+ },
+ "icons": {
+  "global_spec": {
+   "viewbox": "32 x 32 units",
+   "stroke_px": 1.2,
+   "stroke_color": "ink_black",
+   "fill_default": "parchment_light",
+   "accent_color": "road_vermilion",
+   "shadow": "none; at most a 1 px offset 'ink bleed' at 30% opacity",
+   "rendering": "flat monoline vignettes in plan-elevation (front view) like the Peutinger symbols; no perspective, no gradients, no gloss",
+   "format": "inline SVG or sprite sheet; one file per icon id below",
+   "tint_by_era": "Do not recolour; only the era parchment behind changes."
+  },
+  "types": {
+   "twin_towers_city": {
+    "size_px": {
+     "importance_3": 26,
+     "importance_2": 20,
+     "importance_1": 14
+    },
+    "drawing": "Two small crenellated towers joined by a low wall with an arched gate; roofs in vermilion; 3:4 height-to-width ratio. Larger towns add a third smaller tower behind. This is the Peutinger default town symbol.",
+    "used_for_kinds": [
+     "city",
+     "port",
+     "fort_legionary_base (fallback)"
+    ],
+    "fill": "parchment_light with vermilion roofs",
+    "stroke": "ink_black",
+    "notes": "Used for every town with no more specific symbol."
+   },
+   "enthroned_tyche": {
+    "size_px": {
+     "importance_3": 54,
+     "importance_2": 44,
+     "importance_1": 44
+    },
+    "drawing": "A seated, crowned female figure (Tyche) in a framed medallion, holding a spear and a shield, simplified to line. Three versions share the frame and differ in the crown and sceptre: Roma (helmeted, gold-leaf halo), Constantinopolis (mural crown), Antiochia (mural crown, river-god base optional). In the Tabula the three great cities are drawn as larger portraits.",
+    "used_for_kinds": [
+     "capital",
+     "city (Rome, Constantinople, Antioch only; Carthage, Alexandria and Ravenna use twin_towers_city larger)"
+    ],
+    "fill": "parchment_light with a gold_leaf halo ring 2 px",
+    "stroke": "ink_black",
+    "notes": "Exactly three POIs use this icon in poi.json: rome, constantinople, antioch. Every other town uses twin_towers_city."
+   },
+   "bath_house": {
+    "size_px": {
+     "importance_3": 22,
+     "importance_2": 18,
+     "importance_1": 14
+    },
+    "drawing": "A rectangle with an open inner courtyard (a smaller square in the middle) and a small pediment on the top edge, as the Peutinger spa symbol; no steam or swirls.",
+    "used_for_kinds": [
+     "city tagged spa",
+     "monument subkind baths"
+    ],
+    "fill": "parchment_light with a thin vermilion lintel",
+    "stroke": "ink_black",
+    "notes": "Marks hot-spring towns (Aquae Sulis, Hierapolis, Baiae) and the great Roman baths."
+   },
+   "temple": {
+    "size_px": {
+     "importance_3": 22,
+     "importance_2": 18,
+     "importance_1": 14
+    },
+    "drawing": "Tetrastyle temple front: triangular pediment on four columns on a three-step base.",
+    "used_for_kinds": [
+     "temple",
+     "monument (arch, column)"
+    ],
+    "fill": "parchment_light",
+    "stroke": "ink_black",
+    "notes": "For churches use church_dome instead; no temple icon after the 4th century except for ruins."
+   },
+   "harbour": {
+    "size_px": {
+     "importance_3": 24,
+     "importance_2": 20,
+     "importance_1": 14
+    },
+    "drawing": "A pair of curved moles around a small anchorage with one tower at the harbour mouth.",
+    "used_for_kinds": [
+     "port",
+     "harbour"
+    ],
+    "fill": "parchment_light, water side sea_shallow",
+    "stroke": "ink_black",
+    "notes": "The Pharos uses lighthouse."
+   },
+   "lighthouse": {
+    "size_px": {
+     "importance_3": 22,
+     "importance_2": 18,
+     "importance_1": 16
+    },
+    "drawing": "A tall tower in three stepped stages on a base, with a small fire on top.",
+    "used_for_kinds": [
+     "harbour subkind lighthouse"
+    ],
+    "fill": "parchment_light, fire vermilion",
+    "stroke": "ink_black",
+    "notes": "Pharos of Alexandria; keep it simple, not an engraving."
+   },
+   "fort": {
+    "size_px": {
+     "importance_3": 22,
+     "importance_2": 18,
+     "importance_1": 12
+    },
+    "drawing": "A square with four corner towers, drawn in plan-elevation like a castrum; a small vexillum is allowed above the gate for legionary bases.",
+    "used_for_kinds": [
+     "fort_legionary_base"
+    ],
+    "fill": "parchment_light",
+    "stroke": "ink_black",
+    "notes": "No medieval castle shape (no keep, no pointed towers)."
+   },
+   "church_dome": {
+    "size_px": {
+     "importance_3": 24,
+     "importance_2": 20,
+     "importance_1": 14
+    },
+    "drawing": "A small basilica front with a half-dome roof and a simple cross on top. For Hagia Sophia use a larger dome on a drum with small side domes.",
+    "used_for_kinds": [
+     "church_monastery"
+    ],
+    "fill": "parchment_light, roof road_vermilion",
+    "stroke": "ink_black",
+    "notes": "Crosses only; no Chi-Rho before 312 (era-styles). Not before 313.",
+    "not_before_year": 313
+   },
+   "aqueduct_arches": {
+    "size_px": {
+     "importance_3": 36,
+     "importance_2": 30,
+     "importance_1": 22
+    },
+    "drawing": "A short run of three round arches seen in elevation (single tier); Pont du Gard may use two tiers.",
+    "used_for_kinds": [
+     "aqueduct",
+     "monument subkind sewer"
+    ],
+    "fill": "parchment_light",
+    "stroke": "ink_black",
+    "notes": "Draw the icon only at the POI's anchor; the line itself follows poi.path."
+   },
+   "mine": {
+    "size_px": {
+     "importance_3": 20,
+     "importance_2": 16,
+     "importance_1": 12
+    },
+    "drawing": "A small mountain with a dark arched adit and crossed pick and hammer; ochre fill.",
+    "used_for_kinds": [
+     "mine"
+    ],
+    "fill": "mountain_ochre with sepia pick",
+    "stroke": "ink_black",
+    "notes": "Pick and hammer are Roman in form (no modern pickaxe head)."
+   },
+   "wall_line": {
+    "size_px": {
+     "importance_3": 0,
+     "importance_2": 0,
+     "importance_1": 0
+    },
+    "drawing": "No point icon. A crenellated line along poi.path (see line_weights_px.wall_frontier); a small gate sign (tiny arch) every 2-3 km of the drawn line at city zoom only.",
+    "used_for_kinds": [
+     "wall_frontier"
+    ],
+    "fill": "none",
+    "stroke": "sepia_ink",
+    "notes": "Anchor label is the only text; do not draw the line as a thick bar."
+   },
+   "road_line": {
+    "size_px": {
+     "importance_3": 0,
+     "importance_2": 0,
+     "importance_1": 0
+    },
+    "drawing": "No point icon. A red stepped line along poi.path (see line_weights_px.road). Stage ticks along its length. The Peutinger map draws roads as stepped, mostly right-angled segments; keep ours smooth and geographically correct.",
+    "used_for_kinds": [
+     "road"
+    ],
+    "fill": "none",
+    "stroke": "road_vermilion",
+    "notes": "A road appears only from visible_from: Via Appia from 312 BC, never before."
+   },
+   "bridge_arch": {
+    "size_px": {
+     "importance_3": 26,
+     "importance_2": 22,
+     "importance_1": 16
+    },
+    "drawing": "A single or triple round arch in elevation with a short span.",
+    "used_for_kinds": [
+     "bridge"
+    ],
+    "fill": "parchment_light",
+    "stroke": "ink_black",
+    "notes": "Trajan's Bridge uses a 5-pier row at city zoom only."
+   },
+   "amphitheatre": {
+    "size_px": {
+     "importance_3": 26,
+     "importance_2": 22,
+     "importance_1": 14
+    },
+    "drawing": "An ellipse with a tiered rim and a few arcade arches on the near side, as a flattened oval.",
+    "used_for_kinds": [
+     "monument subkind amphitheatre"
+    ],
+    "fill": "parchment_light",
+    "stroke": "ink_black",
+    "notes": "Colosseum, Hippodrome (use an elongated oval with a central spina line)."
+   },
+   "palace_arcade": {
+    "size_px": {
+     "importance_3": 24,
+     "importance_2": 20,
+     "importance_1": 14
+    },
+    "drawing": "A long front with an arcade of seven small arches and a central raised gable.",
+    "used_for_kinds": [
+     "palace"
+    ],
+    "fill": "parchment_light",
+    "stroke": "ink_black",
+    "notes": "Gold_leaf only on the Great Palace of Constantinople at city zoom."
+   },
+   "mountain_chain": {
+    "size_px": {
+     "importance_3": 0,
+     "importance_2": 0,
+     "importance_1": 0
+    },
+    "drawing": "A band of stylised, overlapping triangular humps along poi.path (width 14-22 px), ochre fill with a pink highlight stripe and sepia outline, as the Peutinger chains.",
+    "used_for_kinds": [
+     "natural_feature subkind mountain, hill"
+    ],
+    "fill": "mountain_ochre + mountain_pink",
+    "stroke": "mountain_shade",
+    "notes": "At most 3 mountain chains labelled per screen. Hills (Palatine) use a single hump icon, 14 px."
+   },
+   "volcano": {
+    "size_px": {
+     "importance_3": 24,
+     "importance_2": 20,
+     "importance_1": 16
+    },
+    "drawing": "A single peaked mountain with a short plume of smoke, ochre fill, drawn in the same style as the mountain chains.",
+    "used_for_kinds": [
+     "natural_feature subkind mountain (Vesuvius)"
+    ],
+    "fill": "mountain_ochre",
+    "stroke": "mountain_shade",
+    "notes": "Plume is a small cloud of three humps; no flames and no lava."
+   },
+   "river_ribbon": {
+    "size_px": {
+     "importance_3": 0,
+     "importance_2": 0,
+     "importance_1": 0
+    },
+    "drawing": "A wavy ribbon along poi.path (see line_weights_px.river). Label placed along the ribbon.",
+    "used_for_kinds": [
+     "natural_feature subkind river"
+    ],
+    "fill": "river",
+    "stroke": "river_dark",
+    "notes": "River mouths widen by 20%; no tributary branches unless a POI supplies them."
+   },
+   "strait": {
+    "size_px": {
+     "importance_3": 0,
+     "importance_2": 0,
+     "importance_1": 0
+    },
+    "drawing": "No point icon. A label in widely spaced italics across the strait, with two small anchor ticks on each shore.",
+    "used_for_kinds": [
+     "natural_feature subkind strait"
+    ],
+    "fill": "none",
+    "stroke": "river_dark",
+    "notes": "Pillars of Hercules may use two small column marks on the shores, 12 px high."
+   },
+   "pass_gate": {
+    "size_px": {
+     "importance_3": 16,
+     "importance_2": 14,
+     "importance_1": 12
+    },
+    "drawing": "A small notch in a mountain line with a tiny arch or gate sign.",
+    "used_for_kinds": [
+     "natural_feature subkind pass"
+    ],
+    "fill": "parchment_light",
+    "stroke": "ink_black",
+    "notes": "Label in Cardo italic."
+   }
+  }
+ },
+ "icon_by_era": {
+  "note": "Icons are not redrawn per era, but their visibility and a few details change so the map never shows something that did not yet exist.",
+  "rules": [
+   "A POI appears only when poi.visible_from <= current year; it disappears (or turns into a faint ruin outline at 40% opacity, only if the card says 'ruins') after visible_until.",
+   "dormant_years: draw in faded_ink at 40% opacity (Carthage, Corinth, 146-44 BC).",
+   "church_dome icons and the cross detail are hidden before 313; Constantinople gets the enthroned figure only from 330 (before that, it is Byzantium with twin_towers_city).",
+   "Legendary or disputed places (poi.legendary, poi.disputed) use faded_ink for text and a dotted outline around the icon; add a small 'c.' to the date in the tap card."
+  ]
+ },
+ "per_era_switch": {
+  "principle": "One continuous map. The Peutinger look carries every era through western-fall; from justinian the Madaba-style accents blend in over about 2.5 seconds at the era change (same hold as the era-card 'held breath'), never as a hard cut. 'blend' is a weight, not an opacity: 0.4 means 40% of the accent features (mosaic frame, tesserae fills, Greek-first labels) are active.",
+  "eras": {
+   "founding-legend": {
+    "look": "Peutinger-light: sparse, no red roads, only Rome, Alba Longa, Etruscan and Latin towns.",
+    "blend": {
+     "peutinger": 0.6,
+     "madaba": 0.0
+    },
+    "parchment_override": "#E3D3AE",
+    "label_languages": [
+     "la"
+    ],
+    "notes": "Hand-drawn, lighter parchment. Labels in Cinzel small and sober (era-styles: incised, not gilded).",
+    "extras": [
+     "Show only importance 3 and the founding-era POIs",
+     "No frontier lines"
+    ]
+   },
+   "kingdom": {
+    "look": "Peutinger-light, a few more towns; the Tiber and Rome's hills.",
+    "blend": {
+     "peutinger": 0.6,
+     "madaba": 0.0
+    },
+    "parchment_override": "#E1D0AA",
+    "label_languages": [
+     "la"
+    ],
+    "notes": "Same as founding-legend; Servian Wall not yet.",
+    "extras": [
+     "Cloaca Maxima as a small icon only at city zoom"
+    ]
+   },
+   "early-republic": {
+    "look": "Full Peutinger look begins: red roads appear as they are built (Via Appia from 312 BC).",
+    "blend": {
+     "peutinger": 0.9,
+     "madaba": 0.0
+    },
+    "parchment_override": "#DECBA3",
+    "label_languages": [
+     "la",
+     "gr in Greek lands"
+    ],
+    "notes": "Roads reveal along their path with a 1.6 s draw-on when the year passes visible_from.",
+    "extras": [
+     "Greek colonies show Greek second line at local zoom"
+    ]
+   },
+   "mediterranean-expansion": {
+    "look": "Full Peutinger look.",
+    "blend": {
+     "peutinger": 1.0,
+     "madaba": 0.0
+    },
+    "parchment_override": "#DBC89F",
+    "label_languages": [
+     "la",
+     "gr in Greek lands"
+    ],
+    "notes": "Provincia labels in vermilion capitals as provinces are created.",
+    "extras": []
+   },
+   "late-republic": {
+    "look": "Full Peutinger look; era-styles allows a slightly bloodied parchment and cinnabar edge-glow on civil-war routes only.",
+    "blend": {
+     "peutinger": 1.0,
+     "madaba": 0.0
+    },
+    "parchment_override": "#D9C7A3",
+    "label_languages": [
+     "la",
+     "gr in Greek lands"
+    ],
+    "notes": "Civil-war glow applies to routes.json overlays, not to the base map.",
+    "extras": []
+   },
+   "principate": {
+    "look": "Peak Peutinger: roads, spas, aqueducts, frontier lines; the three enthroned capitals are not yet all in place (Constantinople is Byzantium).",
+    "blend": {
+     "peutinger": 1.0,
+     "madaba": 0.0
+    },
+    "parchment_override": "#E0CFA9",
+    "label_languages": [
+     "la",
+     "gr in the East"
+    ],
+    "notes": "Lighter, cleaner parchment for the high empire.",
+    "extras": [
+     "Hadrian's and Antonine Wall, limes line",
+     "Rome and Antioch enthroned; Constantinople appears as the third from 330"
+    ]
+   },
+   "crisis": {
+    "look": "Peutinger, slightly darker and more worn.",
+    "blend": {
+     "peutinger": 1.0,
+     "madaba": 0.0
+    },
+    "parchment_override": "#D3BE92",
+    "label_languages": [
+     "la",
+     "gr in the East"
+    ],
+    "notes": "Add small cracks (4-6 thin lines) and a 6% darker vignette to suggest instability; frontier lines at Dura (256), limes (260) end.",
+    "extras": [
+     "Aurelian Wall from 271 as a wall_line"
+    ]
+   },
+   "tetrarchy-constantine": {
+    "look": "Peutinger with a new red road node at the tetrarchic capitals; Constantinople enthroned from 330.",
+    "blend": {
+     "peutinger": 1.0,
+     "madaba": 0.0
+    },
+    "parchment_override": "#DAC79F",
+    "label_languages": [
+     "la",
+     "gr in the East"
+    ],
+    "notes": "Churches appear from 313 (church_dome).",
+    "extras": [
+     "Trier, Milan, Sirmium, Nicomedia get a small gold_leaf dot at city zoom 286-330 as tetrarchic residences"
+    ]
+   },
+   "western-fall": {
+    "look": "Peutinger with ghosting: limes and Western frontier lines fade at their visible_until year; Ravenna and Constantinople are larger.",
+    "blend": {
+     "peutinger": 0.95,
+     "madaba": 0.05
+    },
+    "parchment_override": "#D6C197",
+    "label_languages": [
+     "la in the West",
+     "gr in the East"
+    ],
+    "notes": "The west keeps Latin; the first tesserae accent (a thin frame only) appears after 395.",
+    "extras": [
+     "Theodosian Walls from 413 as a wall_line"
+    ]
+   },
+   "justinian": {
+    "look": "Peutinger base with Madaba accents: mosaic frame (4 px tesserae border) and brick-red tile roofs on eastern vignettes.",
+    "blend": {
+     "peutinger": 0.6,
+     "madaba": 0.4
+    },
+    "parchment_override": "#E0CFA9",
+    "label_languages": [
+     "la in the West",
+     "gr first in the East"
+    ],
+    "notes": "Greek labels first in the East; add tesserae texture to the era-card frame, not to the ground.",
+    "extras": [
+     "Hagia Sophia (537), San Vitale, Sinai appear as church_dome",
+     "Ravenna shown with tessera-coloured vignette"
+    ]
+   },
+   "middle-byzantine": {
+    "look": "Madaba-leaning: tesserae frame, Greek-first labels in the East, simpler lines, a bit more olive green.",
+    "blend": {
+     "peutinger": 0.4,
+     "madaba": 0.6
+    },
+    "parchment_override": "#DCCAA2",
+    "label_languages": [
+     "gr first in the East",
+     "la in the West"
+    ],
+    "notes": "Reduce Latin labels in the East to second line; roads fade in importance (stage ticks off at empire zoom).",
+    "extras": [
+     "Mount Athos monasteries (963+) as church_dome"
+    ]
+   },
+   "late-byzantine": {
+    "look": "Madaba accents strong; the map shrinks visually to the Byzantine remnant: Constantinople, Nicaea, Trebizond, Mistra, Thessalonica.",
+    "blend": {
+     "peutinger": 0.3,
+     "madaba": 0.7
+    },
+    "parchment_override": "#D7C59B",
+    "label_languages": [
+     "gr first in the East",
+     "la in the West"
+    ],
+    "notes": "Parchment slightly worn, but no heavy aging. After 1453 nothing new is drawn.",
+    "extras": [
+     "Show only POIs whose eras include late-byzantine; keep Latin only for Italy and Spain labels"
+    ]
+   }
+  }
+ },
+ "restraint": {
+  "principle": "Tasteful, not over the top: the map should look like a well-kept old road map, not a fantasy game board. When in doubt, draw less.",
+  "zoom_bands": {
+   "definition": "By the width of the visible map in degrees of longitude (engine range is lon -12 to 50, lat 20 to 58).",
+   "empire": "span > 35 degrees",
+   "regional": "15 to 35 degrees",
+   "local": "5 to 15 degrees",
+   "city": "under 5 degrees"
+  },
+  "caps_by_zoom": {
+   "empire": {
+    "max_poi_icons": 18,
+    "min_importance": 3,
+    "max_labels": 22,
+    "max_province_labels": 5,
+    "roads": "major only",
+    "min_icon_gap_px": 36
+   },
+   "regional": {
+    "max_poi_icons": 34,
+    "min_importance": 2,
+    "max_labels": 38,
+    "max_province_labels": 5,
+    "roads": "major plus minor above importance 2",
+    "min_icon_gap_px": 30
+   },
+   "local": {
+    "max_poi_icons": 55,
+    "min_importance": 1,
+    "max_labels": 55,
+    "max_province_labels": 3,
+    "roads": "all",
+    "min_icon_gap_px": 24
+   },
+   "city": {
+    "max_poi_icons": 80,
+    "min_importance": 1,
+    "max_labels": 70,
+    "max_province_labels": 0,
+    "roads": "all",
+    "min_icon_gap_px": 18
+   }
+  },
+  "collision_rules": [
+   "Drop labels, not icons: when two labels collide, keep the higher importance and hide the other.",
+   "Never let a label overlap a city symbol, a route line from routes.json, or a battle marker.",
+   "Fade labels in and out over 0.4 s; never pop.",
+   "Keep at least 90 px between the HUD and the nearest label when the HUD is open."
+  ],
+  "paper_grain": {
+   "opacity_max": 0.06,
+   "method": "one 512 x 512 seamless fibre texture, tiled; generated procedurally (feTurbulence baseFrequency about 0.8) or baked to PNG; do not use a photographed vellum scan",
+   "stains": "at most 3 soft blotches per screen at 4-8% opacity, none under labels",
+   "vignette": "10-14% edge darkening, no heavier",
+   "performance": "bake once, reuse; no per-frame filters"
+  },
+  "limits": [
+   "No more than 3 colours from the accent group on screen at once.",
+   "No animated decoration other than road draw-on, label fades and camera moves.",
+   "No drop shadows under icons; at most a 1 px ink bleed.",
+   "No glow except the cinnabar route glow already defined in era-styles."
+  ],
+  "no_fantasy_cliches": [
+   "no compass rose, no north arrow",
+   "no sea monsters, ships in battle or mermaids",
+   "no dragons, no 'here be' text",
+   "no burnt or torn paper edges, no wax seal, no treasure-map X, no coffee stains",
+   "no scale bar in Roman-mile numerals unless supplied; no graticule",
+   "no glowing runes, no pointed fantasy towers",
+   "no modern country borders or modern names on the map"
+  ]
+ },
+ "margin_wind_names": {
+  "optional": true,
+  "names": {
+   "north": "Septentrio",
+   "east": "Oriens",
+   "south": "Meridies",
+   "west": "Occidens"
+  },
+  "rule": "Four tiny Cardo italic labels in the screen margins, 55% opacity, at the middle of each edge, hidden while the HUD is open. They are labels only and do not turn or point. Romans had no compass rose or north arrow; do not add one. These are standard Latin directional terms (Septentrio is the northern quarter); they are not a claim that any single ancient map used them."
+ },
+ "projection_note": {
+  "engine": "Keep the engine's equirectangular projection (lon -12 to 50, lat 20 to 58) so routes.json, battles.json and poi.json line up.",
+  "peutinger": "The Tabula is a schematic strip, strongly compressed north-south and stretched east-west, with roads drawn as stepped lines and no real scale. We do not copy that distortion.",
+  "rule": "Geography accurate, look borrowed. Coastlines and rivers follow real coordinates; the Peutinger look is only in colour, line character, symbols and labels. A visual 'strip' framing (wide, short window) is allowed as an optional cinematic crop at era changes but must not distort the map."
+ },
+ "city_zoom_forma_urbis": {
+  "use": "Only at city zoom of Rome (and optionally Constantinople, Alexandria, Antioch) where footprints of buildings are shown.",
+  "rules": [
+   "Plan view, flat; building footprints as single-line outlines in sepia_ink with a 45-degree hatch at 25% opacity in parchment_dark.",
+   "Labels in Latin Cinzel inside or beside the footprint, 9-11 px, ink_black.",
+   "No 3D extrusion, no shading.",
+   "Only draw buildings in poi.json whose visible_from has passed; the plan changes as the years pass."
+  ],
+  "source": "Forma Urbis Romae, marble plan, c. AD 203-211; only fragments survive, so the drawing is a stylistic nod and not a reconstruction."
+ },
+ "anachronism_list": [
+  "No compass rose, wind rose or north arrow (Romans had none).",
+  "No sea monsters, mermaids or spouting whales (medieval and Renaissance map decoration).",
+  "No Gothic blackletter or textura (a late-medieval hand); no Papyrus-style fonts.",
+  "No graticule or latitude and longitude lines, no Mercator, no modern scale bar.",
+  "No Arabic numerals on the map (Roman numerals only, and only for verified road distances); UI dates may use Arabic digits.",
+  "No Chi-Rho or crosses on map icons before 312/313; no double-headed eagle before the Palaiologan period (era-styles); no Christian symbols on pre-313 POIs.",
+  "No medieval castle shapes (no keep, no pointed roofs, no machicolation) for Roman forts.",
+  "No galleon, caravel or Viking ship sprites; if ships are drawn, they are simple galleys.",
+  "No modern markers (teardrop pins, dots with shadows) for POIs; use the vignette icons.",
+  "No stirrup-bearing or medieval knights as map decoration; no banners with modern heraldry.",
+  "No glow, neon or glass effects in the map layer.",
+  "No fully-built Hagia Sophia before 537, no Pantheon dome before c. 125, no Colosseum before 80, no Theodosian Walls before 413 (see poi.json visible_from)."
+ ],
+ "credits": {
+  "tabula_peutingeriana": {
+   "item": "Tabula Peutingeriana, ÖNB Cod. Vind. 324",
+   "status": "A medieval work, the reproduction is public domain (PD-Art). Wikimedia Commons category: Category:Tabula_Peutingeriana (https://commons.wikimedia.org/wiki/Category:Tabula_Peutingeriana).",
+   "use": "Reference for colour, line character and symbols. Do not ship the scans as the map background."
+  },
+  "madaba_map": {
+   "item": "Madaba Map, 6th-century mosaic, St George's Church, Madaba, Jordan",
+   "status": "Ancient work; photographs may be separately copyrighted. Commons category: Category:Madaba_map (https://commons.wikimedia.org/wiki/Category:Madaba_map). Verify the licence of each individual file before using it.",
+   "use": "Reference only. Generate the tesserae texture procedurally."
+  },
+  "forma_urbis_romae": {
+   "item": "Forma Urbis Romae (Severan marble plan)",
+   "status": "Ancient work; Commons category: Category:Forma_Urbis (https://commons.wikimedia.org/wiki/Category:Forma_Urbis). The Stanford Digital Forma Urbis Romae Project hosts the best fragment catalogue under its own terms; do not copy its images without checking.",
+   "use": "Style inspiration only."
+  },
+  "fonts": {
+   "item": "Cinzel, Cardo, GFS Didot, GFS Neohellenic, EB Garamond, Uncial Antiqua",
+   "status": "SIL Open Font License (licences already in app/fonts/OFL-*.txt)",
+   "use": "Already bundled."
+  },
+  "scholarship": [
+   "Richard Talbert, Rome's World: The Peutinger Map Reconsidered (Cambridge, 2010)",
+   "Emily Albu, The Medieval Peutinger Map (Cambridge, 2014)",
+   "Annalina & Mario Levi, Itineraria picta (1967)",
+   "Herbert Donner, The Mosaic Map of Madaba (1992)",
+   "Emilio Rodríguez-Almeida, Forma Urbis marmorea (1981)"
+  ]
+ },
+ "uncertain_or_to_check": [
+  "Exact hex values are working approximations: tune on a real phone screen; keep contrast rules.",
+  "Date and place of the Peutinger copy: c. 1200, Colmar 1265 is argued but disputed. The archetype's date (Augustan vs 4th-5th c.) is debated; the style guide uses 'late-antique road map'.",
+  "Whether every stage-tick convention matches the Tabula exactly: we follow its look, not a copied specification.",
+  "Madaba Map: exact date within the 6th century and its full extent are uncertain; used for look only.",
+  "Wind names are standard Latin directional terms, not taken from a single ancient map."
+ ],
+ "top_10_rules_for_game_dev": [
+  "1. Ground is vellum #DCC9A0 (use era parchment_override), with a 10-14% vignette and grain at most 6% opacity; no photographed texture.",
+  "2. Roads are red (#B5342A) with stage ticks; a road appears only from poi.visible_from (Via Appia 312 BC) and draws on over 1.6 s.",
+  "3. Rivers are wavy blue-green ribbons (#4F8E8A), seas muted #9DB8A8, coast #4A6F66; no 3D water.",
+  "4. Mountains are stylised ochre chains with a pink stripe; label at most 3 per screen.",
+  "5. Towns are twin-tower vignettes; only Rome, Constantinople and Antioch are enthroned Tyche portraits; baths use the courtyard symbol.",
+  "6. Latin labels in Cinzel (red for regions and capitals, ink black for cities); Greek in GFS Didot, Greek-first in the East from justinian.",
+  "7. Density caps by zoom: empire 18 icons / 22 labels, regional 34 / 38, local 55 / 55, city 80 / 70. Hide by importance; drop labels before icons.",
+  "8. No compass rose, no north arrow, no sea monsters, no blackletter. Optional wind names Septentrio / Oriens / Meridies / Occidens in the margins.",
+  "9. Blend Madaba accents from justinian (0.4) to late-byzantine (0.7): tesserae frame, brick roofs, Greek-first labels; cross-fade 2.5 s at era change.",
+  "10. Geography stays accurate (equirectangular); never show a POI before visible_from; mark disputed POIs with faded ink, a dotted outline and 'c.'."
+ ],
+ "integration_notes_for_game_dev": {
+  "poi_filter": "visible = poi.visible_from <= year && (poi.visible_until == null || year <= poi.visible_until); then sort by importance desc and apply the caps for the current zoom band.",
+  "by_era": "poi.by_era[].audio and narration are for the tap card; play after the card opens, duck music as for other clips.",
+  "hud_behavior": "Per Michael's note: the map runs on its own; the HUD appears only when the user taps the screen or taps a POI. POI tap card = icon + name_period + blurb + dates + source; disputed shows the note.",
+  "performance": "Pre-render the parchment, icons and mountain chains to offscreen canvases; recompute only on era change or zoom-band change."
+ }
+}

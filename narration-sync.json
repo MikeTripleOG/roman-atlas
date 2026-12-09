@@ -8,13 +8,13 @@
       "id": "era:founding-legend",
       "kind": "era",
       "audio": "audio/era_founding-legend.mp3",
-      "duration": 29.09,
+      "duration": 38.88,
       "title": "The Twins",
       "era": "founding-legend",
       "year": null,
       "actions": [
         {
-          "t": 0.83,
+          "t": 0.87,
           "type": "pulse",
           "lon": 12.48,
           "lat": 41.89,
@@ -25,7 +25,7 @@
           "place": "rome"
         },
         {
-          "t": 2.11,
+          "t": 2.01,
           "type": "fly_to",
           "label": "Rome, the Palatine",
           "ms": 2000,
@@ -39,7 +39,7 @@
           "scale": 78
         },
         {
-          "t": 2.11,
+          "t": 2.01,
           "type": "pulse",
           "label": "Rome, the Palatine",
           "ms": 2000,
@@ -53,7 +53,7 @@
           "scale": 78
         },
         {
-          "t": 3.57,
+          "t": 3.37,
           "type": "person",
           "names": [
             "Romulus",
@@ -90,7 +90,7 @@
           "scale": 130
         },
         {
-          "t": 15.3,
+          "t": 16.03,
           "type": "pin",
           "label": "Palatine Hill",
           "ms": 2500,
@@ -104,7 +104,7 @@
           "scale": 155
         },
         {
-          "t": 17.74,
+          "t": 18.37,
           "type": "pulse",
           "label": "the she-wolf",
           "ms": 4200,
@@ -118,7 +118,7 @@
           "scale": 155
         },
         {
-          "t": 20.33,
+          "t": 20.96,
           "type": "label",
           "label": "Faustulus, the shepherd",
           "ms": 2000,
@@ -132,7 +132,7 @@
           "scale": 130
         },
         {
-          "t": 24.72,
+          "t": 25.68,
           "type": "pulse",
           "label": "a city of their own",
           "ms": 2500,
@@ -146,7 +146,7 @@
           "scale": 78
         },
         {
-          "t": 26.55,
+          "t": 27.5,
           "type": "label",
           "label": "they could not agree",
           "ms": 2000,
@@ -158,6 +158,86 @@
           "lat": 41.8878,
           "lon": 12.4868,
           "scale": 78
+        },
+        {
+          "t": 30.24,
+          "type": "person",
+          "names": [
+            "Romulus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 31.01,
+          "type": "fly_to",
+          "label": "the Palatine and the Aventine",
+          "lat": 41.8862,
+          "lon": 12.4838,
+          "scale": 160,
+          "ms": 1800,
+          "disputed": false,
+          "source": "v8",
+          "phrase": "Romulus chose the Palatine"
+        },
+        {
+          "t": 31.74,
+          "type": "pin",
+          "label": "Palatine (Romulus)",
+          "lat": 41.8892,
+          "lon": 12.4875,
+          "scale": 160,
+          "ms": 7000,
+          "disputed": false,
+          "source": "v8",
+          "phrase": "the Palatine",
+          "note": "Livy 1.6.4: Romulus took the Palatine for his augury."
+        },
+        {
+          "t": 32.84,
+          "type": "person",
+          "names": [
+            "Remus"
+          ],
+          "ms": 3000
+        },
+        {
+          "t": 33.57,
+          "type": "pin",
+          "label": "Aventine (Remus)",
+          "lat": 41.8833,
+          "lon": 12.48,
+          "scale": 160,
+          "ms": 6790,
+          "disputed": false,
+          "source": "v8",
+          "phrase": "Remus the Aventine",
+          "note": "Livy 1.6.4: Remus took the Aventine."
+        },
+        {
+          "t": 35.68,
+          "type": "label",
+          "label": "auspicium: the gods decide",
+          "lat": 41.8862,
+          "lon": 12.4838,
+          "scale": 160,
+          "ms": 2600,
+          "disputed": false,
+          "source": "v8",
+          "phrase": "left it to the gods"
+        },
+        {
+          "t": 36.57,
+          "type": "pulse",
+          "style": "glow",
+          "augury": true,
+          "label": "watching the sky for birds",
+          "lat": 41.8875,
+          "lon": 12.4838,
+          "scale": 160,
+          "ms": 2910,
+          "disputed": false,
+          "source": "v8",
+          "phrase": "watching the sky for birds"
         }
       ],
       "border": {
@@ -167,17 +247,18 @@
       },
       "phases": null,
       "counts": {
-        "pulse": 5,
-        "fly_to": 2,
-        "person": 1,
-        "pin": 1,
-        "label": 2
+        "pulse": 6,
+        "fly_to": 3,
+        "person": 3,
+        "pin": 3,
+        "label": 3
       },
-      "n_actions": 11,
-      "n_words": 83,
+      "n_actions": 18,
+      "n_words": 102,
       "timing_source": "voice-timings.json (recorded word starts)",
       "whisper_quality": 1.0,
-      "whisper_weak": false
+      "whisper_weak": false,
+      "v8_note": "Regenerated for the 38.9 s re-recording; closing-line pins/augury added by v8-tools/regen_founding_sync.py."
     },
     "era:kingdom": {
       "id": "era:kingdom",

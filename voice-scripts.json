@@ -4,17 +4,17 @@
   "eras": {
     "founding-legend": {
       "title": "The Twins",
-      "script": "Every story of Rome begins with two brothers. Romulus and Remus, the legend says, were twin sons of the war god Mars, cast into the Tiber as infants and left to die. The river set them down at the foot of the Palatine Hill. There... a she-wolf found them and nursed them, and a shepherd raised them as his own. Grown men now, they came back to found a city of their own. And they couldn't agree on where it should stand.",
+      "script": "Every story of Rome begins with two brothers. Romulus and Remus, the legend says, were twin sons of the war god Mars, cast into the Tiber as infants and left to die. The river set them down at the foot of the Palatine Hill. There... a she-wolf found them and nursed them, and a shepherd raised them as his own. Grown men now, they came back to found a city of their own. And they couldn't agree on where it should stand. Romulus chose the Palatine, Remus the Aventine... and they left it to the gods, watching the sky for birds.",
       "legendary": true,
       "cues": [
         {
           "line": "a she-wolf found them",
           "event": "she_wolf_reveal",
-          "seconds": 17.74
+          "seconds": 18.37
         }
       ],
       "audio": "audio/era_founding-legend.mp3",
-      "duration_seconds": 29.09,
+      "duration_seconds": 38.88,
       "voice": "en-US-AndrewMultilingualNeural"
     },
     "kingdom": {
