@@ -102,11 +102,11 @@
   },
   "water": {
    "sea": {
-    "hex": "#9DB8A8",
-    "use": "open sea fill, muted blue-green"
+    "hex": "#1a2428",
+    "use": "open sea fill, coal blue-grey so the dark glass chrome stays readable"
    },
    "sea_shallow": {
-    "hex": "#B4CAB8",
+    "hex": "#24343a",
     "use": "coastal band 6-8 px wide, optional"
    },
    "river": {

@@ -122,6 +122,12 @@
     var item = battleArt(battleId);
     if (!item) { host.innerHTML = ""; host.hidden = true; return; }
     host.hidden = false;
+    if (window.RomaPass && RomaPass.isPassBattle(battleId) && !RomaPass.isUnlocked(battleId)) {
+      host.hidden = false;
+      host.innerHTML = "<figure class='cine pass-locked'><div class='cine-frame'><img class='cine-still is-locked-still' alt='' src='art/battles/" + battleId + ".webp' decoding='async'></div><figcaption><strong>" + item.title + "</strong><span>" + RomaPass.hint(battleId) + "</span></figcaption></figure>";
+      return;
+    }
+    if (window.RomaPass && RomaPass.isPassBattle(battleId)) RomaPass.markOpened(battleId);
     host.innerHTML = frameHtml(item);
     activate(host);
   }
@@ -141,7 +147,9 @@
     host.innerHTML = "<p class='cine-lead'>Artistic reconstructions. Loaded only when opened.</p>" +
       "<div class='cine-stage' id='cineStage'></div>" +
       scenes.map(function (item) {
-        return "<button type='button' class='cine-pick' data-art='" + item.id + "'>" + item.title + "<small>" + (item.year || item.note) + "</small></button>";
+        var locked = window.RomaPass && RomaPass.isPassBattle(item.id) && !RomaPass.isUnlocked(item.id);
+        var hint = locked ? RomaPass.hint(item.id) : (item.year || item.note);
+        return "<button type='button' class='cine-pick" + (locked ? " is-locked" : "") + "' data-art='" + item.id + "'>" + item.title + "<small>" + hint + "</small></button>";
       }).join("");
     host.querySelectorAll(".cine-pick").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -149,6 +157,12 @@
         var item = battleArt(id) || SCENES.filter(function (s) { return s.id === id; })[0];
         var stage = host.querySelector("#cineStage");
         stop(stage);
+        if (window.RomaPass && RomaPass.isPassBattle(id) && !RomaPass.isUnlocked(id)) {
+          stage.innerHTML = "<figure class='cine pass-locked'><div class='cine-frame'><img class='cine-still is-locked-still' alt='' src='art/battles/" + id + ".webp' decoding='async'></div><figcaption><strong>" + item.title + "</strong><span>" + RomaPass.hint(id) + "</span></figcaption></figure>";
+          host.querySelectorAll(".cine-pick").forEach(function (b) { b.classList.toggle("on", b === btn); });
+          return;
+        }
+        if (window.RomaPass && RomaPass.isPassBattle(id)) RomaPass.markOpened(id);
         stage.innerHTML = frameHtml(item);
         activate(stage);
         host.querySelectorAll(".cine-pick").forEach(function (b) { b.classList.toggle("on", b === btn); });
