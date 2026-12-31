@@ -941,7 +941,8 @@
       if (yearToIndex(b.year) > yearToIndex(state.year)) return;
       const recent = Math.abs(yearDist(b.year, state.year)) <= 40;
       const p = toScreen(b.lon, b.lat);
-      const col = outcomeColor(b.outcome);
+      const locked = window.RomaPass && RomaPass.isPassBattle(b.id) && !RomaPass.isUnlocked(b.id);
+      const col = locked ? "#c8c0b8" : (b.outcome === "inconclusive" || b.roman_result === "civil" ? "#8a8f9a" : "#b3121f");
       const seq = state.battleSeq && state.battleSeq.battle && state.battleSeq.battle.id === b.id ? state.battleSeq : null;
       const mk = seq ? clamp(seq.markerK, 0, 1) : 1;
       const drop = seq ? (1 - mk) * -14 : 0;
@@ -957,8 +958,14 @@
       }
       ctx.beginPath(); ctx.arc(0, 0, recent ? 9 : 7, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(12,10,8,0.75)"; ctx.fill();
-      ctx.strokeStyle = seq && mk < 1 ? "#8C8A86" : col; ctx.lineWidth = 1.4; ctx.stroke();
-      drawSwords(0, 0, seq && mk < 1 ? "#8C8A86" : col, recent ? 6.5 : 5);
+      ctx.strokeStyle = locked ? "#c8c0b8" : (seq && mk < 1 ? "#8C8A86" : col); ctx.lineWidth = 1.4; ctx.stroke();
+      if (locked) {
+        ctx.strokeStyle = "#f4f0ea"; ctx.lineWidth = 1.3;
+        ctx.strokeRect(-3.2, -1.2, 6.4, 5.2);
+        ctx.beginPath(); ctx.arc(0, -1.4, 2.3, Math.PI, 0); ctx.stroke();
+      } else {
+        drawSwords(0, 0, seq && mk < 1 ? "#8C8A86" : col, recent ? 6.5 : 5);
+      }
       ctx.restore();
     });
   }
@@ -1024,6 +1031,11 @@
   function playBattle(idOrYear, opts) {
     const b = findBattle(idOrYear);
     if (!b) return false;
+    if (window.RomaPass && RomaPass.isPassBattle(b.id) && !RomaPass.isUnlocked(b.id)) {
+      RomaPass.showLocked(b.id);
+      return false;
+    }
+    if (window.RomaPass && RomaPass.isPassBattle(b.id)) RomaPass.markWatched(b.id);
     if ((!state.tactics || !state.tactics.length) && !playBattle._tried) {
       if (playBattle._loading) return true;
       playBattle._loading = true;
@@ -1398,6 +1410,7 @@
     applyTheme(y);
     if (!opts.silent) fireCrossings(prev, y, opts);
     post("rome-atlas/year", { year: y, era: era && era.id });
+    try { window.dispatchEvent(new CustomEvent("roma-year", { detail: { year: y } })); } catch (e) {}
     if (opts.fromSlider) requestDraw();
     else draw();
   }
@@ -1459,7 +1472,7 @@
       });
     }
     if (state.showBattles && state.autoBattles && !state.battleAnim && !opts.skipBattles) {
-      const hits = state.battles.filter((b) => yearInRange(from, to, b.year) && fwd);
+      const hits = state.battles.filter((b) => yearInRange(from, to, b.year) && fwd && (!window.RomaPass || RomaPass.isUnlocked(b.id)));
       if (hits.length) playBattle(hits[hits.length - 1].id);
     }
   }
@@ -1966,6 +1979,7 @@
   }
 
   showBattleCard = function (b) {
+    if (window.RomaPass && b && RomaPass.isPassBattle(b.id) && !RomaPass.isUnlocked(b.id)) { RomaPass.showLocked(b.id); return; }
     const oc = b.outcome || "inconclusive";
     const uncert = b.uncertainty_note || b.uncertainty || "";
     const kv = [
@@ -6091,9 +6105,9 @@
     mix: 0, mixTo: 0, mixT: 0, anim: 0,
     C: {
       parchment: "#DCC9A0", parchmentLight: "#E9DBB9", parchmentDark: "#C4AC7E", ink: "#2B2118", sepia: "#4A3826", faded: "#6D5A43",
-      sea: "#9DB8A8", seaDeep: "#86A595", seaShallow: "#B4CAB8", river: "#4F8E8A", riverDark: "#3A7270", coast: "#4A6F66",
+      sea: "#1a2428", seaDeep: "#101618", seaShallow: "#24343a", river: "#3d6a68", riverDark: "#2c5250", coast: "#8a8078",
       road: "#B5342A", roadLight: "#CE5642", mountain: "#B98A4E", mountainPink: "#C99A8A", mountainInk: "#8E6A3E", forest: "#7E8F5A",
-      gold: "#D4AF37", porphyry: "#66023C", mosaicLand: "#E2CC9A", mosaicSea: "#7FA3A0"
+      gold: "#D4AF37", porphyry: "#66023C", mosaicLand: "#E2CC9A", mosaicSea: "#24343a"
     },
     pois: [], poiSource: "built-in", hits: [], style: null, artifacts: [], poiOpen: null
   };
@@ -6351,7 +6365,7 @@
     scrXf();
     var sea = mixC(C.sea, C.mosaicSea, m);
     var gr = ctx.createRadialGradient(w * 0.5, h * 0.45, Math.min(w, h) * 0.1, w * 0.5, h * 0.5, Math.max(w, h) * 0.8);
-    gr.addColorStop(0, mixC(sea, "#a9c2b0", 0.18)); gr.addColorStop(1, mixC(C.seaDeep, C.mosaicSea, m));
+    gr.addColorStop(0, mixC(sea, "#24343a", 0.18)); gr.addColorStop(1, mixC(C.seaDeep, C.mosaicSea, m));
     ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
     if (m > 0.01) { ctx.save(); ctx.globalAlpha = 0.16 * m; ctx.fillStyle = anchor(ART.tessSea); ctx.fillRect(0, 0, w, h); ctx.restore(); }
     ctx.save(); ctx.globalAlpha = 0.06; ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = anchor(ART.grain); ctx.fillRect(0, 0, w, h); ctx.restore();
@@ -6825,19 +6839,19 @@
     var w = state.w, h = state.h, B = w < 600 ? 15 : 19, C = ART.C, m = ART.mix;
     ctx.save(); scrXf();
     ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.rect(B, B, w - 2 * B, h - 2 * B);
-    ctx.fillStyle = C.parchmentDark; ctx.fill("evenodd");
-    if (m > 0.01 && ART.tessFrame) { ctx.save(); ctx.globalAlpha = Math.min(0.85, m * 1.3); ctx.fillStyle = ART.tessFrame; ctx.fill("evenodd"); ctx.restore(); }
-    ctx.strokeStyle = C.sepia; ctx.lineWidth = 1.4; ctx.strokeRect(B - 0.7, B - 0.7, w - 2 * B + 1.4, h - 2 * B + 1.4);
-    ctx.lineWidth = 0.7; ctx.strokeStyle = hexA(C.sepia, 0.7); ctx.strokeRect(B + 2.5, B + 2.5, w - 2 * B - 5, h - 2 * B - 5); ctx.strokeRect(2.5, 2.5, w - 5, h - 5);
-    ctx.fillStyle = C.sepia;
+    ctx.fillStyle = "#1c1a1c"; ctx.fill("evenodd");
+    if (m > 0.01 && ART.tessFrame) { ctx.save(); ctx.globalAlpha = Math.min(0.35, m * 0.5); ctx.fillStyle = ART.tessFrame; ctx.fill("evenodd"); ctx.restore(); }
+    ctx.strokeStyle = "#8b0f1a"; ctx.lineWidth = 1.4; ctx.strokeRect(B - 0.7, B - 0.7, w - 2 * B + 1.4, h - 2 * B + 1.4);
+    ctx.lineWidth = 0.7; ctx.strokeStyle = "rgba(244,240,234,0.35)"; ctx.strokeRect(B + 2.5, B + 2.5, w - 2 * B - 5, h - 2 * B - 5); ctx.strokeRect(2.5, 2.5, w - 5, h - 5);
+    ctx.fillStyle = "#b3121f";
     [[B / 2, B / 2], [w - B / 2, B / 2], [B / 2, h - B / 2], [w - B / 2, h - B / 2]].forEach(function (c) { ctx.fillRect(c[0] - 3, c[1] - 3, 6, 6); });
     var wn = ART.winds || { n: "SEPTENTRIO", s: "MERIDIES", e: "ORIENS", w: "OCCIDENS" };
-    var fs = B < 17 ? 10 : 12, o = { size: fs, color: C.sepia, italic: true, spacing: fs * 0.3, weight: 400, alpha: 0.85 };
+    var fs = B < 17 ? 10 : 12, o = { size: fs, color: "#f4f0ea", italic: true, spacing: fs * 0.3, weight: 400, alpha: 0.9 };
     var plate = function (txt, x, y, rot) {
       ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot);
       ctx.font = "italic 400 " + fs + "px Cardo, serif"; try { ctx.letterSpacing = (fs * 0.3) + "px"; } catch (e) {}
       var tw = ctx.measureText(txt).width + 14;
-      ctx.fillStyle = C.parchmentDark; ctx.fillRect(-tw / 2, -B / 2 + 1.5, tw, B - 3);
+      ctx.fillStyle = "#1c1a1c"; ctx.fillRect(-tw / 2, -B / 2 + 1.5, tw, B - 3);
       ctx.restore();
       artText(txt, x, y + 0.5, Object.assign({ rot: rot }, o));
     };
@@ -6858,12 +6872,12 @@
     ctx.moveTo(x0, top); ctx.lineTo(x0 + pw, top); ctx.lineTo(x0 + pw, top + ph); ctx.lineTo(x0, top + ph); ctx.closePath();
     ctx.moveTo(x0, top + ph * 0.2); ctx.lineTo(x0 - ph * 0.42, top + ph * 0.05); ctx.lineTo(x0 - ph * 0.42, top + ph * 0.95); ctx.lineTo(x0, top + ph * 0.8); ctx.closePath();
     ctx.moveTo(x0 + pw, top + ph * 0.2); ctx.lineTo(x0 + pw + ph * 0.42, top + ph * 0.05); ctx.lineTo(x0 + pw + ph * 0.42, top + ph * 0.95); ctx.lineTo(x0 + pw, top + ph * 0.8); ctx.closePath();
-    ctx.fillStyle = C.parchmentLight; ctx.fill();
+    ctx.fillStyle = "#1c1a1c"; ctx.fill();
     if (ART.mix > 0.05 && ART.tessFrame) { ctx.save(); ctx.globalAlpha = ART.mix * 0.35; ctx.fillStyle = ART.tessFrame; ctx.fill(); ctx.restore(); ctx.fillStyle = hexA(C.parchmentLight, 0.9); ctx.fillRect(x0 + 4, top + 4, pw - 8, ph - 8); }
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.1; ctx.stroke();
-    ctx.strokeStyle = hexA(C.sepia, 0.6); ctx.lineWidth = 0.6; ctx.strokeRect(x0 + 3, top + 3, pw - 6, ph - 6);
-    artText(name, cx, top + ph * 0.38, { size: fs, color: C.ink, spacing: 2.4 });
-    artText(yr, cx, top + ph * 0.72, { size: fs * 0.72, color: C.road, spacing: 2, weight: 600 });
+    ctx.strokeStyle = "#8b0f1a"; ctx.lineWidth = 1.1; ctx.stroke();
+    ctx.strokeStyle = "rgba(244,240,234,0.35)"; ctx.lineWidth = 0.6; ctx.strokeRect(x0 + 3, top + 3, pw - 6, ph - 6);
+    artText(name, cx, top + ph * 0.38, { size: fs, color: "#f4f0ea", spacing: 2.4 });
+    artText(yr, cx, top + ph * 0.72, { size: fs * 0.72, color: "#e7b4b8", spacing: 2, weight: 600 });
     ctx.restore();
   }
 
@@ -6929,6 +6943,7 @@
     set("ink", hx("ink", "ink_black")); set("sepia", hx("ink", "sepia_ink")); set("faded", hx("ink", "faded_ink"));
     set("road", hx("road", "road_vermilion")); set("roadLight", hx("road", "road_light"));
     set("sea", hx("water", "sea")); set("seaShallow", hx("water", "sea_shallow")); set("river", hx("water", "river")); set("riverDark", hx("water", "river_dark")); set("coast", hx("water", "coast_line"));
+    if (ART.C.sea) ART.C.seaDeep = ART.C.sea;
     set("mountain", hx("land", "mountain_ochre")); set("mountainPink", hx("land", "mountain_pink")); set("mountainInk", hx("land", "mountain_shade")); set("forest", hx("land", "forest_green"));
     set("gold", hx("accent", "gold_leaf"));
     var mt = pal.madaba_tesserae;
@@ -7389,6 +7404,8 @@
       startBattleSequence(b, function () { openBattleOffer(b, true); });
       return;
     }
+    if (window.RomaPass && RomaPass.isPassBattle(b.id) && !RomaPass.isUnlocked(b.id)) { RomaPass.showLocked(b.id); return; }
+    if (window.RomaPass && RomaPass.isPassBattle(b.id)) RomaPass.markOpened(b.id);
     if (AP.on && !AP.paused) apPause("battle-pin");
     ART.poiOpen = { battle: b }; setHud(true);
     var name = b.name || b.title || ("Battle, " + formatYear(b.year));
@@ -7425,7 +7442,10 @@
     var bb = null, bbd = 18;
     if (state.showBattles) state.battles.forEach(function (b) { if (b.lat == null || yearToIndex(b.year) > yearToIndex(state.year)) return; var p = toScreen(b.lon, b.lat), d = Math.hypot(p[0] - x, p[1] - y); if (d < bbd) { bbd = d; bb = b; } });
     if (state.battleSeq && !state.battleSeq.done) { finishBattleSequence(); return; }
-    if (bb && (!best || bbd < bd)) { openBattleOffer(bb); return; }
+    if (bb && (!best || bbd < bd)) {
+      if (window.RomaPass && RomaPass.isPassBattle(bb.id) && !RomaPass.isUnlocked(bb.id)) { RomaPass.showLocked(bb.id); return; }
+      openBattleOffer(bb); return;
+    }
     if (best) {
       var hit = (ART.hits || []).find(function (h) { return h.p === best; });
       if (hit && hit.cluster && artBand() === 0) { zoomAt(x, y, 1.7); return; }
@@ -7649,6 +7669,7 @@
       yearToIndex: yearToIndex,
       indexToYear: indexToYear,
       setYear: setYear,
+      openBattle: function (id) { openBattleOffer(findBattle(id), true); },
       finishTitle: function () { finishTitle(true); },
       play: play,
       pause: pause,

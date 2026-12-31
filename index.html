@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Roma: The Roman Atlas</title>
-<meta name="theme-color" content="#3B2352">
+<meta name="theme-color" content="#121012">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -105,6 +105,7 @@
       <div class="approx">Borders are approximate</div>
     </div>
     <div class="top-actions">
+      <button class="icon-btn pass-btn" type="button" id="btnPass" aria-label="Battle Pass">Pass</button>
       <button class="icon-btn" type="button" id="btnSearch" aria-label="Search places">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
       </button>
@@ -225,6 +226,7 @@
     <div class="sheet-tabs" id="sheetTabs">
       <button type="button" data-pane="legend" class="on">Legend</button>
       <button type="button" data-pane="scenes">Scenes</button>
+      <button type="button" data-pane="pass">Pass</button>
       <button type="button" data-pane="chapters">Chapters</button>
       <button type="button" data-pane="search">Search</button>
       <button type="button" data-pane="settings">Settings</button>
@@ -232,6 +234,7 @@
     <div class="sheet-body">
       <div class="pane on" id="pane-legend"></div>
       <div class="pane" id="pane-scenes"></div>
+      <div class="pane" id="pane-pass"></div>
       <div class="pane" id="pane-chapters"></div>
       <div class="pane" id="pane-search">
         <input class="search-box" id="placeSearch" type="search" placeholder="Search a place" enterkeyhint="search">
@@ -252,10 +255,12 @@
     <div id="creditsBody"></div>
   </div>
   <div class="drop-hint" id="dropHint">Drop a JSON data file here</div>
+  <div id="passToast" class="pass-toast" hidden></div>
 </div>
 <script src="js/motion.js" defer></script>
 <script src="js/atlas.js" defer></script>
 <script src="js/art.js" defer></script>
+<script src="js/pass.js" defer></script>
 <script src="js/ui.js" defer></script>
 </body>
 </html>

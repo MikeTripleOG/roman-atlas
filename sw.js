@@ -1,8 +1,8 @@
-/* Roma atlas v12 — shell-first service worker. Artwork, audio, music and artifact images cache at runtime. */
-const CACHE = "roma-atlas-v12";
+/* Roma atlas v13 — shell-first service worker. Artwork, audio, music and artifact images cache at runtime. */
+const CACHE = "roma-atlas-v13";
 const PRECACHE = [
   "./", "./index.html", "./404.html", "./css/atlas.css",
-  "./js/atlas.js", "./js/ui.js", "./js/motion.js", "./js/art.js", "./emblem-wordmark.svg", "./icons/line/sprite.svg",
+  "./js/atlas.js", "./js/ui.js", "./js/motion.js", "./js/art.js", "./js/pass.js", "./emblem-wordmark.svg", "./icons/line/sprite.svg",
   "./manifest.webmanifest", "./coast.json", "./borders.json",
   "./narrative.json", "./battles.json", "./routes.json", "./transition-spotlight.json",
   "./voice-scripts.json", "./narration-sync.json", "./narration-manifest.json",

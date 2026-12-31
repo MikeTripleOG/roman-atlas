@@ -347,6 +347,7 @@
       if (st) st.fastScrub = true;
       bar._w = bar.clientWidth;
       bar.classList.add("is-dragging");
+      document.body.classList.add("is-live-motion");
       bar.setPointerCapture && bar.setPointerCapture(e.pointerId);
       var idx = idxFromEvent(e);
       paintScrubber(idx);
@@ -366,6 +367,7 @@
       if (!dragging) return;
       dragging = false;
       bar.classList.remove("is-dragging");
+      document.body.classList.remove("is-live-motion");
       setTimeout(function () {
         bar._settle = false;
         var st2 = RomeAtlas.getState && RomeAtlas.getState();
@@ -421,7 +423,11 @@
           var year = (window.RomeAtlas && RomeAtlas.getState && RomeAtlas.getState().year) || 117;
           RomaArt.renderScenes($("#pane-scenes"), year);
         }
-        if (btn.getAttribute("data-pane") === "settings") moveSettings();
+        if (btn.getAttribute("data-pane") === "pass" && window.RomaPass) RomaPass.render($("#pane-pass"));
+        if (btn.getAttribute("data-pane") === "settings") {
+          moveSettings();
+          if (window.RomaPass) RomaPass.mountSettings();
+        }
         var body = $(".sheet-body");
         if (body) {
           body.classList.remove("is-swapping");
@@ -613,7 +619,30 @@
       updateCaptions();
       preloadNext();
     }, 200);
+    var sheetEl = $("#sheet");
+    if (sheetEl && window.MutationObserver) {
+      new MutationObserver(function () {
+        document.body.classList.toggle("is-live-motion", sheetEl.classList.contains("is-dragging") || !!($("#yearScrubber") && $("#yearScrubber").classList.contains("is-dragging")));
+      }).observe(sheetEl, { attributes: true, attributeFilter: ["class"] });
+    }
   }
+
+  window.RomaUI = {
+    openPane: function (name) {
+      setSheet("half");
+      $all("#sheetTabs button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-pane") === name); });
+      $all(".pane").forEach(function (p) { p.classList.toggle("on", p.id === "pane-" + name); });
+      if (name === "pass" && window.RomaPass) RomaPass.render($("#pane-pass"));
+      if (name === "scenes" && window.RomaArt) {
+        var year = (window.RomeAtlas && RomeAtlas.getState && RomeAtlas.getState().year) || 117;
+        RomaArt.renderScenes($("#pane-scenes"), year);
+      }
+      if (name === "settings") {
+        moveSettings();
+        if (window.RomaPass) RomaPass.mountSettings();
+      }
+    }
+  };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
