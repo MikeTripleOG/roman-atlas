@@ -559,7 +559,7 @@ header.top > * { pointer-events: auto; }
 .sheet-tabs { display: none; gap: 6px; padding: 4px 12px 8px; }
 .sheet[data-detent="half"] .sheet-tabs, .sheet[data-detent="full"] .sheet-tabs,
 .sheet.half .sheet-tabs, .sheet.full .sheet-tabs { display: flex; }
-.sheet-tabs button { flex: 1; min-height: 40px; border: 0; border-radius: 10px; background: var(--marble-2); }
+.sheet-tabs button { flex: 1; min-height: 40px; border: 0; border-radius: 10px; background: var(--marble-2); font-size: .78rem; padding: 0 4px; }
 .sheet-tabs button.on { background: var(--purple); color: var(--marble); }
 .pane { display: none; }
 .pane.on { display: block; }
@@ -635,6 +635,27 @@ body.epilogue-mode header.top, body.epilogue-mode .sheet, body.epilogue-mode .pl
 body.title-mode header.top { opacity: 1; }
 body.title-mode .topbar-wordmark { opacity: 0; }
 #playBtn svg { width: 18px; height: 18px; }
+
+/* Cinematic artwork: one 16:9 frame for stills, clips, and Ken Burns battles. */
+.cine { margin: 0 0 12px; }
+.cine-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #1a120c; }
+.cine-frame img, .cine-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cine-still.is-kenburns { animation: cine-ken 14s ease-in-out alternate infinite; transform-origin: 55% 45%; }
+@keyframes cine-ken { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.16) translate(-2.2%, -1.4%); } }
+.cine-marker { position: absolute; transform: translate(-50%, -50%); color: #f4efe6; font: 600 10px/1 var(--sans); letter-spacing: .04em; text-shadow: 0 1px 2px rgba(0,0,0,.8); white-space: nowrap; pointer-events: none; }
+.cine-marker i { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 50%; background: #c9a24e; box-shadow: 0 0 0 3px rgba(201,162,78,.35); vertical-align: middle; }
+.cine figcaption { margin-top: 6px; font-size: .78rem; color: var(--muted); }
+.cine figcaption strong { display: block; color: var(--ink); font-family: var(--serif); font-size: .92rem; }
+.cine figcaption span { display: block; margin-top: 2px; }
+.cine-lead { margin: 0 0 8px; color: var(--muted); font-size: .8rem; }
+.cine-pick { display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin: 0 0 6px; padding: 10px 12px; border: 0; border-radius: 12px; background: var(--marble-2, #e6dccb); color: var(--ink); text-align: left; }
+.cine-pick small { color: var(--muted); font-size: .72rem; }
+.cine-pick.on { background: var(--purple); color: var(--marble); }
+.cine-pick.on small { color: rgba(244,239,230,.8); }
+.cine-stage { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .cine-still.is-kenburns { animation: none; }
+}
 
 @media (min-width: 800px) {
   :root { --sheet: 176px; }
