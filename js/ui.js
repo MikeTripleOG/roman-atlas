@@ -1,4 +1,4 @@
-/* Roma atlas UI layer: sheet, search, mini-player, captions. Engine stays in atlas.js. */
+/* Roma atlas UI layer: motion flourish, sheet, scrubber, captions. */
 (function () {
   "use strict";
 
@@ -9,15 +9,27 @@
     { id: "crisis", label: "Crisis", year: 235 },
     { id: "tetrarchy-constantine", label: "Tetrarchy", year: 284 },
     { id: "western-fall", label: "Western collapse", year: 395 },
-    { id: "justinian", label: "Byzantine", year: 527 }
+    { id: "justinian", label: "Byzantine", year: 476 }
+  ];
+  var SNAPS = [
+    { year: -753, label: "Kingdom" },
+    { year: -509, label: "Republic" },
+    { year: -27, label: "Principate" },
+    { year: 235, label: "Crisis" },
+    { year: 284, label: "Tetrarchy" },
+    { year: 395, label: "West" },
+    { year: 476, label: "Byzantine" }
   ];
 
   var captionsOn = true;
   var audioSpeed = 1;
-  var sheetMode = "peek";
+  var sheetApi = null;
   var manifest = null;
-  var lastClipKey = "";
   var resumeArmed = false;
+  var follower = null;
+  var dragging = false;
+  var lastLegendKey = "";
+  var lastEraLabel = "";
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -27,6 +39,17 @@
     y = y | 0;
     return y < 0 ? Math.abs(y) + " BC" : "AD " + y;
   }
+  function yearToIndex(y) {
+    if (window.RomeAtlas && RomeAtlas.yearToIndex) return RomeAtlas.yearToIndex(y);
+    y = y | 0; if (y === 0) y = 1;
+    return y < 0 ? y + 753 : (y - 1) + 753;
+  }
+  function indexToYear(i) {
+    if (window.RomeAtlas && RomeAtlas.indexToYear) return RomeAtlas.indexToYear(i);
+    i = i | 0;
+    return i < 753 ? -753 + i : i - 753 + 1;
+  }
+  var INDEX_MAX = yearToIndex(1453);
 
   function stopNarrationForNav() {
     try { if (window.RomeAtlas && RomeAtlas.pauseAutoplay) RomeAtlas.pauseAutoplay(); } catch (e) {}
@@ -42,12 +65,10 @@
     if (poi && poi.getAttribute("src") && !poi.paused) return poi;
     return $("#voiceAudio");
   }
-
   function clipKeyFromSrc(src) {
     if (!src) return "";
     return String(src).split("/").pop().replace(/\.mp3$/i, "");
   }
-
   function findClip(key) {
     if (!manifest || !manifest.clips) return null;
     for (var i = 0; i < manifest.clips.length; i++) {
@@ -56,7 +77,6 @@
     }
     return null;
   }
-
   function wordsFor(key) {
     var clip = findClip(key);
     if (clip && clip.words && clip.words.length) return clip.words;
@@ -67,38 +87,55 @@
   }
 
   function setSheet(mode) {
-    sheetMode = mode;
     var sheet = $("#sheet");
     if (!sheet) return;
     sheet.classList.toggle("half", mode === "half" || mode === "full");
     sheet.classList.toggle("full", mode === "full");
+    sheet.dataset.detent = mode;
+    if (sheetApi) sheetApi.snapTo(mode);
     var more = $("#btnMore");
     if (more) more.setAttribute("aria-expanded", mode === "peek" ? "false" : "true");
+  }
+
+  function legendItems(year) {
+    var items = [{ c: "#8E3B46", t: "Roman Empire" }];
+    if (year >= 260 && year <= 274) {
+      items.push({ c: "#4F7A5E", t: "Gallic Empire" });
+      items.push({ c: "#B39A4A", t: "Palmyrene Empire" });
+    }
+    if (year >= 395) {
+      items = [
+        { c: "#B8703F", t: "Western Empire" },
+        { c: "#5B3A7A", t: "Eastern / Byzantine" }
+      ];
+    }
+    if (year >= 1204 && year < 1261) {
+      items.push({ c: "#8A8680", t: "Latin Empire", hatch: true });
+      items.push({ c: "#4A4A8E", t: "Nicaea and successors" });
+    }
+    return items;
+  }
+
+  function iconUse(id, color) {
+    return "<svg class='legend-ico' viewBox='0 0 24 24' style='color:" + color + "' aria-hidden='true'><use href='#" + id + "'/></svg>";
   }
 
   function renderLegend(year) {
     var host = $("#pane-legend");
     if (!host) return;
-    var items = [{ c: "#9b2c2c", t: "Roman territory" }];
-    if (year >= 260 && year <= 274) {
-      items.push({ c: "#2f6b4f", t: "Gallic Empire" });
-      items.push({ c: "#c4a035", t: "Palmyrene Empire" });
-    }
-    if (year >= 395) {
-      items = [
-        { c: "#c45c26", t: "Western Empire" },
-        { c: "#6b2d8b", t: "Eastern / Byzantine" }
-      ];
-    }
-    if (year >= 1204 && year < 1261) {
-      items.push({ c: "#9a9690", t: "Latin Empire", hatch: true });
-      items.push({ c: "#4a3d9e", t: "Nicaea and successors" });
-    }
-    var html = items.map(function (it) {
-      return "<div class='legend-item'><span class='swatch" + (it.hatch ? " hatch" : "") + "' style='background:" + it.c + "'></span>" + it.t + "</div>";
+    var items = legendItems(year);
+    var key = items.map(function (it) { return it.t; }).join("|") + "|" + year;
+    if (key === lastLegendKey) return;
+    lastLegendKey = key;
+    var html = "<div class='legend-head'><strong>LEGEND</strong><span>Only factions in " + fmtYear(year) + "</span></div>";
+    html += items.map(function (it) {
+      return "<div class='legend-item is-entering'><span class='swatch" + (it.hatch ? " hatch" : "") + "' style='background:" + it.c + "'></span>" + it.t + "</div>";
     }).join("");
-    html += "<div class='legend-item'><span class='swatch' style='background:#8a6232'></span> Battle</div>";
-    html += "<div class='legend-item'><span class='swatch' style='background:#6d6258'></span> Route</div>";
+    html += "<div class='legend-item'>" + iconUse("i-battle-victory", "#C9A24E") + " Victory</div>";
+    html += "<div class='legend-item'>" + iconUse("i-battle-defeat", "#B23A3A") + " Defeat</div>";
+    html += "<div class='legend-item'>" + iconUse("i-battle-inconclusive", "#8C8A86") + " Civil war / inconclusive</div>";
+    html += "<div class='legend-item'>" + iconUse("i-route", "#3B2352") + " Route</div>";
+    html += "<p class='legend-note'>Swipe up for battles, routes and sources · borders are approximate</p>";
     host.innerHTML = html;
     var body = $("#legendBody");
     if (body) body.innerHTML = html;
@@ -119,6 +156,7 @@
     }).join("");
     $all(".chapter", host).forEach(function (btn) {
       btn.addEventListener("click", function () {
+        stopNarrationForNav();
         var year = btn.getAttribute("data-year");
         var era = btn.getAttribute("data-era");
         if (year) RomeAtlas.setYear(+year);
@@ -170,8 +208,7 @@
     var audio = activeAudio();
     if (!player || !box) return;
     var src = audio && audio.getAttribute("src");
-    var playing = !!(audio && src && !audio.ended);
-    player.hidden = !playing && !(audio && src);
+    player.hidden = !(audio && src);
     if (!src) { box.innerHTML = ""; return; }
     var key = clipKeyFromSrc(src);
     var clip = findClip(key);
@@ -180,7 +217,10 @@
     var scrub = $("#npScrub");
     if (scrub && audio.duration) scrub.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
     var play = $("#npPlay");
-    if (play) play.textContent = audio.paused ? "Play" : "Pause";
+    if (play) {
+      play.setAttribute("aria-label", audio.paused ? "Play narration" : "Pause narration");
+      play.innerHTML = "<svg viewBox='0 0 24 24'><use href='#" + (audio.paused ? "i-play" : "i-pause") + "'/></svg>";
+    }
     if (!captionsOn) { box.hidden = true; return; }
     box.hidden = false;
     var words = wordsFor(key);
@@ -194,11 +234,8 @@
     var start = Math.max(0, idx - 8);
     var end = Math.min(words.length, idx + 10);
     var html = "";
-    for (var j = start; j < end; j++) {
-      html += "<span class='w" + (j === idx ? " on" : "") + "'>" + words[j].w + "</span> ";
-    }
+    for (var j = start; j < end; j++) html += "<span class='w" + (j === idx ? " on" : "") + "'>" + words[j].w + "</span> ";
     box.innerHTML = html;
-    lastClipKey = key;
   }
 
   function bindPlayer() {
@@ -240,25 +277,140 @@
     });
   }
 
+  function applyYearIndex(idx, fromSlider) {
+    idx = Math.max(0, Math.min(INDEX_MAX, Math.round(idx)));
+    var year = indexToYear(idx);
+    var range = $("#scrubber");
+    if (range) {
+      range.value = String(idx);
+      range.dispatchEvent(new Event("input", { bubbles: true }));
+    } else if (window.RomeAtlas) {
+      RomeAtlas.setYear(year);
+    }
+    paintScrubber(idx);
+    if (!fromSlider) syncChrome();
+  }
+
+  function paintScrubber(idx) {
+    var bar = $("#yearScrubber");
+    var thumb = $("#scrubThumb");
+    if (!bar || !thumb) return;
+    var w = bar._w || bar.clientWidth || 1;
+    bar._w = w;
+    var p = idx / INDEX_MAX;
+    bar.style.setProperty("--p", String(p));
+    thumb.style.setProperty("--thumb-x", (p * w).toFixed(1) + "px");
+    $all(".scrubber-tick", bar).forEach(function (tick) {
+      var ty = +tick.dataset.year;
+      var ti = yearToIndex(ty);
+      tick.classList.toggle("is-passed", ti <= idx);
+      tick.classList.toggle("is-active", Math.abs(ti - idx) <= 2);
+      tick.style.left = ((ti / INDEX_MAX) * 100) + "%";
+    });
+  }
+
+  function bindScrubber() {
+    var bar = $("#yearScrubber");
+    var ticks = $("#scrubTicks");
+    if (!bar || !ticks) return;
+    ticks.innerHTML = SNAPS.map(function (s) {
+      return "<i class='scrubber-tick' data-year='" + s.year + "' title='" + s.label + "'></i>";
+    }).join("");
+    var queued = 0, queuedIdx = 0, lastDrawn = -1;
+    function drawIndex(idx) {
+      if (!dragging && !bar.classList.contains("is-snapping") && !bar._settle) return;
+      queuedIdx = idx;
+      if (queued) return;
+      queued = requestAnimationFrame(function () {
+        queued = 0;
+        if (!dragging && !bar.classList.contains("is-snapping") && !bar._settle) return;
+        var i = Math.round(queuedIdx);
+        paintScrubber(queuedIdx);
+        if (i === lastDrawn) return;
+        lastDrawn = i;
+        applyYearIndex(i, true);
+      });
+    }
+    if (window.RomaMotion) {
+      follower = RomaMotion.BorderMorph.createDragFollower(drawIndex);
+    }
+    function idxFromEvent(e) {
+      var r = bar.getBoundingClientRect();
+      var x = Math.max(0, Math.min(r.width, e.clientX - r.left));
+      return (x / Math.max(1, r.width)) * INDEX_MAX;
+    }
+    bar.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      bar._settle = true;
+      stopNarrationForNav();
+      var st = RomeAtlas.getState && RomeAtlas.getState();
+      if (st) st.fastScrub = true;
+      bar._w = bar.clientWidth;
+      bar.classList.add("is-dragging");
+      bar.setPointerCapture && bar.setPointerCapture(e.pointerId);
+      var idx = idxFromEvent(e);
+      paintScrubber(idx);
+      if (follower) {
+        follower.jump(yearToIndex(RomeAtlas.getState().year));
+        follower.setTarget(idx);
+      } else drawIndex(idx);
+    });
+    bar.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var idx = idxFromEvent(e);
+      paintScrubber(idx);
+      if (follower) follower.setTarget(idx);
+      else drawIndex(idx);
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      bar.classList.remove("is-dragging");
+      setTimeout(function () {
+        bar._settle = false;
+        var st2 = RomeAtlas.getState && RomeAtlas.getState();
+        if (st2) st2.fastScrub = false;
+        if (window.RomeAtlas && RomeAtlas.setYear) RomeAtlas.setYear(RomeAtlas.getState().year);
+      }, 240);
+      var idx = idxFromEvent(e);
+      var year = indexToYear(Math.round(idx));
+      var snap = window.RomaMotion ? RomaMotion.nearestSnap(year, SNAPS, 14) : null;
+      if (snap) {
+        idx = yearToIndex(snap.year);
+        bar.classList.add("is-snapping");
+        try { if (navigator.vibrate) navigator.vibrate(8); } catch (err) {}
+        setTimeout(function () { bar.classList.remove("is-snapping"); }, 220);
+      }
+      if (follower) follower.release(idx);
+      else applyYearIndex(idx, true);
+      applyYearIndex(idx, true);
+    }
+    bar.addEventListener("pointerup", endDrag);
+    bar.addEventListener("pointercancel", endDrag);
+  }
+
   function bindSheet() {
-    var handle = $("#sheetHandle");
-    var startY = 0, startMode = "peek";
-    function onStart(e) {
-      startY = (e.touches ? e.touches[0].clientY : e.clientY);
-      startMode = sheetMode;
-    }
-    function onEnd(e) {
-      var y = (e.changedTouches ? e.changedTouches[0].clientY : e.clientY);
-      var dy = y - startY;
-      if (dy < -28) setSheet(startMode === "peek" ? "half" : "full");
-      else if (dy > 28) setSheet(startMode === "full" ? "half" : "peek");
-    }
-    if (handle) {
-      handle.addEventListener("pointerdown", onStart);
-      handle.addEventListener("pointerup", onEnd);
+    var sheet = $("#sheet");
+    if (sheet && window.RomaMotion) {
+      var peek = 268;
+      sheetApi = RomaMotion.createSheet(sheet, {
+        peek: peek,
+        half: Math.round(window.innerHeight * 0.52),
+        full: Math.round(window.innerHeight - 64),
+        initial: "peek",
+        onChange: function (name) {
+          sheet.classList.toggle("half", name === "half" || name === "full");
+          sheet.classList.toggle("full", name === "full");
+          var more = $("#btnMore");
+          if (more) more.setAttribute("aria-expanded", name === "peek" ? "false" : "true");
+        }
+      });
     }
     var more = $("#btnMore");
-    if (more) more.addEventListener("click", function () { setSheet(sheetMode === "peek" ? "half" : "peek"); });
+    if (more) more.addEventListener("click", function () {
+      var cur = sheetApi ? sheetApi.detent() : "peek";
+      setSheet(cur === "peek" ? "half" : "peek");
+    });
     $all("#sheetTabs button").forEach(function (btn) {
       btn.addEventListener("click", function () {
         $all("#sheetTabs button").forEach(function (b) { b.classList.toggle("on", b === btn); });
@@ -266,6 +418,12 @@
         if (btn.getAttribute("data-pane") === "search") renderSearch($("#placeSearch") && $("#placeSearch").value);
         if (btn.getAttribute("data-pane") === "chapters") renderChapters();
         if (btn.getAttribute("data-pane") === "settings") moveSettings();
+        var body = $(".sheet-body");
+        if (body) {
+          body.classList.remove("is-swapping");
+          void body.offsetWidth;
+          body.classList.add("sheet-content", "is-swapping");
+        }
       });
     });
     var searchBtn = $("#btnSearch");
@@ -290,11 +448,33 @@
     $all(".chip", host).forEach(function (btn) {
       btn.addEventListener("click", function () {
         stopNarrationForNav();
-        RomeAtlas.setYear(+btn.getAttribute("data-year"));
+        if (follower) follower.stop();
+        var scrubBar = $("#yearScrubber");
+        if (scrubBar) scrubBar._settle = false;
+        var st = RomeAtlas.getState && RomeAtlas.getState();
+        if (st) st.fastScrub = false;
+        var year = +btn.getAttribute("data-year");
+        var from = RomeAtlas.getState().year;
+        var dist = Math.abs(yearToIndex(year) - yearToIndex(from));
+        var dur = dist > 150 ? 400 : 260;
+        if (window.RomaMotion && !RomaMotion.reducedMotion()) {
+          RomaMotion.tween(dur, RomaMotion.Ease.inOut, function (k) {
+            var idx = yearToIndex(from) + (yearToIndex(year) - yearToIndex(from)) * k;
+            applyYearIndex(idx, true);
+          });
+        } else {
+          RomeAtlas.setYear(year);
+        }
       });
     });
-    var scrub = $("#scrubber");
-    if (scrub) scrub.addEventListener("pointerdown", stopNarrationForNav);
+  }
+
+  function syncPlayIcon() {
+    var btn = $("#playBtn");
+    if (!btn || !window.RomeAtlas) return;
+    var playing = !!(RomeAtlas.getState() && RomeAtlas.getState().playing);
+    btn.innerHTML = "<svg viewBox='0 0 24 24'><use href='#" + (playing ? "i-pause" : "i-play") + "'/></svg>";
+    btn.setAttribute("aria-label", playing ? "Pause" : "Play");
   }
 
   function syncChrome() {
@@ -303,13 +483,21 @@
     var y = $("#sheetYear"), e = $("#sheetEra");
     var shown = ($("#yearReadout") && $("#yearReadout").textContent) || fmtYear(st.year);
     if (y) y.textContent = shown;
-    if (e) e.textContent = ($("#eraName") && $("#eraName").textContent) || "";
+    var eraName = ($("#eraName") && $("#eraName").textContent) || "";
+    if (e && eraName !== lastEraLabel) {
+      e.classList.remove("era-in");
+      void e.offsetWidth;
+      e.textContent = eraName;
+      e.classList.add("era-in");
+      lastEraLabel = eraName;
+    } else if (e) e.textContent = eraName;
     $all("#eraChips .chip").forEach(function (btn) {
-      var era = btn.getAttribute("data-era");
-      var on = ($("#eraName") && $("#eraName").textContent || "").toLowerCase().indexOf(btn.textContent.toLowerCase().split(" ")[0]) >= 0;
+      var on = eraName.toLowerCase().indexOf(btn.textContent.toLowerCase().split(" ")[0]) >= 0;
       btn.classList.toggle("on", on);
     });
     renderLegend(st.year);
+    paintScrubber(yearToIndex(st.year));
+    syncPlayIcon();
     var music = $("#btnMusic");
     if (music && st.musicOn != null) music.setAttribute("aria-pressed", st.musicOn ? "true" : "false");
   }
@@ -320,22 +508,50 @@
     if (!panel || !chip) return;
     var obs = new MutationObserver(function () {
       var open = panel.classList.contains("on");
+      if (open) {
+        if (panel.classList.contains("is-leaving")) panel.classList.remove("is-leaving");
+        if (!panel.classList.contains("is-entering")) panel.classList.add("is-entering");
+      }
       var voice = $("#voiceAudio");
       if (open && voice && voice.getAttribute("src") && !voice.ended) {
         resumeArmed = true;
         try { voice.pause(); } catch (e) {}
       }
-      if (!open && resumeArmed) {
-        chip.classList.add("on");
-      }
+      if (!open && resumeArmed) chip.classList.add("on");
     });
     obs.observe(panel, { attributes: true, attributeFilter: ["class"] });
+    var skip = $("#skipBtn");
+    if (skip) new MutationObserver(function () {
+      if (skip.classList.contains("on")) setSheet("peek");
+    }).observe(skip, { attributes: true, attributeFilter: ["class"] });
     chip.addEventListener("click", function () {
       chip.classList.remove("on");
       resumeArmed = false;
       var voice = $("#voiceAudio");
       if (voice && voice.getAttribute("src")) voice.play().catch(function () {});
       if (RomeAtlas.resumeAutoplay) RomeAtlas.resumeAutoplay();
+    });
+  }
+
+  function playIntro() {
+    if (playIntro.started) return;
+    playIntro.started = true;
+    var overlay = $("#intro");
+    if (!overlay || !window.RomaMotion) {
+      if (window.RomeAtlas && RomeAtlas.finishTitle) RomeAtlas.finishTitle();
+      return;
+    }
+    overlay.hidden = false;
+    RomaMotion.playIntroOnce({
+      overlay: overlay,
+      emblem: $("#introEmblem"),
+      wordmark: $("#topWordmark"),
+      onDone: function () {
+        overlay.hidden = true;
+        document.body.classList.remove("title-mode", "title-flying");
+        try { localStorage.setItem("roma-atlas-visited", "1"); } catch (e) {}
+        if (window.RomeAtlas && RomeAtlas.finishTitle) RomeAtlas.finishTitle();
+      }
     });
   }
 
@@ -359,6 +575,7 @@
 
   function boot() {
     bindSheet();
+    bindScrubber();
     bindChips();
     bindPlayer();
     bindPoiResume();
@@ -367,22 +584,17 @@
       manifest = j;
       renderChapters();
     }).catch(function () {});
+    window.addEventListener("roma-intro-ready", playIntro);
     window.addEventListener("roma-atlas-ready", function () {
       syncChrome();
       renderSearch("");
+      if (document.body.classList.contains("title-mode") && $("#intro") && $("#intro").hidden) playIntro();
     });
     setInterval(function () {
       syncChrome();
       updateCaptions();
       preloadNext();
     }, 200);
-    document.addEventListener("pointerdown", function (e) {
-      var b = e.target && e.target.closest && e.target.closest("button");
-      if (b) b.classList.add("press");
-    }, true);
-    document.addEventListener("pointerup", function () {
-      $all("button.press").forEach(function (b) { b.classList.remove("press"); });
-    }, true);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

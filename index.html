@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Roma: The Roman Atlas</title>
-<meta name="theme-color" content="#2c1438">
+<meta name="theme-color" content="#3B2352">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -12,66 +12,76 @@
 <link rel="stylesheet" href="css/atlas.css">
 </head>
 <body data-legend="tag" class="title-mode">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-battle-victory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(12 10.6) scale(0.8) translate(-12 -11)"><path d="M4.5 3.5 15.8 14.8"/><path d="M19.5 3.5 8.2 14.8"/><path d="M13.6 17 17 13.6"/><path d="M10.4 17 7 13.6"/><path d="M15.8 14.8 18.6 17.6"/><path d="M8.2 14.8 5.4 17.6"/><circle cx="19.4" cy="18.4" r="1"/><circle cx="4.6" cy="18.4" r="1"/></g><path d="m8.6 19.6 3.4 2.6 3.4-2.6"/></symbol>
+  <symbol id="i-battle-defeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(12 10.6) scale(0.8) translate(-12 -11)"><path d="M4.5 3.5 15.8 14.8"/><path d="M19.5 3.5 8.2 14.8"/><path d="M13.6 17 17 13.6"/><path d="M10.4 17 7 13.6"/><path d="M15.8 14.8 18.6 17.6"/><path d="M8.2 14.8 5.4 17.6"/><circle cx="19.4" cy="18.4" r="1"/><circle cx="4.6" cy="18.4" r="1"/></g><path d="m8.6 22.2 3.4-2.6 3.4 2.6"/></symbol>
+  <symbol id="i-battle-inconclusive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(12 10.6) scale(0.8) translate(-12 -11)"><path d="M4.5 3.5 15.8 14.8"/><path d="M19.5 3.5 8.2 14.8"/><path d="M13.6 17 17 13.6"/><path d="M10.4 17 7 13.6"/><path d="M15.8 14.8 18.6 17.6"/><path d="M8.2 14.8 5.4 17.6"/><circle cx="19.4" cy="18.4" r="1"/><circle cx="4.6" cy="18.4" r="1"/></g><path d="M8.8 20.8h6.4"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18.5" r="2"/><circle cx="19" cy="5.5" r="2"/><path d="M6.6 17.2c2.6-1.2 1.4-4.6 4.2-5.6s3.2-3.4 6.6-4.6"/></symbol>
+  <symbol id="i-disputed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-3 6 3 9 0s6-3 9 0" stroke-dasharray="3 2.6"/></symbol>
+  <symbol id="i-city" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5h16"/><path d="M5.5 20.5V9.5l6.5-5 6.5 5v11"/><path d="M9.5 20.5v-5a2.5 2.5 0 0 1 5 0v5"/><path d="M4 9.5h16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5v13"/><path d="M15.5 5.5v13"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.4 15.4 4.6 4.6"/></symbol>
+  <symbol id="i-era" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20.5V4"/><path d="M5 5.5h11.5l-2.2 3.2 2.2 3.2H5"/><path d="M3 20.5h4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m17.5 6.5-11 11"/></symbol>
+  <symbol id="i-legend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></symbol>
+</svg>
+
 <div id="app">
-  <canvas id="map" width="800" height="600"></canvas>
+  <canvas id="map" class="map-reveal" width="800" height="600"></canvas>
   <div class="vignette"></div>
   <div class="letterbox top"></div>
   <div class="letterbox bottom"></div>
   <div class="city-bloom" id="cityBloom"></div>
-  <div id="sheWolfCoin" class="she-wolf-coin" aria-hidden="true">
-    <svg viewBox="0 0 220 140" role="img">
-      <title>She-wolf and twins, Republican coin type</title>
-      <g fill="none" stroke="#c4a574" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-        <ellipse cx="110" cy="70" rx="102" ry="64" stroke-width="3"/>
-        <path d="M40 86 C58 70 78 62 108 64 C132 66 150 72 168 78 C178 70 186 58 176 48 C166 40 154 52 156 62"/>
-        <path d="M176 48 C182 36 170 28 160 38 C168 44 172 48 176 48"/>
-        <path d="M48 86 C42 100 38 110 44 116"/>
-        <path d="M72 88 C70 104 66 116 74 118"/>
-        <path d="M128 86 C130 104 128 116 136 118"/>
-        <path d="M152 86 C156 102 158 114 166 116"/>
-        <path d="M40 80 C32 78 30 70 38 68"/>
-        <path d="M88 100 C90 92 98 90 102 98 C104 106 94 110 88 100"/>
-        <path d="M108 100 C110 92 118 90 122 98 C124 106 114 110 108 100"/>
-      </g>
-    </svg>
-  </div>
+  <div id="sheWolfCoin" class="she-wolf-coin" aria-hidden="true"></div>
   <div id="arrivalCaption"></div>
 
-  <div id="titleScreen" class="title-screen">
+  <div id="titleScreen" class="title-screen off" hidden>
     <div class="title-inner">
-      <svg class="motif" id="titleMotif" viewBox="0 0 400 80" aria-hidden="true">
-        <g fill="none" stroke="#c4a574" stroke-width="1.6" stroke-linecap="round">
-          <path d="M196 50 L200 14 L204 50 M190 24 L200 20 L210 24 M194 30 L200 26 L206 30"/>
-          <path d="M200 20 L188 32 L200 30 L212 32 Z" fill="#c4a574" stroke="none"/>
-          <path d="M200 30 L200 48 M192 40 L200 36 L208 40"/>
-          <path d="M186 58 Q200 52 214 58 Q200 72 186 58" fill="#c4a574" stroke="none"/>
-        </g>
-        <g fill="#c4a574">
-          <path d="M170 44 Q150 20 128 28 Q138 36 148 32 Q136 48 158 50 Q164 40 170 44"/>
-          <path d="M230 44 Q250 20 272 28 Q262 36 252 32 Q264 48 242 50 Q236 40 230 44"/>
-        </g>
-      </svg>
       <div class="title-kicker" id="titleKicker">753 BC · AD 1453</div>
-      <div class="roma-wrap" id="romaWrap">
-        <h1 class="roma-title" id="romaTitle">ROMA</h1>
-        <div class="roma-shine" hidden></div>
-      </div>
-      <p class="inscription" id="titleInscription">TV · REGERE · IMPERIO · POPVLOS · ROMANE · MEMENTO</p>
-      <p class="inscription-tr" id="titleTranslation">Remember, Roman, to rule the nations with your power</p>
-      <div class="title-actions">
-        <button type="button" id="btnBegin">Enter</button>
-        <button type="button" id="btnTitleSkip">Skip</button>
-      </div>
-      <div class="title-foot"><a href="#" class="btn-credits">Sources and credits</a></div>
+      <div class="roma-wrap" id="romaWrap"><h1 class="roma-title" id="romaTitle">ROMA</h1></div>
+      <p class="inscription" id="titleInscription"></p>
+      <p class="inscription-tr" id="titleTranslation"></p>
+      <button type="button" id="btnBegin">Enter</button>
+      <button type="button" id="btnTitleSkip">Skip</button>
     </div>
+  </div>
+
+  <div class="intro" id="intro" hidden>
+    <div class="intro-backdrop"></div>
+    <div class="intro-emblem" id="introEmblem">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200" role="img" aria-label="ROMA">
+  <title>ROMA</title>
+  <!-- Letters are Cinzel SemiBold (OFL) converted to outlines: no font needed at runtime.
+       Classes: .letter (each glyph, pathLength=1 so stroke-dashoffset can "carve" it),
+       .laurel (branches), .stem. Fill/stroke use currentColor by default. -->
+  <defs>
+    <linearGradient id="roma-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8CF8E"/>
+      <stop offset="0.45" stop-color="#C9A24E"/>
+      <stop offset="0.7" stop-color="#A67C3D"/>
+      <stop offset="1" stop-color="#D9B86A"/>
+    </linearGradient>
+  </defs>
+  <g class="laurel" fill="currentColor" stroke="currentColor"><g transform="translate(124 0) scale(-1 1)"><path class="stem" d="M6 172 Q84 164 98 34" fill="none" stroke-width="1.8" stroke-linecap="round"/><path d="M21.0 169.2 C30.8 162.2 33.6 150.8 27.3 143.9 C18.4 147.0 15.6 158.4 21.0 169.2 Z"/><path d="M28.0 166.9 C28.7 176.7 35.6 183.5 43.1 182.0 C44.6 174.4 37.8 167.6 28.0 166.9 Z"/><path d="M36.9 162.8 C44.6 154.2 44.9 142.9 37.5 137.7 C29.9 142.5 29.6 153.8 36.9 162.8 Z"/><path d="M43.1 159.0 C45.9 168.1 53.7 173.0 60.5 170.0 C60.3 162.6 52.5 157.6 43.1 159.0 Z"/><path d="M51.0 153.0 C56.5 143.4 54.4 132.8 46.5 129.5 C40.3 135.5 42.3 146.1 51.0 153.0 Z"/><path d="M56.5 147.8 C60.9 155.7 69.2 158.8 75.0 154.6 C73.3 147.7 65.0 144.7 56.5 147.8 Z"/><path d="M63.4 139.9 C66.7 129.9 62.8 120.3 54.7 118.7 C50.1 125.5 54.0 135.1 63.4 139.9 Z"/><path d="M68.1 133.3 C73.7 140.0 82.0 141.3 86.7 136.4 C83.9 130.2 75.6 128.8 68.1 133.3 Z"/><path d="M74.0 123.5 C75.5 113.5 70.3 105.1 62.4 104.9 C59.2 112.1 64.4 120.4 74.0 123.5 Z"/><path d="M78.0 115.4 C84.2 120.9 92.3 121.0 96.0 115.6 C92.4 110.2 84.3 110.1 78.0 115.4 Z"/><path d="M82.9 103.7 C83.0 94.1 77.0 86.9 69.6 87.6 C67.4 94.8 73.4 102.1 82.9 103.7 Z"/><path d="M86.1 94.2 C92.7 98.6 100.3 97.7 103.1 92.2 C99.1 87.5 91.5 88.4 86.1 94.2 Z"/><path d="M90.0 80.5 C89.1 71.4 82.7 65.3 75.8 66.8 C74.5 73.8 80.9 80.0 90.0 80.5 Z"/><path d="M92.5 69.6 C99.1 73.2 106.2 71.6 108.3 66.2 C104.1 62.1 97.0 63.7 92.5 69.6 Z"/><path d="M95.4 54.0 C93.8 45.5 87.2 40.2 80.8 42.3 C80.2 49.0 86.7 54.3 95.4 54.0 Z"/><path d="M98.0 34.0 C105.4 27.1 106.4 17.2 100.4 12.1 C93.3 15.8 92.3 25.6 98.0 34.0 Z"/></g><g transform="translate(356 0)"><path class="stem" d="M6 172 Q84 164 98 34" fill="none" stroke-width="1.8" stroke-linecap="round"/><path d="M21.0 169.2 C30.8 162.2 33.6 150.8 27.3 143.9 C18.4 147.0 15.6 158.4 21.0 169.2 Z"/><path d="M28.0 166.9 C28.7 176.7 35.6 183.5 43.1 182.0 C44.6 174.4 37.8 167.6 28.0 166.9 Z"/><path d="M36.9 162.8 C44.6 154.2 44.9 142.9 37.5 137.7 C29.9 142.5 29.6 153.8 36.9 162.8 Z"/><path d="M43.1 159.0 C45.9 168.1 53.7 173.0 60.5 170.0 C60.3 162.6 52.5 157.6 43.1 159.0 Z"/><path d="M51.0 153.0 C56.5 143.4 54.4 132.8 46.5 129.5 C40.3 135.5 42.3 146.1 51.0 153.0 Z"/><path d="M56.5 147.8 C60.9 155.7 69.2 158.8 75.0 154.6 C73.3 147.7 65.0 144.7 56.5 147.8 Z"/><path d="M63.4 139.9 C66.7 129.9 62.8 120.3 54.7 118.7 C50.1 125.5 54.0 135.1 63.4 139.9 Z"/><path d="M68.1 133.3 C73.7 140.0 82.0 141.3 86.7 136.4 C83.9 130.2 75.6 128.8 68.1 133.3 Z"/><path d="M74.0 123.5 C75.5 113.5 70.3 105.1 62.4 104.9 C59.2 112.1 64.4 120.4 74.0 123.5 Z"/><path d="M78.0 115.4 C84.2 120.9 92.3 121.0 96.0 115.6 C92.4 110.2 84.3 110.1 78.0 115.4 Z"/><path d="M82.9 103.7 C83.0 94.1 77.0 86.9 69.6 87.6 C67.4 94.8 73.4 102.1 82.9 103.7 Z"/><path d="M86.1 94.2 C92.7 98.6 100.3 97.7 103.1 92.2 C99.1 87.5 91.5 88.4 86.1 94.2 Z"/><path d="M90.0 80.5 C89.1 71.4 82.7 65.3 75.8 66.8 C74.5 73.8 80.9 80.0 90.0 80.5 Z"/><path d="M92.5 69.6 C99.1 73.2 106.2 71.6 108.3 66.2 C104.1 62.1 97.0 63.7 92.5 69.6 Z"/><path d="M95.4 54.0 C93.8 45.5 87.2 40.2 80.8 42.3 C80.2 49.0 86.7 54.3 95.4 54.0 Z"/><path d="M98.0 34.0 C105.4 27.1 106.4 17.2 100.4 12.1 C93.3 15.8 92.3 25.6 98.0 34.0 Z"/></g></g>
+  <g class="word" fill="currentColor"><path class="letter" pathLength="1" d="M98.4 63.6H110.6Q114.8 63.6 118.5 64.6Q122.3 65.6 125.1 67.7Q127.9 69.8 129.5 73.1Q131.2 76.4 131.2 80.9Q131.2 85.0 129.4 88.9Q127.7 92.8 124.3 95.5Q120.9 98.1 115.9 98.5Q118.4 99.3 120.7 101.6Q122.9 103.8 124.4 106.0Q124.5 106.1 125.5 107.7Q126.5 109.3 128.1 111.6Q129.7 113.9 131.4 116.2Q133.1 118.5 134.4 120.1Q136.4 122.4 138.1 124.0Q139.8 125.5 141.8 126.3Q143.7 127.0 146.2 127.1V128.0H138.5Q133.8 128.0 130.0 127.0Q126.3 125.9 123.5 123.9Q120.8 121.9 118.7 118.9Q118.2 118.0 117.2 116.3Q116.2 114.6 115.0 112.5Q113.8 110.5 112.6 108.5Q111.5 106.5 110.7 104.9Q109.9 103.3 109.6 102.7Q108.2 100.0 106.4 98.4Q104.6 96.7 102.6 96.5V95.6Q102.8 95.6 103.8 95.6Q104.9 95.7 106.1 95.6Q108.6 95.6 111.1 94.7Q113.6 93.8 115.7 91.6Q117.7 89.4 118.7 85.3Q118.9 84.4 119.0 83.2Q119.2 81.9 119.1 80.5Q118.9 74.0 115.8 70.8Q112.8 67.5 108.0 67.3Q106.3 67.2 104.4 67.2Q102.5 67.2 101.1 67.2Q99.6 67.2 99.3 67.2Q99.3 67.2 99.1 66.3Q98.9 65.4 98.6 64.5Q98.4 63.6 98.4 63.6ZM99.6 63.6V128.0H88.4V63.6ZM88.6 121.3V128.0H81.3V127.1Q81.4 127.1 81.9 127.1Q82.4 127.1 82.5 127.1Q84.9 127.1 86.6 125.4Q88.3 123.7 88.4 121.3ZM88.6 70.3H88.4Q88.3 67.9 86.6 66.2Q84.9 64.5 82.5 64.5Q82.4 64.5 81.9 64.5Q81.4 64.5 81.3 64.5V63.6H88.6ZM99.3 121.3H99.6Q99.6 123.7 101.4 125.4Q103.1 127.1 105.5 127.1Q105.6 127.1 106.1 127.1Q106.6 127.1 106.6 127.1V128.0H99.3Z"/><path class="letter" pathLength="1" d="M192.8 62.3Q203.4 62.3 211.3 66.4Q219.3 70.5 223.6 78.0Q228.0 85.5 228.0 95.8Q228.0 106.0 223.6 113.5Q219.3 121.1 211.3 125.2Q203.4 129.3 192.8 129.3Q182.1 129.3 174.3 125.2Q166.4 121.1 162.0 113.6Q157.6 106.1 157.6 95.8Q157.6 85.6 162.0 78.1Q166.4 70.5 174.3 66.4Q182.1 62.3 192.8 62.3ZM192.8 125.8Q199.7 125.8 204.8 122.1Q209.9 118.4 212.7 111.7Q215.5 105.0 215.5 95.8Q215.5 86.6 212.7 79.9Q209.9 73.2 204.8 69.5Q199.7 65.8 192.8 65.8Q185.9 65.8 180.8 69.5Q175.7 73.2 172.9 79.9Q170.1 86.6 170.1 95.8Q170.1 105.0 172.9 111.7Q175.7 118.4 180.8 122.1Q185.9 125.8 192.8 125.8Z"/><path class="letter" pathLength="1" d="M311.8 62.3 312.6 71.0 286.7 119.8Q286.7 119.8 285.8 121.4Q285.0 123.0 284.2 125.2Q283.4 127.5 283.2 129.7H282.3L279.5 122.4ZM251.4 121.3V128.0H241.2V127.1Q241.3 127.1 242.0 127.1Q242.7 127.1 242.7 127.1Q245.1 127.1 247.1 125.6Q249.0 124.0 249.4 121.3ZM255.0 122.8Q255.0 122.8 255.0 122.9Q255.0 123.0 255.0 123.2Q255.0 124.7 256.0 125.9Q257.1 127.2 258.6 127.2H260.0V128.0H254.3V122.8ZM256.8 62.3H257.6L260.4 70.3L254.5 128.0H248.6ZM257.6 62.3 286.5 114.3 282.3 129.7 255.5 80.3ZM312.7 62.3 321.1 128.0H308.9L304.1 81.2L311.8 62.3ZM318.3 121.3H320.3Q320.7 124.0 322.7 125.6Q324.6 127.1 327.0 127.1Q327.0 127.1 327.7 127.1Q328.4 127.1 328.5 127.1V128.0H318.3ZM308.4 122.8H309.0V128.0H303.4V127.2H304.8Q306.3 127.2 307.3 125.9Q308.4 124.7 308.4 123.2Q308.4 123.0 308.4 122.9Q308.4 122.8 308.4 122.8Z"/><path class="letter" pathLength="1" d="M370.3 61.9 399.3 127.4H385.8L365.9 76.7ZM350.5 121.3Q349.8 123.1 350.2 124.4Q350.7 125.7 351.8 126.4Q352.9 127.1 354.0 127.1H354.8V128.0H335.5V127.1Q335.5 127.1 335.9 127.1Q336.3 127.1 336.3 127.1Q338.4 127.1 340.7 125.7Q342.9 124.4 344.4 121.3ZM370.3 61.9 370.7 71.6 347.8 127.7H341.5L365.3 73.1Q365.5 72.8 366.1 71.4Q366.7 70.0 367.5 68.1Q368.2 66.3 368.8 64.6Q369.4 62.9 369.4 61.9ZM381.0 105.0V108.5H353.3V105.0ZM383.3 121.3H396.6Q398.0 124.4 400.3 125.7Q402.6 127.1 404.7 127.1Q404.7 127.1 405.0 127.1Q405.4 127.1 405.4 127.1V128.0H379.0V127.1H379.8Q381.6 127.1 383.0 125.6Q384.4 124.0 383.3 121.3Z"/></g>
+  <!-- tie at the bottom where the branches meet -->
+  <g class="tie" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <path d="M112 176 Q124 186 138 178"/><path d="M138 176 Q126 186 112 178"/>
+    <path d="M368 176 Q356 186 342 178"/><path d="M342 176 Q354 186 368 178"/>
+  </g>
+</svg>
+
+      <div class="intro-sheen"></div>
+    </div>
+    <div class="intro-sub">THE ROMAN ATLAS</div>
+    <div class="intro-skip">Tap to skip</div>
   </div>
 
   <div id="epilogueScreen" class="epilogue-screen off">
     <div class="epilogue-inner">
       <svg class="motif" id="epilogueMotif" viewBox="0 0 400 100" aria-hidden="true">
-        <g transform="translate(160,10)" fill="#c4a574">
-          <path d="M38 8 H42 V38 H72 V42 H42 V72 H38 V42 H8 V38 H38 Z"/>
-        </g>
+        <g transform="translate(160,10)" fill="#c4a574"><path d="M38 8 H42 V38 H72 V42 H42 V72 H38 V42 H8 V38 H38 Z"/></g>
       </svg>
       <div class="epilogue-greek" id="epilogueGreek">ΒΑΣΙΛΕΙΑ ΤΩΝ ΡΩΜΑΙΩΝ</div>
       <p class="epilogue-sub">Empire of the Romans, 753 BC to AD 1453</p>
@@ -81,21 +91,25 @@
 
   <header class="top">
     <div class="brand">
-      <h1>ROMA</h1>
+      <div class="topbar-wordmark" id="topWordmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="78 58 328 74" width="328" height="74" role="img" aria-label="ROMA">
+  <g class="word" fill="currentColor"><path class="letter" pathLength="1" d="M98.4 63.6H110.6Q114.8 63.6 118.5 64.6Q122.3 65.6 125.1 67.7Q127.9 69.8 129.5 73.1Q131.2 76.4 131.2 80.9Q131.2 85.0 129.4 88.9Q127.7 92.8 124.3 95.5Q120.9 98.1 115.9 98.5Q118.4 99.3 120.7 101.6Q122.9 103.8 124.4 106.0Q124.5 106.1 125.5 107.7Q126.5 109.3 128.1 111.6Q129.7 113.9 131.4 116.2Q133.1 118.5 134.4 120.1Q136.4 122.4 138.1 124.0Q139.8 125.5 141.8 126.3Q143.7 127.0 146.2 127.1V128.0H138.5Q133.8 128.0 130.0 127.0Q126.3 125.9 123.5 123.9Q120.8 121.9 118.7 118.9Q118.2 118.0 117.2 116.3Q116.2 114.6 115.0 112.5Q113.8 110.5 112.6 108.5Q111.5 106.5 110.7 104.9Q109.9 103.3 109.6 102.7Q108.2 100.0 106.4 98.4Q104.6 96.7 102.6 96.5V95.6Q102.8 95.6 103.8 95.6Q104.9 95.7 106.1 95.6Q108.6 95.6 111.1 94.7Q113.6 93.8 115.7 91.6Q117.7 89.4 118.7 85.3Q118.9 84.4 119.0 83.2Q119.2 81.9 119.1 80.5Q118.9 74.0 115.8 70.8Q112.8 67.5 108.0 67.3Q106.3 67.2 104.4 67.2Q102.5 67.2 101.1 67.2Q99.6 67.2 99.3 67.2Q99.3 67.2 99.1 66.3Q98.9 65.4 98.6 64.5Q98.4 63.6 98.4 63.6ZM99.6 63.6V128.0H88.4V63.6ZM88.6 121.3V128.0H81.3V127.1Q81.4 127.1 81.9 127.1Q82.4 127.1 82.5 127.1Q84.9 127.1 86.6 125.4Q88.3 123.7 88.4 121.3ZM88.6 70.3H88.4Q88.3 67.9 86.6 66.2Q84.9 64.5 82.5 64.5Q82.4 64.5 81.9 64.5Q81.4 64.5 81.3 64.5V63.6H88.6ZM99.3 121.3H99.6Q99.6 123.7 101.4 125.4Q103.1 127.1 105.5 127.1Q105.6 127.1 106.1 127.1Q106.6 127.1 106.6 127.1V128.0H99.3Z"/><path class="letter" pathLength="1" d="M192.8 62.3Q203.4 62.3 211.3 66.4Q219.3 70.5 223.6 78.0Q228.0 85.5 228.0 95.8Q228.0 106.0 223.6 113.5Q219.3 121.1 211.3 125.2Q203.4 129.3 192.8 129.3Q182.1 129.3 174.3 125.2Q166.4 121.1 162.0 113.6Q157.6 106.1 157.6 95.8Q157.6 85.6 162.0 78.1Q166.4 70.5 174.3 66.4Q182.1 62.3 192.8 62.3ZM192.8 125.8Q199.7 125.8 204.8 122.1Q209.9 118.4 212.7 111.7Q215.5 105.0 215.5 95.8Q215.5 86.6 212.7 79.9Q209.9 73.2 204.8 69.5Q199.7 65.8 192.8 65.8Q185.9 65.8 180.8 69.5Q175.7 73.2 172.9 79.9Q170.1 86.6 170.1 95.8Q170.1 105.0 172.9 111.7Q175.7 118.4 180.8 122.1Q185.9 125.8 192.8 125.8Z"/><path class="letter" pathLength="1" d="M311.8 62.3 312.6 71.0 286.7 119.8Q286.7 119.8 285.8 121.4Q285.0 123.0 284.2 125.2Q283.4 127.5 283.2 129.7H282.3L279.5 122.4ZM251.4 121.3V128.0H241.2V127.1Q241.3 127.1 242.0 127.1Q242.7 127.1 242.7 127.1Q245.1 127.1 247.1 125.6Q249.0 124.0 249.4 121.3ZM255.0 122.8Q255.0 122.8 255.0 122.9Q255.0 123.0 255.0 123.2Q255.0 124.7 256.0 125.9Q257.1 127.2 258.6 127.2H260.0V128.0H254.3V122.8ZM256.8 62.3H257.6L260.4 70.3L254.5 128.0H248.6ZM257.6 62.3 286.5 114.3 282.3 129.7 255.5 80.3ZM312.7 62.3 321.1 128.0H308.9L304.1 81.2L311.8 62.3ZM318.3 121.3H320.3Q320.7 124.0 322.7 125.6Q324.6 127.1 327.0 127.1Q327.0 127.1 327.7 127.1Q328.4 127.1 328.5 127.1V128.0H318.3ZM308.4 122.8H309.0V128.0H303.4V127.2H304.8Q306.3 127.2 307.3 125.9Q308.4 124.7 308.4 123.2Q308.4 123.0 308.4 122.9Q308.4 122.8 308.4 122.8Z"/><path class="letter" pathLength="1" d="M370.3 61.9 399.3 127.4H385.8L365.9 76.7ZM350.5 121.3Q349.8 123.1 350.2 124.4Q350.7 125.7 351.8 126.4Q352.9 127.1 354.0 127.1H354.8V128.0H335.5V127.1Q335.5 127.1 335.9 127.1Q336.3 127.1 336.3 127.1Q338.4 127.1 340.7 125.7Q342.9 124.4 344.4 121.3ZM370.3 61.9 370.7 71.6 347.8 127.7H341.5L365.3 73.1Q365.5 72.8 366.1 71.4Q366.7 70.0 367.5 68.1Q368.2 66.3 368.8 64.6Q369.4 62.9 369.4 61.9ZM381.0 105.0V108.5H353.3V105.0ZM383.3 121.3H396.6Q398.0 124.4 400.3 125.7Q402.6 127.1 404.7 127.1Q404.7 127.1 405.0 127.1Q405.4 127.1 405.4 127.1V128.0H379.0V127.1H379.8Q381.6 127.1 383.0 125.6Q384.4 124.0 383.3 121.3Z"/></g>
+</svg></div>
+      <h1 class="brand-fallback">ROMA</h1>
+      <span class="brand-sub">ROMAN ATLAS</span>
       <p>An approximate atlas, 753 BC–AD 1453</p>
       <div class="sample-flag" id="sampleFlag">Sample data</div>
     </div>
     <div class="year-box">
-      <div class="year" id="yearReadout">AD 14</div>
-      <div class="era-name" id="eraName">The Empire</div>
+      <div class="year year-readout" id="yearReadout">AD 14</div>
+      <div class="era-name era-label" id="eraName">The Empire</div>
       <div class="approx">Borders are approximate</div>
     </div>
     <div class="top-actions">
       <button class="icon-btn" type="button" id="btnSearch" aria-label="Search places">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16.5 L20.5 21"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
       </button>
       <button class="icon-btn" type="button" id="btnMusic" aria-label="Music" aria-pressed="true">
-        <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.2-2.48V7.2l10-2.2v9.02A2.5 2.5 0 1 1 14.6 12V7.4L9 8.6v9.9z" fill="currentColor" stroke="none"/></svg>
       </button>
     </div>
   </header>
@@ -125,15 +139,15 @@
     <button type="button" id="zoomReset" title="Reset view">Reset</button>
   </div>
 
-  <div class="banner" id="banner">
-    <button class="dismiss" id="bannerDismiss" type="button" aria-label="Dismiss">×</button>
+  <div class="banner detail-card" id="banner">
+    <button class="dismiss" id="bannerDismiss" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
     <div class="kicker"><span id="bannerKicker"></span><span class="legend-tag" id="bannerLegend">Legend</span></div>
     <h2 id="bannerTitle"></h2>
     <p id="bannerText"></p>
   </div>
 
-  <div class="card" id="card">
-    <button class="dismiss" id="cardDismiss" type="button" aria-label="Dismiss">×</button>
+  <div class="card detail-card" id="card">
+    <button class="dismiss" id="cardDismiss" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
     <div class="kicker" id="cardKicker"></div>
     <h2 id="cardTitle"></h2>
     <div class="meta" id="cardMeta"></div>
@@ -155,7 +169,7 @@
   <div class="player" id="miniPlayer" hidden>
     <div class="player-row">
       <button type="button" id="npBack" aria-label="Back 10 seconds">−10</button>
-      <button type="button" id="npPlay" aria-label="Play or pause narration">Play</button>
+      <button type="button" id="npPlay" aria-label="Play or pause narration"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
       <button type="button" id="npFwd" aria-label="Forward 10 seconds">+10</button>
       <div class="grow">
         <div class="clip-title" id="npTitle">Narration</div>
@@ -182,21 +196,25 @@
   <div id="apTap">Tap to continue</div>
   <div id="artifactCard" aria-live="polite"></div>
 
-  <section class="sheet" id="sheet" aria-label="Timeline and details">
+  <section class="sheet" id="sheet" aria-label="Timeline and details" data-detent="peek">
     <div class="sheet-handle" id="sheetHandle"></div>
     <div class="sheet-main">
       <div class="sheet-year">
         <strong id="sheetYear">753 BC</strong>
         <span id="sheetEra">Kingdom</span>
       </div>
-      <div class="scrubber-wrap">
-        <div class="ticks" id="ticks"></div>
-        <div class="spotlight-span" id="spotSpan"></div>
-        <input id="scrubber" type="range" min="0" max="2205" value="0" aria-label="Year">
+      <div class="scrubber" id="yearScrubber" role="slider" aria-label="Year" tabindex="0">
+        <div class="scrubber-track"></div>
+        <div class="scrubber-fill"></div>
+        <div class="scrubber-ticks" id="scrubTicks"></div>
+        <div class="scrubber-thumb" id="scrubThumb"></div>
       </div>
+      <input id="scrubber" type="range" min="0" max="2205" value="0" aria-hidden="true" tabindex="-1">
+      <div class="spotlight-span" id="spotSpan"></div>
+      <div class="ticks" id="ticks" hidden></div>
       <div class="transport">
         <button type="button" id="btnBack" aria-label="Previous chapter">Back</button>
-        <button type="button" id="playBtn">Play</button>
+        <button type="button" id="playBtn" aria-label="Play"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
         <button type="button" id="btnNext" aria-label="Next chapter">Next</button>
         <button type="button" id="btnAuto">Journey</button>
         <button type="button" id="btnMore" aria-expanded="false">Details</button>
@@ -220,18 +238,19 @@
     </div>
   </section>
 
-  <aside id="poiPanel" aria-hidden="true">
-    <div class="poi-head"><button type="button" id="poiClose" aria-label="Close">×</button></div>
+  <aside id="poiPanel" class="detail-card" aria-hidden="true">
+    <div class="poi-head"><button type="button" id="poiClose" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
     <div id="poiBody"></div>
     <button type="button" id="poiResume">Close and continue</button>
   </aside>
 
   <div id="creditsPanel" role="dialog" aria-label="Credits">
-    <div class="cr-head"><button type="button" id="creditsClose" aria-label="Close">×</button></div>
+    <div class="cr-head"><button type="button" id="creditsClose" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
     <div id="creditsBody"></div>
   </div>
   <div class="drop-hint" id="dropHint">Drop a JSON data file here</div>
 </div>
+<script src="js/motion.js" defer></script>
 <script src="js/atlas.js" defer></script>
 <script src="js/ui.js" defer></script>
 </body>
