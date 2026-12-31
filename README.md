@@ -22,7 +22,7 @@ Add it to the home screen from the browser for the standalone PWA.
 
 ## Data files
 
-The engine fetches these next to `index.html`, and also reads inlined copies if `fetch` fails (for example on `file://`).
+The engine fetches these next to `index.html`. Coastlines and border keyframes live in `coast.json` and `borders.json`.
 
 ### `arrivals.json`
 
@@ -109,11 +109,42 @@ Load with `RomeAtlas.loadEraStyles(obj)`. Built-in motifs follow the anachronism
 
 ### Other files
 
-`narrative.json` (eras, facts, spotlight title/intro), `transition-spotlight.json` (spotlight events), `battles.json`, `battle-tactics.json`, `routes.json`, `voice-scripts.json` (including `title_card` with `audio`, `duration_seconds`, and cues with `seconds`).
+`narrative.json` (eras, facts, spotlight title/intro), `transition-spotlight.json` (spotlight events), `battles.json`, `battle-tactics.json`, `routes.json`, `voice-scripts.json` (including `title_card` with `audio`, `duration_seconds`, and cues with `seconds`), `coast.json`, `borders.json`.
+
+### `narration-manifest.json`
+
+Drop-in narration pack. Replace clip audio, scripts, cues, durations and word timings here; the atlas reads this file at startup. `voice-scripts.json`, `narration-sync.json` and `voice-timings.json` remain as fallbacks so the current recordings keep working.
+
+```json
+{
+  "version": 1,
+  "clips": [
+    {
+      "id": "era:kingdom",
+      "kind": "era",
+      "era": "kingdom",
+      "place": null,
+      "year": null,
+      "title": "The Kingdom",
+      "audio": "audio/era_kingdom.mp3",
+      "duration": 34.56,
+      "script": "…",
+      "cues": [{ "line": "Romulus struck him dead", "event": "founding_rome_appears", "seconds": 7.68 }],
+      "words": [{ "t": 0.12, "w": "The" }]
+    }
+  ]
+}
+```
+
+- `kind`: `title`, `era`, `battle`, `spotlight`, `arrival`, `latin`, or `poi`.
+- `era` / `place` / `year` locate the clip. POI clips use ids such as `poi:rome:principate`.
+- `words` drives live captions. If it is omitted, the atlas looks up `voice-timings.json`.
 
 ## Controls
 
-- **Begin** / **Skip** on the title. Begin plays `audio/title_card.mp3` and starts the Rome arrival.
+- The title emblem shows for about a second. Any tap skips it. Returning visitors go straight to the map.
+- The bottom sheet holds the year scrubber, era chips, legend, chapters, search and settings.
+- The mini-player has play/pause, ±10s, a clip scrubber, speed, and captions.
 - **Next** / **Back** walk era starts and spotlight beats. Battles play only when you tap a pin.
 - Mute and Replay control voice. The 1453 close screen offers **Restart**.
 
