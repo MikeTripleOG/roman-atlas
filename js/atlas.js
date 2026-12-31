@@ -479,6 +479,7 @@
     autoBattles: true,
     reduced: false,
     battleAnim: null,
+    battleSeq: null,
     lastFired: { facts: new Set(), battles: new Set(), beats: new Set(), moments: new Set(), eras: null },
     card: null,
     banner: null,
@@ -764,29 +765,125 @@
     return _hatch;
   }
 
+  function routeForBattle(b) {
+    const routes = state.routes || [];
+    const id = String(b.id || "").toLowerCase();
+    let hit = routes.find((r) => id && String(r.id || "").toLowerCase().indexOf(id) >= 0);
+    if (hit) return hit;
+    hit = routes.find((r) => r.startYear === b.year || r.endYear === b.year);
+    if (hit) return hit;
+    if (b.lat == null) return null;
+    let best = null, bestD = 1.2;
+    routes.forEach((r) => {
+      const last = (r.waypoints || [])[(r.waypoints || []).length - 1];
+      if (!last) return;
+      const d = Math.hypot((last.lon || 0) - b.lon, (last.lat || 0) - b.lat);
+      if (d < bestD) { bestD = d; best = r; }
+    });
+    return best;
+  }
   function drawRoutes() {
     const y = state.year;
+    const seq = state.battleSeq;
     state.routes.forEach((rt) => {
       const wps = rt.waypoints.filter((w) => w.year == null || yearToIndex(w.year) <= yearToIndex(y));
       if (wps.length < 2) return;
+      const active = seq && seq.route && seq.route.id === rt.id;
+      const prog = active ? clamp(seq.routeK, 0, 1) : 1;
+      const pts = wps.map((w) => toScreen(w.lon, w.lat));
+      let total = 0;
+      const seg = [];
+      for (let i = 1; i < pts.length; i++) {
+        const len = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        seg.push(len); total += len;
+      }
+      let drawn = 0;
+      const limit = total * prog;
       for (let i = 1; i < wps.length; i++) {
         const a = wps[i - 1], b = wps[i];
-        const pa = toScreen(a.lon, a.lat), pb = toScreen(b.lon, b.lat);
+        const pa = pts[i - 1], pb = pts[i];
+        const len = seg[i - 1] || 0;
+        if (active && drawn >= limit) break;
+        let ex = pb[0], ey = pb[1];
+        if (active && drawn + len > limit && len > 0) {
+          const t = (limit - drawn) / len;
+          ex = pa[0] + (pb[0] - pa[0]) * t;
+          ey = pa[1] + (pb[1] - pa[1]) * t;
+        }
         ctx.save();
-        ctx.strokeStyle = rt.color || "#d4b15a";
-        ctx.globalAlpha = 0.85;
-        ctx.lineWidth = 1.8;
-        ctx.setLineDash(b.disputed ? [6, 4] : []);
-        ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
+        ctx.strokeStyle = rt.color || "#3B2352";
+        ctx.globalAlpha = b.disputed ? (active ? 0.85 * clamp((prog - 0.7) / 0.3, 0, 1) : 0.85) : 0.9;
+        ctx.lineWidth = 2;
+        ctx.setLineDash(b.disputed ? [5, 4] : []);
+        ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(ex, ey); ctx.stroke();
         ctx.setLineDash([]);
         ctx.restore();
+        drawn += len;
+        if (active && drawn > limit) break;
       }
-      wps.forEach((w) => {
+      wps.forEach((w, i) => {
+        if (active && i / Math.max(1, wps.length - 1) > prog + 0.02) return;
         const p = toScreen(w.lon, w.lat);
         ctx.fillStyle = w.disputed ? "#c9a44a" : "#f3ead2";
         ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, 0, Math.PI * 2); ctx.fill();
       });
     });
+  }
+  function finishBattleSequence(skipCard) {
+    const seq = state.battleSeq;
+    if (!seq) return;
+    seq.cancelled = true;
+    if (seq.cancel) seq.cancel();
+    seq.routeK = 1; seq.markerK = 1; seq.pulse = 0; seq.done = true;
+    const card = seq.onCard;
+    state.battleSeq = seq;
+    if (!skipCard && card && !seq.cardShown) { seq.cardShown = true; card(); }
+    draw();
+  }
+  function startBattleSequence(b, onCard) {
+    if (state.battleSeq && state.battleSeq.cancel) state.battleSeq.cancel();
+    const route = routeForBattle(b);
+    const reduced = state.reduced || (window.RomaMotion && RomaMotion.reducedMotion());
+    const seq = { battle: b, route: route, routeK: route ? 0 : 1, markerK: reduced ? 1 : 0, pulse: 0, done: false, onCard: onCard, cardShown: false, cancel: null };
+    state.battleSeq = seq;
+    if (b.lon != null) easeCameraTo({ lon: b.lon, lat: b.lat, scale: Math.max(state.cam.scale, 78) });
+    if (!window.RomaMotion || reduced) {
+      seq.routeK = 1; seq.markerK = 1; seq.done = true;
+      if (onCard) { seq.cardShown = true; onCard(); }
+      draw();
+      return;
+    }
+    const item = { id: b.id, route: !!route, camera: true };
+    seq.cancel = RomaMotion.runBattleSequence([item], {
+      route: function () {
+        RomaMotion.tween(700, RomaMotion.Ease.glide || RomaMotion.Ease.inOut, function (k) {
+          if (state.battleSeq !== seq || seq.cancelled) return;
+          seq.routeK = k; artWant();
+        });
+      },
+      marker: function () {
+        RomaMotion.tween(280, RomaMotion.Ease.standard, function (k) {
+          if (state.battleSeq !== seq || seq.cancelled) return;
+          seq.markerK = k; artWant();
+        });
+      },
+      outcome: function () {
+        const t0 = performance.now();
+        const step = function (now) {
+          if (state.battleSeq !== seq || seq.cancelled) return;
+          seq.pulse = clamp((now - t0) / 900, 0, 1);
+          artWant();
+          if (seq.pulse < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      },
+      card: function () {
+        if (state.battleSeq !== seq || seq.cardShown) return;
+        seq.cardShown = true; seq.done = true;
+        if (onCard) onCard();
+      }
+    });
+    artWant();
   }
 
   const CITIES = [
@@ -845,12 +942,23 @@
       const recent = Math.abs(yearDist(b.year, state.year)) <= 40;
       const p = toScreen(b.lon, b.lat);
       const col = outcomeColor(b.outcome);
+      const seq = state.battleSeq && state.battleSeq.battle && state.battleSeq.battle.id === b.id ? state.battleSeq : null;
+      const mk = seq ? clamp(seq.markerK, 0, 1) : 1;
+      const drop = seq ? (1 - mk) * -14 : 0;
+      const sc = seq ? 0.6 + 0.4 * mk : 1;
       ctx.save();
-      ctx.globalAlpha = recent ? 1 : 0.55;
-      ctx.beginPath(); ctx.arc(p[0], p[1], recent ? 9 : 7, 0, Math.PI * 2);
+      ctx.globalAlpha = (recent ? 1 : 0.55) * (seq ? Math.min(1, mk / 0.6) : 1);
+      ctx.translate(p[0], p[1] + drop);
+      ctx.scale(sc, sc);
+      if (seq && seq.pulse > 0 && seq.pulse < 1) {
+        ctx.beginPath(); ctx.arc(0, 0, 8 + seq.pulse * 16, 0, Math.PI * 2);
+        ctx.strokeStyle = col; ctx.globalAlpha = 0.55 * (1 - seq.pulse); ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.globalAlpha = (recent ? 1 : 0.55) * Math.min(1, mk / 0.6);
+      }
+      ctx.beginPath(); ctx.arc(0, 0, recent ? 9 : 7, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(12,10,8,0.75)"; ctx.fill();
-      ctx.strokeStyle = col; ctx.lineWidth = 1.4; ctx.stroke();
-      drawSwords(p[0], p[1], col, recent ? 6.5 : 5);
+      ctx.strokeStyle = seq && mk < 1 ? "#8C8A86" : col; ctx.lineWidth = 1.4; ctx.stroke();
+      drawSwords(0, 0, seq && mk < 1 ? "#8C8A86" : col, recent ? 6.5 : 5);
       ctx.restore();
     });
   }
@@ -930,6 +1038,7 @@
     opts = opts || {};
     const reduced = state.reduced || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
     const auto = opts.manual || state.autoBattles;
+    if (state.battleSeq) finishBattleSequence(true);
     if (state.battleAnim) skipBattle(true);
     if (reduced || !auto) {
       setYear(b.year, { silent: false });
@@ -941,6 +1050,7 @@
     const fuller = !!(b.narrated_beat || tactics);
     const saved = { lon: state.cam.lon, lat: state.cam.lat, scale: state.cam.scale, playing: state.playing };
     if (state.playing) pause(true);
+    setYear(b.year, { silent: true, skipBattles: true, skipFacts: true });
     const forces = parseForceSides(b.forces);
     const targetZoom = Math.max(state.cam.scale, fuller ? 90 : 70);
     const duration = fuller ? (tactics ? Math.max(6, lastPhaseEnd(tactics) + 2.2) : 5.2) : 1.5;
@@ -1212,10 +1322,15 @@
       q.style.display = "block";
       q.innerHTML = opts.quote;
     } else { q.style.display = "none"; q.innerHTML = ""; }
-    el.classList.add("on");
+    el.classList.remove("is-leaving");
+    el.classList.add("on", "is-entering");
     state.card = opts;
   }
-  function hideCard() { $("#card").classList.remove("on"); state.card = null; }
+  function hideCard() {
+    const el = $("#card");
+    el.classList.remove("on", "is-entering");
+    state.card = null;
+  }
 
   function showBattleCard(b) {
     const oc = b.outcome || "inconclusive";
@@ -1272,6 +1387,7 @@
     if (y === 0) y = 1;
     const prev = state.year;
     state.year = y;
+    if (!opts.keepSync) state.syncYear = null;
     $("#yearReadout").textContent = formatYear(y);
     const era = eraAt(y);
     $("#eraName").textContent = era ? era.name : "";
@@ -2322,6 +2438,18 @@
     if (derived.length) {
       const byYear = {};
       derived.forEach((b) => { byYear[b.year] = b; });
+      const prevByYear = {};
+      (state.battles || []).forEach((b) => { prevByYear[b.year] = b; });
+      derived.forEach((b) => {
+        const prev = prevByYear[b.year];
+        if (!prev) return;
+        const civil = prev.outcome === "inconclusive" || (prev.raw && prev.raw.roman_result === "civil") || prev.roman_result === "civil";
+        if (civil) { b.outcome = "inconclusive"; b.roman_result = "civil"; }
+        if (prev.id) b.id = prev.id;
+        if (prev.era) b.era = prev.era;
+        if (prev.commanders) b.commanders = prev.commanders;
+        if (prev.story) b.story = prev.story;
+      });
       const kept = state.usingSampleBattles ? [] : state.battles.filter((b) => !byYear[b.year]);
       state.battles = kept.concat(derived).sort((a, b) => yearToIndex(a.year) - yearToIndex(b.year));
       state.usingSampleBattles = false;
@@ -3246,10 +3374,11 @@
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
   function camTo(from, to, t) {
-    const k = easeHeavy(t);
+    const k = (window.RomaMotion && RomaMotion.Ease) ? RomaMotion.Ease.camera(t) : easeHeavy(t);
     state.cam.lon = lerp(from.lon, to.lon, k);
     state.cam.lat = lerp(from.lat, to.lat, k);
-    state.cam.scale = lerp(from.scale, to.scale, k);
+    const s0 = Math.max(1e-6, from.scale), s1 = Math.max(1e-6, to.scale || from.scale);
+    state.cam.scale = Math.exp(lerp(Math.log(s0), Math.log(s1), k));
   }
 
   function normName(s) {
@@ -3359,7 +3488,7 @@
     if (!to) return;
     state.lastCueFraming = to;
     const from = { lon: state.cam.lon, lat: state.cam.lat, scale: state.cam.scale };
-    const dur = ms || (state.reduced ? 400 : 2000);
+    const dur = ms || (window.RomaMotion ? RomaMotion.flyToDuration(from, to, { w: state.w, h: state.h }) : (state.reduced ? 400 : 900));
     const t0 = performance.now();
     const fly = function (now) {
       const t = clamp((now - t0) / dur, 0, 1);
@@ -3755,6 +3884,8 @@
 
   const __setYear = setYear;
   setYear = function (y, opts) {
+    opts = opts || {};
+    if (!opts.keepSync && state.syncRun && typeof stopNarrationSync === "function") stopNarrationSync();
     __setYear(y, opts);
     applyEraStyle(y);
   };
@@ -4344,18 +4475,22 @@
       return;
     }
     var seen = false;
-    try { seen = localStorage.getItem("roma-atlas-visited") === "1"; } catch (e) {}
+    try {
+      seen = localStorage.getItem("roma.introSeen.v2") === "1" || localStorage.getItem("roma-atlas-visited") === "1";
+    } catch (e) {}
+    const ts = $("#titleScreen");
+    if (ts) ts.classList.add("off");
     if (seen) {
-      const ts = $("#titleScreen");
-      if (ts) ts.classList.add("off");
       document.body.classList.remove("title-mode", "title-flying");
+      document.documentElement.classList.add("intro-returning");
       state.titleActive = false;
       try { goStop(0, true); } catch (e) {}
       return;
     }
-    showTitleScreen();
-    try { localStorage.setItem("roma-atlas-visited", "1"); } catch (e) {}
-    setTimeout(function () { if (state.titleActive && !state.titlePlaying) finishTitle(true); }, 1000);
+    /* Motion flourish owns the intro. Title audio is not gated on it. */
+    state.titleActive = true;
+    document.body.classList.add("title-mode");
+    window.dispatchEvent(new Event("roma-intro-ready"));
   };
 
 
@@ -4852,7 +4987,7 @@
       if (y != null) {
         state.syncYear = y;
         var yr = $("#yearReadout");
-        if (yr) {
+        if (yr && state.syncRun) {
           var yi = Math.round(y);
           if (yi === 0) yi = (y >= 0 ? 1 : -1);
           yr.textContent = formatYear(yi);
@@ -6176,9 +6311,37 @@
     if (moving) artWant();
   }
 
+  var _bgCache = null, _bgKey = "";
   function artBackground(th) {
     artBuild();
     artTickMix();
+    var landKey = ART.landRgb ? ART.landRgb.map(function (v) { return Math.round(v); }).join(",") : "";
+    var coastKey = (COAST && COAST.polys && COAST.polys.length) ? COAST.polys.length : 0;
+    var key = [state.w, state.h, state.cam.lon.toFixed(2), state.cam.lat.toFixed(2), state.cam.scale.toFixed(2), (ART.mix || 0).toFixed(2), canvas.width, canvas.height, coastKey, landKey, ART.built === COAST ? 1 : 0].join("|");
+    if (_bgCache && _bgKey === key && coastKey) {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(_bgCache, 0, 0);
+      ctx.restore();
+      scrXf();
+      return;
+    }
+    artBackgroundPaint(th);
+    try {
+      if (!_bgCache) _bgCache = document.createElement("canvas");
+      if (_bgCache.width !== canvas.width || _bgCache.height !== canvas.height) {
+        _bgCache.width = canvas.width;
+        _bgCache.height = canvas.height;
+      }
+      var g = _bgCache.getContext("2d");
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, _bgCache.width, _bgCache.height);
+      g.drawImage(canvas, 0, 0);
+      _bgKey = coastKey ? key : "";
+    } catch (e) { _bgKey = ""; }
+    scrXf();
+  }
+  function artBackgroundPaint(th) {
     var w = state.w, h = state.h, s = state.cam.scale, m = ART.mix, C = ART.C;
     var tl = toScreen(0, 0), d = artDpr();
     var anchor = function (pat) { if (pat && pat.setTransform) pat.setTransform(new DOMMatrix([1, 0, 0, 1, (tl[0] % 384), (tl[1] % 384)])); return pat; };
@@ -6863,6 +7026,7 @@
   function artDrawBase(th) {
     artBackground(th);
     artTerritories(regionsAt(state.year));
+    if (state.fastScrub) return;
     artRoads();
     artLabels();
     if (state.showRoutes) drawRoutes();
@@ -7215,16 +7379,26 @@
     try { syncMusicDuck(); } catch (e) {}
     if (was && !noResume) apResume(); else apSyncButtons();
   }
-  function openBattleOffer(b) {
+  function openBattleOffer(b, fromSequence) {
     var panel = $("#poiPanel"), body = $("#poiBody"); if (!panel || !body) return;
+    if (!fromSequence) {
+      if (state.battleSeq && !state.battleSeq.done && state.battleSeq.battle && state.battleSeq.battle.id !== b.id) finishBattleSequence(true);
+      startBattleSequence(b, function () { openBattleOffer(b, true); });
+      return;
+    }
     if (AP.on && !AP.paused) apPause("battle-pin");
     ART.poiOpen = { battle: b }; setHud(true);
     var name = b.name || b.title || ("Battle, " + formatYear(b.year));
-    var txt = b.summary || b.description || b.significance || b.outcome || "";
-    body.innerHTML = "<div class='poi-kicker'>Battle · " + esc(formatYear(b.year)) + "</div><h2 class='poi-la'>" + esc(name) + "</h2>" +
+    var civil = b.roman_result === "civil" || b.outcome === "inconclusive";
+    var txt = b.story || b.text || b.summary || b.description || b.significance || "";
+    var commanders = typeof b.commanders === "string" ? b.commanders : "";
+    body.innerHTML = "<div class='poi-kicker'>Battle · " + esc(formatYear(b.year)) + (civil ? " · Civil war" : "") + "</div><h2 class='poi-la'>" + esc(name) + "</h2>" +
       (txt ? "<p>" + esc(typeof txt === "string" ? txt : JSON.stringify(txt)) + "</p>" : "") +
-      "<div class='poi-eras'><button type='button' id='poiPlayBattle' class='on'>⚔  Watch the battle</button></div>";
-    panel.classList.add("on"); apSyncButtons();
+      (commanders ? "<div class='poi-kv'><b>Commanders:</b> " + esc(commanders) + "</div>" : "") +
+      "<div class='poi-eras'><button type='button' id='poiPlayBattle' class='on'>Watch the battle</button></div>";
+    panel.classList.remove("is-entering");
+    void panel.offsetWidth;
+    panel.classList.add("on", "is-entering"); apSyncButtons();
     var pb = $("#poiPlayBattle");
     if (pb) pb.addEventListener("click", function () { closePOI(true); AP.battleArm = true; playBattle(b.id, { manual: true }); });
   }
@@ -7246,6 +7420,7 @@
     (ART.hits || []).forEach(function (h) { var d = Math.hypot(h.x - x, h.y - y); if (d < h.r && d < bd) { bd = d; best = h.p; } });
     var bb = null, bbd = 18;
     if (state.showBattles) state.battles.forEach(function (b) { if (b.lat == null || yearToIndex(b.year) > yearToIndex(state.year)) return; var p = toScreen(b.lon, b.lat), d = Math.hypot(p[0] - x, p[1] - y); if (d < bbd) { bbd = d; bb = b; } });
+    if (state.battleSeq && !state.battleSeq.done) { finishBattleSequence(); return; }
     if (bb && (!best || bbd < bd)) { openBattleOffer(bb); return; }
     if (best) {
       var hit = (ART.hits || []).find(function (h) { return h.p === best; });
@@ -7470,6 +7645,7 @@
       yearToIndex: yearToIndex,
       indexToYear: indexToYear,
       setYear: setYear,
+      finishTitle: function () { finishTitle(true); },
       play: play,
       pause: pause,
       pois: function () { return ART.pois || []; },
