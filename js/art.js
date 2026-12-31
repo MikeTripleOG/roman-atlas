@@ -4,7 +4,11 @@
   "use strict";
 
   var BATTLES = {
-    cannae: { title: "Cannae", year: "216 BC", clip: true, note: "African infantry turns inward onto both Roman flanks. The riverbank is disputed." },
+    cannae: { title: "Cannae", year: "216 BC", clip: false, pan: true, note: "The Roman push sags Hannibal's centre inward; the Libyans close from both flanks.", arrows: [
+      { d: "M 33 31 C 35 38, 37 44, 40 49", label: "Libyans", lx: 24, ly: 26, hx: 40, hy: 49, ha: 118 },
+      { d: "M 79 33 C 72 38, 64 44, 56 49", label: "Libyans", lx: 86, ly: 27, hx: 56, hy: 49, ha: 148 },
+      { d: "M 84 62 C 62 70, 34 68, 16 56", label: "Cavalry to the rear", lx: 50, ly: 74, hx: 16, hy: 56, ha: 208 }
+    ] },
     "constantinople-1453": { title: "Fall of Constantinople", year: "1453", clip: true, note: "Giustiniani is wounded and withdraws as the janissaries force the breach." },
     alesia: { title: "Alesia", year: "52 BC", clip: true, note: "Caesar at the rampart. The clip is the opening assault, looped." },
     zama: { title: "Zama", year: "202 BC", clip: true, note: "Elephants pass through the lanes while velites throw javelins." },
@@ -43,7 +47,9 @@
       note: meta.note,
       clip: !!meta.clip,
       ken: !meta.clip,
+      pan: !!meta.pan,
       markers: meta.markers || [],
+      arrows: meta.arrows || [],
       still: base + ".webp",
       poster: meta.clip ? base + "-poster.jpg" : base + ".webp",
       webm: meta.clip ? base + ".webm" : "",
@@ -55,6 +61,22 @@
     var markers = (item.markers || []).map(function (m) {
       return "<span class='cine-marker' style='left:" + m.x + "%;top:" + m.y + "%'><i></i>" + m.label + "</span>";
     }).join("");
+    if (item.arrows && item.arrows.length) {
+      markers += "<svg class='cine-arrows' viewBox='0 0 100 100' preserveAspectRatio='none' aria-hidden='true'>" +
+        item.arrows.map(function (a, i) {
+          var rad = (a.ha || 0) * Math.PI / 180;
+          var len = 3.4, wing = 1.7;
+          var bx = a.hx - len * Math.cos(rad), by = a.hy - len * Math.sin(rad);
+          var p1x = bx + wing * Math.sin(rad), p1y = by - wing * Math.cos(rad);
+          var p2x = bx - wing * Math.sin(rad), p2y = by + wing * Math.cos(rad);
+          return "<path pathLength='100' style='animation-delay:" + (i * 0.28) + "s' d='" + a.d + "'/>" +
+            "<polygon class='cine-arrowhead' style='animation-delay:" + (0.7 + i * 0.28) + "s' points='" +
+            a.hx + "," + a.hy + " " + p1x.toFixed(2) + "," + p1y.toFixed(2) + " " + p2x.toFixed(2) + "," + p2y.toFixed(2) + "'/>";
+        }).join("") + "</svg>" +
+        item.arrows.map(function (a) {
+          return "<span class='cine-marker' style='left:" + a.lx + "%;top:" + a.ly + "%'>" + a.label + "</span>";
+        }).join("");
+    }
     var media;
     if (item.clip && !reduced()) {
       media = "<video class='cine-video' muted playsinline loop preload='none' poster='" + item.poster + "' aria-label='" + item.title + "'>" +
@@ -62,7 +84,7 @@
         "<source src='" + item.mp4 + "' type='video/mp4'>" +
         "</video>";
     } else {
-      media = "<img class='cine-still" + (item.ken && !reduced() ? " is-kenburns" : "") + "' alt='" + item.title + "' src='" + (item.still || item.poster) + "' decoding='async'>";
+      media = "<img class='cine-still" + (item.ken && !reduced() ? " is-kenburns" : "") + (item.pan && !reduced() ? " is-kenpan" : "") + "' alt='" + item.title + "' src='" + (item.still || item.poster) + "' decoding='async'>";
     }
     function esc(s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
