@@ -1329,6 +1329,7 @@
   function hideCard() {
     const el = $("#card");
     el.classList.remove("on", "is-entering");
+    if (window.RomaArt) RomaArt.stop(document.getElementById("cardArt"));
     state.card = null;
   }
 
@@ -1986,6 +1987,7 @@
       voiceKey: { kind: "battle", year: b.year, id: b.id }
     });
     bindPanelVoice(b, "battle");
+    if (window.RomaArt) RomaArt.mountBattle(document.getElementById("cardArt"), b.id);
   };
 
   showBeatCard = function (sp, beat) {
@@ -7373,6 +7375,7 @@
   }
   function closePOI(noResume) {
     var panel = $("#poiPanel"); if (panel) { panel.classList.remove("on"); panel.setAttribute("aria-hidden", "true"); }
+    if (window.RomaArt) RomaArt.stop(panel);
     document.body.classList.remove("poi-open");
     var pa = $("#poiAudio"); if (pa) { try { pa.pause(); pa.removeAttribute("src"); } catch (e) {} }
     var was = ART.poiOpen; ART.poiOpen = null;
@@ -7392,10 +7395,11 @@
     var civil = b.roman_result === "civil" || b.outcome === "inconclusive";
     var txt = b.story || b.text || b.summary || b.description || b.significance || "";
     var commanders = typeof b.commanders === "string" ? b.commanders : "";
-    body.innerHTML = "<div class='poi-kicker'>Battle · " + esc(formatYear(b.year)) + (civil ? " · Civil war" : "") + "</div><h2 class='poi-la'>" + esc(name) + "</h2>" +
+    body.innerHTML = "<div id='battleArt'></div><div class='poi-kicker'>Battle · " + esc(formatYear(b.year)) + (civil ? " · Civil war" : "") + "</div><h2 class='poi-la'>" + esc(name) + "</h2>" +
       (txt ? "<p>" + esc(typeof txt === "string" ? txt : JSON.stringify(txt)) + "</p>" : "") +
       (commanders ? "<div class='poi-kv'><b>Commanders:</b> " + esc(commanders) + "</div>" : "") +
       "<div class='poi-eras'><button type='button' id='poiPlayBattle' class='on'>Watch the battle</button></div>";
+    if (window.RomaArt) RomaArt.mountBattle(document.getElementById("battleArt"), b.id);
     panel.classList.remove("is-entering");
     void panel.offsetWidth;
     panel.classList.add("on", "is-entering"); apSyncButtons();

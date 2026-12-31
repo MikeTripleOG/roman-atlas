@@ -417,6 +417,10 @@
         $all(".pane").forEach(function (p) { p.classList.toggle("on", p.id === "pane-" + btn.getAttribute("data-pane")); });
         if (btn.getAttribute("data-pane") === "search") renderSearch($("#placeSearch") && $("#placeSearch").value);
         if (btn.getAttribute("data-pane") === "chapters") renderChapters();
+        if (btn.getAttribute("data-pane") === "scenes" && window.RomaArt) {
+          var year = (window.RomeAtlas && RomeAtlas.getState && RomeAtlas.getState().year) || 117;
+          RomaArt.renderScenes($("#pane-scenes"), year);
+        }
         if (btn.getAttribute("data-pane") === "settings") moveSettings();
         var body = $(".sheet-body");
         if (body) {
