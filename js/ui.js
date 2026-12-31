@@ -546,6 +546,20 @@
       return;
     }
     overlay.hidden = false;
+    var introSeen = false;
+    try { introSeen = localStorage.getItem("roma.introSeen.v2") === "1"; } catch (e) {}
+    if (!introSeen) {
+      requestAnimationFrame(function () {
+        var img = new Image();
+        img.onload = function () {
+          var backdrop = overlay.querySelector(".intro-backdrop");
+          if (!backdrop || overlay.hidden) return;
+          backdrop.style.backgroundImage = "url('art/keyart.webp')";
+          backdrop.classList.add("has-keyart");
+        };
+        img.src = "art/keyart.webp";
+      });
+    }
     RomaMotion.playIntroOnce({
       overlay: overlay,
       emblem: $("#introEmblem"),
